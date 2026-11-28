@@ -312,7 +312,7 @@ export const STEPS = [
     title: 'Modular: built in a factory',
     body: [
       'The usual way, called stick-built, fits every part by hand on site. A modular data center is built in a factory, as finished sections of power, cooling and rack space, and trucked in.',
-      'The bet is on speed and labor. Crusoe makes its own modules in Colorado. Amazon’s cut the fitting of a hall from 15 weeks to three.',
+      'Crusoe makes its own modules in Colorado. Amazon’s cut the fitting of a hall from 15 weeks to three.',
     ],
     readout: true,
     compare: {
@@ -321,6 +321,7 @@ export const STEPS = [
         ['Ground to ready', '18 to 24 months', '12 to 18 months'],
         ['Skilled hours, a MW', '12,000', '4,500'],
         ['Cost, a MW', '$14.6 million', '$13.5 million'],
+        ['Share of capacity, 2028', '69%', '31%'],
       ],
     },
     src: 'SemiAnalysis; Crusoe',

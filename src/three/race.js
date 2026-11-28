@@ -230,7 +230,8 @@ export function createRace() {
     const m = Math.floor(month);
     readout.month = m;
     const s = view.stage;
-    readout.phase = u < 0.06 ? 'start' : s.factory < 4 ? `f${s.factory}` : s.site < 4 ? 'ahead' : 'done';
+    // both live, and then the wider count: how much of what is built is built this way
+    readout.phase = u < 0.06 ? 'start' : s.factory < 4 ? `f${s.factory}` : s.site < 4 ? 'ahead' : u < 0.93 ? 'done' : 'share';
   }
 
   // ---------- where the camera stands ----------

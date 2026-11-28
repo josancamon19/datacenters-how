@@ -46,6 +46,7 @@ export const READOUTS = {
     f3: (r) => [`Month ${r.month}: modular is being tested`, 'The modular hall is being commissioned. The stick-built one is still being fitted out.'],
     ahead: (r) => [`Month ${r.month}: modular is live`, 'The modular hall is earning rent. The stick-built one has months to go.'],
     done: ['Month 22: both are live', 'Eight months apart, for the same hall.'],
+    share: ['Modular: 21% this year, 31% by 2028', 'Its share of all capacity, on SemiAnalysis’s count. For the electricians to go round in 2027, about 60% of the work would have to be modular.'],
   },
   build: {
     start: ['Ground broken', 'The plan is still on the ground.'],

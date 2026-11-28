@@ -1,4 +1,4 @@
-import { peek, phrase, figure, p, cap, big, rows as figures, pairs, bars, list } from './peek.js';
+import { peek, phrase, figure, p, cap, big, rows as figures, pairs, bars, cols, list } from './peek.js';
 
 // a table of figures, unless what is on the right is a sentence: then it is set as text
 const rows = (items) => (items.some(([, value]) => value.length > 30) ? pairs(items) : figures(items));
@@ -466,6 +466,45 @@ const NOTES = [
         ['Workers at Abilene at its peak', 'over 9,000'],
       ]),
       cap('Crusoe raised wages 30% to keep them. The trade takes four to five years to learn.'),
+    ],
+    src: [S.semi('the-wild-wild-west-of-lego-datacenters')],
+  })],
+  ['howbuild', '4,500', () => ({
+    title: 'How much modular the electricians call for',
+    body: [
+      p('Built the usual way, the six busiest states would want about 131,000 electricians at the peak of 2027.'),
+      bars([
+        ['Wanted', 131000, 'in 2027', '131,000'],
+        ['To be had', 62000, 'with those who travel in', '62,000'],
+      ]),
+      rows([
+        ['Texas: wanted, and to be had', '58,000 and 26,000'],
+        ['Virginia', '24,000 and 11,000'],
+        ['Ohio', '15,000 and 7,000'],
+      ]),
+      p('A fully modular hall needs about 85% fewer hours from licensed electricians. For the trade to go round, about 60% of that work would have to be built that way.'),
+      cap('The 60% is arithmetic on SemiAnalysis’s chart, whose figures are read off by eye. Higher wages draw in more electricians too.'),
+    ],
+    src: [S.semi('the-wild-wild-west-of-lego-datacenters')],
+  })],
+  ['howbuild', '31%', () => ({
+    title: 'How much is modular',
+    body: [
+      cols([
+        ['2022', 5.6, '5.6%'],
+        ['2023', 6.3, '6.3%'],
+        ['2024', 8.4, '8.4%'],
+        ['2025', 12, '12%'],
+        ['2026', 21, '21%', true],
+        ['2027', 29, '29%', true],
+        ['2028', 31, '31%', true],
+      ]),
+      rows([
+        ['Modular capacity running, end of 2025', 'about 8 GW'],
+        ['By the end of 2028', '61.5 GW'],
+        ['Added in each of 2027 and 2028', 'over 20 GW'],
+      ]),
+      cap('Its share of all data center capacity running at the end of each year. From 2026 it is a forecast, made in July 2026. A building counts if its structure, its walls or its power and cooling plant came from a factory, so few are modular all through.'),
     ],
     src: [S.semi('the-wild-wild-west-of-lego-datacenters')],
   })],
