@@ -1,0 +1,495 @@
+{
+  "siemensenergy": {
+    "name": "Siemens Energy (now Omterra)", "cc": "DE", "status": "public", "listing": "Xetra: ENR",
+    "cap": 111.47, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/ENR:ETR",
+    "url": "https://www.omterra.com", "city": "Munich", "lat": 48.09, "lon": 11.65, "kind": "head office",
+    "owner": null,
+    "note": "Rebranding as Omterra, announced in July 2026; the listed company is still Siemens Energy AG under the ticker ENR."
+  },
+  "mitsubishiheavy": {
+    "name": "Mitsubishi Heavy Industries", "cc": "JP", "status": "public", "listing": "TSE: 7011",
+    "cap": 57.78, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/7011:TYO",
+    "url": "https://www.mhi.com", "city": "Takasago", "lat": 34.75, "lon": 134.77, "kind": "plant",
+    "owner": null,
+    "note": null
+  },
+  "wartsila": {
+    "name": "Wärtsilä", "cc": "FI", "status": "public", "listing": "Nasdaq Helsinki: WRT1V",
+    "cap": 15.58, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/WRT1V:HEL",
+    "url": "https://www.wartsila.com", "city": "Vaasa", "lat": 63.09, "lon": 21.57, "kind": "plant",
+    "owner": null,
+    "note": null
+  },
+  "innio": {
+    "name": "INNIO (Jenbacher)", "cc": "DE", "status": "public", "listing": "Nasdaq: INIO",
+    "cap": 9.77, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/INIO:NASDAQ",
+    "url": "https://www.innio.com", "city": "Jenbach", "lat": 47.39, "lon": 11.77, "kind": "plant",
+    "owner": null,
+    "note": "Listed on Nasdaq on 4 June 2026 at $27 a share; it now gives Munich as its head office, with the Jenbacher engine plant in Jenbach, Austria."
+  },
+  "bergen": {
+    "name": "Bergen Engines", "cc": "NO", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.bergenengines.com", "city": "Bergen", "lat": 60.52, "lon": 5.26, "kind": "head office",
+    "owner": "Langley Holdings, a privately owned British engineering group",
+    "valuation": {
+      "usdBn": 0.1,
+      "what": "paid by Langley Holdings to Rolls-Royce for the business (EUR 91m)",
+      "date": "December 2021",
+      "source": "https://www.marinelog.com/news/rolls-royce-completes-sale-of-bergen-engines/"
+    },
+    "note": null
+  },
+  "rollsroyce": {
+    "name": "Rolls-Royce", "cc": "GB", "status": "public", "listing": "LSE: RR",
+    "cap": 141.42, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/RR:LON",
+    "url": "https://www.rolls-royce.com", "city": "London", "lat": 51.53, "lon": -0.12, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "cummins": {
+    "name": "Cummins", "cc": "US", "status": "public", "listing": "NYSE: CMI",
+    "cap": 59.10, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/CMI:NYSE",
+    "url": "https://www.cummins.com", "city": "Columbus, Indiana", "lat": 39.20, "lon": -85.92, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "doosan": {
+    "name": "Doosan Enerbility", "cc": "KR", "status": "public", "listing": "KRX: 034020",
+    "cap": 21.05, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/034020:KRX",
+    "url": "https://www.doosanenerbility.com", "city": "Changwon", "lat": 35.18, "lon": 128.59, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "voltagrid": {
+    "name": "VoltaGrid", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://voltagrid.com", "city": "Houston", "lat": 29.76, "lon": -95.37, "kind": "head office",
+    "owner": "Founders and private investors including Blackstone and Halliburton",
+    "valuation": {
+      "usdBn": 10,
+      "what": "more than $10bn, in a $1bn investment by Blackstone and Halliburton, as reported by Bloomberg",
+      "date": "May 2026",
+      "source": "https://news.bgov.com/private-equity/blackstone-halliburton-said-to-invest-1-billion-in-voltagrid"
+    },
+    "note": "Blackstone and Halliburton invested $1bn in May 2026, later enlarged to $1.575bn with a bigger purchase of existing shares."
+  },
+  "proenergy": {
+    "name": "ProEnergy", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.proenergyservices.com", "city": "Sedalia", "lat": 38.70, "lon": -93.23, "kind": "head office",
+    "owner": "Energy Capital Partners (about 60%, since 2024) and management",
+    "valuation": {
+      "usdBn": 50,
+      "what": "upper end of the $40bn to $50bn it could seek in a US listing, as reported by Bloomberg; nothing filed",
+      "date": "September 2026",
+      "source": "https://www.thestar.com.my/business/business-news/2026/09/21/proenergy-eyes-us50bil-ipo-valuation"
+    },
+    "note": "Reported in September 2026 to be exploring a US listing or a sale."
+  },
+  "schneider": {
+    "name": "Schneider Electric", "cc": "FR", "status": "public", "listing": "Euronext Paris: SU",
+    "cap": 141.60, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/SU:EPA",
+    "url": "https://www.se.com", "city": "Rueil-Malmaison", "lat": 48.89, "lon": 2.17, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "abb": {
+    "name": "ABB", "cc": "CH", "status": "public", "listing": "SIX: ABBN",
+    "cap": 141.92, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/ABBN:SWX",
+    "url": "https://www.abb.com", "city": "Zurich", "lat": 47.41, "lon": 8.54, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "siemens": {
+    "name": "Siemens", "cc": "DE", "status": "public", "listing": "Xetra: SIE",
+    "cap": 210.96, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/SIE:ETR",
+    "url": "https://www.siemens.com", "city": "Munich", "lat": 48.14, "lon": 11.58, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "hitachi": {
+    "name": "Hitachi", "cc": "JP", "status": "public", "listing": "TSE: 6501",
+    "cap": 143.89, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/6501:TYO",
+    "url": "https://www.hitachi.com", "city": "Tokyo", "lat": 35.68, "lon": 139.77, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "hyundaielectric": {
+    "name": "HD Hyundai Electric", "cc": "KR", "status": "public", "listing": "KRX: 267260",
+    "cap": 11.30, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/267260:KRX",
+    "url": "https://www.hd-hyundaielectric.com", "city": "Ulsan", "lat": 35.51, "lon": 129.43, "kind": "plant",
+    "owner": null,
+    "note": null
+  },
+  "hyosung": {
+    "name": "Hyosung Heavy Industries", "cc": "KR", "status": "public", "listing": "KRX: 298040",
+    "cap": 12.04, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/298040:KRX",
+    "url": "https://www.hyosungheavyindustries.com", "city": "Changwon", "lat": 35.21, "lon": 128.64, "kind": "plant",
+    "owner": null,
+    "note": null
+  },
+  "lselectric": {
+    "name": "LS Electric", "cc": "KR", "status": "public", "listing": "KRX: 010120",
+    "cap": 13.58, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/010120:KRX",
+    "url": "https://www.ls-electric.com", "city": "Anyang", "lat": 37.37, "lon": 126.96, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "delta": {
+    "name": "Delta Electronics", "cc": "TW", "status": "public", "listing": "TWSE: 2308",
+    "cap": 88.49, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/2308:TPE",
+    "url": "https://www.deltaww.com", "city": "Taipei", "lat": 25.08, "lon": 121.57, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "foxconn": {
+    "name": "Foxconn", "cc": "TW", "status": "public", "listing": "TWSE: 2317",
+    "cap": 93.34, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/2317:TPE",
+    "url": "https://www.foxconn.com", "city": "New Taipei", "lat": 24.97, "lon": 121.44, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "quanta": {
+    "name": "Quanta Computer", "cc": "TW", "status": "public", "listing": "TWSE: 2382",
+    "cap": 34.55, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/2382:TPE",
+    "url": "https://www.quantatw.com", "city": "Taoyuan", "lat": 25.05, "lon": 121.37, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "wiwynn": {
+    "name": "Wiwynn", "cc": "TW", "status": "public", "listing": "TWSE: 6669",
+    "cap": 29.57, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/6669:TPE",
+    "url": "https://www.wiwynn.com", "city": "New Taipei", "lat": 25.06, "lon": 121.65, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "innolight": {
+    "name": "InnoLight", "cc": "CN", "status": "public", "listing": "SZSE: 300308",
+    "cap": 91.29, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/300308:SHE",
+    "url": "https://www.innolight.com", "city": "Suzhou", "lat": 31.31, "lon": 120.75, "kind": "plant",
+    "owner": null,
+    "note": "Added a Hong Kong listing (HKEX: 3308) on 30 July 2026, raising about $6.8bn."
+  },
+  "eoptolink": {
+    "name": "Eoptolink", "cc": "CN", "status": "public", "listing": "SZSE: 300502",
+    "cap": 47.54, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/300502:SHE",
+    "url": "https://www.eoptolink.com", "city": "Chengdu", "lat": 30.53, "lon": 103.99, "kind": "head office",
+    "owner": null,
+    "note": "Filed in July 2026 for a second listing in Hong Kong; no completed listing could be confirmed."
+  },
+  "avc": {
+    "name": "Asia Vital Components (AVC)", "cc": "TW", "status": "public", "listing": "TWSE: 3017",
+    "cap": 33.34, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/3017:TPE",
+    "url": "https://www.avc.co", "city": "Kaohsiung", "lat": 22.59, "lon": 120.32, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "auras": {
+    "name": "Auras", "cc": "TW", "status": "public", "listing": "TPEx: 3324",
+    "cap": 2.26, "capDate": "2026-11-27",
+    "quote": null,
+    "url": "https://www.auras.com.tw", "city": "New Taipei", "lat": 25.06, "lon": 121.45, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "coolit": {
+    "name": "CoolIT Systems", "cc": "CA", "status": "public", "listing": "NYSE: ECL",
+    "cap": 87.41, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/ECL:NYSE",
+    "url": "https://www.coolitsystems.com", "city": "Calgary", "lat": 51.05, "lon": -114.07, "kind": "head office",
+    "owner": "Ecolab",
+    "valuation": {
+      "usdBn": 4.75,
+      "what": "paid in cash by Ecolab to funds run by KKR",
+      "date": "July 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/0000031462/000162828026068208/ecl-20260930.htm"
+    },
+    "note": "Bought by Ecolab from KKR for $4.75bn, completed on 2 July 2026; the listing and market value shown are Ecolab's."
+  },
+  "boyd": {
+    "name": "Boyd Thermal", "cc": "US", "status": "public", "listing": "NYSE: ETN",
+    "cap": 126.62, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/ETN:NYSE",
+    "url": "https://www.eaton.com/boydthermal", "city": "Pleasanton", "lat": 37.66, "lon": -121.87, "kind": "head office",
+    "owner": "Eaton",
+    "valuation": {
+      "usdBn": 9.5,
+      "what": "paid by Eaton to Goldman Sachs Asset Management for the business",
+      "date": "March 2026",
+      "source": "https://www.businesswire.com/news/home/20260312582488/en"
+    },
+    "note": "Bought by Eaton for $9.5bn, completed on 12 March 2026; the listing and market value shown are Eaton's."
+  },
+  "mufg": {
+    "name": "MUFG", "cc": "JP", "status": "public", "listing": "TSE: 8306",
+    "cap": 225.24, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/8306:TYO",
+    "url": "https://www.mufg.jp/english/", "city": "Tokyo", "lat": 35.68, "lon": 139.76, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "smbc": {
+    "name": "SMBC", "cc": "JP", "status": "public", "listing": "TSE: 8316",
+    "cap": 144.90, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/8316:TYO",
+    "url": "https://www.smfg.co.jp/english/", "city": "Tokyo", "lat": 35.69, "lon": 139.76, "kind": "head office",
+    "owner": null,
+    "note": null
+  },
+  "pimco": {
+    "name": "PIMCO", "cc": "US", "status": "public", "listing": "Xetra: ALV",
+    "cap": 189.51, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/ALV:ETR",
+    "url": "https://www.pimco.com", "city": "Newport Beach", "lat": 33.62, "lon": -117.87, "kind": "head office",
+    "owner": "Allianz",
+    "note": "A unit of Allianz; the listing and market value shown are Allianz's."
+  },
+  "magnetar": {
+    "name": "Magnetar", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.magnetar.com", "city": "Evanston", "lat": 42.05, "lon": -87.68, "kind": "head office",
+    "owner": "Its partners; an independent firm",
+    "note": null
+  },
+  "macquarie": {
+    "name": "Macquarie", "cc": "AU", "status": "public", "listing": "ASX: MQG",
+    "cap": 56.73, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/MQG:ASX",
+    "url": "https://www.macquarie.com", "city": "Sydney", "lat": -33.87, "lon": 151.21, "kind": "head office",
+    "owner": null,
+    "note": "Its funds sold Aligned Data Centers for about $40bn, completed in July 2026."
+  },
+  "softbank": {
+    "name": "SoftBank", "cc": "JP", "status": "public", "listing": "TSE: 9984",
+    "cap": 106.60, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/9984:TYO",
+    "url": "https://group.softbank/en", "city": "Tokyo", "lat": 35.65, "lon": 139.76, "kind": "head office",
+    "owner": null,
+    "note": "Completed its purchase of DigitalBridge on 30 September 2026."
+  },
+  "mgx": {
+    "name": "MGX", "cc": "AE", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.mgx.ae", "city": "Abu Dhabi", "lat": 24.45, "lon": 54.38, "kind": "head office",
+    "owner": "Abu Dhabi state-backed; founded by Mubadala and G42",
+    "note": null
+  },
+  "qts": {
+    "name": "QTS", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://q.com", "city": "Ashburn", "lat": 38.99, "lon": -77.44, "kind": "head office",
+    "owner": "Blackstone funds (Blackstone Infrastructure Partners and BREIT)",
+    "valuation": {
+      "usdBn": 10,
+      "what": "paid by Blackstone funds to take QTS private, including debt",
+      "date": "August 2021",
+      "source": "https://www.blackstone.com/news/press/qts-realty-trust-to-be-acquired-by-blackstone-funds-in-10-billion-transaction/"
+    },
+    "note": "Blackstone listed a separate data centre trust (NYSE: BXDC) in May 2026; QTS itself stays private."
+  },
+  "vantage": {
+    "name": "Vantage Data Centers", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://vantage-dc.com", "city": "Denver", "lat": 39.74, "lon": -104.99, "kind": "head office",
+    "owner": "Investor group led by DigitalBridge (now part of SoftBank) and Silver Lake",
+    "valuation": {
+      "usdBn": 100,
+      "what": "discussed for a possible listing or sale, as reported by Reuters; no formal process yet",
+      "date": "August 2026",
+      "source": "https://www.bnnbloomberg.ca/business/company-news/2026/08/13/vantage-data-centers-explores-ipo-at-us100-billion-valuation-or-sale-sources-say/"
+    },
+    "note": "Reported in August 2026 to be exploring a listing or sale, possibly in 2027."
+  },
+  "aligned": {
+    "name": "Aligned Data Centers", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://aligneddc.com", "city": "Plano", "lat": 33.01, "lon": -96.67, "kind": "head office",
+    "owner": "The AI Infrastructure Partnership (AIP), MGX and BlackRock's Global Infrastructure Partners",
+    "valuation": {
+      "usdBn": 40,
+      "what": "enterprise value paid by AIP, MGX and BlackRock's GIP to Macquarie funds",
+      "date": "July 2026",
+      "source": "https://www.mediaoffice.abudhabi/en/technology/mgx-aip-and-blackrocks-gip-complete-acquisition-of-aligned-data-centers/"
+    },
+    "note": "Sold by Macquarie funds to AIP, MGX and BlackRock's GIP for about $40bn, completed on 21 July 2026."
+  },
+  "stack": {
+    "name": "Stack Infrastructure", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.stackinfra.com", "city": "Denver", "lat": 39.74, "lon": -104.99, "kind": "head office",
+    "owner": "Blue Owl Capital, which bought Stack's backer IPI Partners in 2025",
+    "note": "Blue Owl was reported in September 2026 to be in exclusive talks to sell Stack's Asia-Pacific business for about $20bn to $25bn."
+  },
+  "cyrusone": {
+    "name": "CyrusOne", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.cyrusone.com", "city": "Dallas", "lat": 32.79, "lon": -96.81, "kind": "head office",
+    "owner": "KKR and Global Infrastructure Partners (part of BlackRock)",
+    "valuation": {
+      "usdBn": 15,
+      "what": "paid by KKR and GIP to take CyrusOne private, including debt",
+      "date": "March 2022",
+      "source": "https://www.datacenterfrontier.com/featured/article/11427496/cyrusone-becomes-a-private-company-as-15-billion-buyout-is-completed"
+    },
+    "note": "Reported in August 2026 to be preparing a stock market listing as early as 2027."
+  },
+  "compass": {
+    "name": "Compass Datacenters", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.compassdatacenters.com", "city": "Dallas", "lat": 32.95, "lon": -96.82, "kind": "head office",
+    "owner": "Brookfield Infrastructure and Ontario Teachers' Pension Plan",
+    "valuation": {
+      "usdBn": 5.5,
+      "what": "reported enterprise value when Brookfield Infrastructure and Ontario Teachers' bought it; terms were not disclosed",
+      "date": "June 2023",
+      "source": "https://realassets.ipe.com/news/ontario-teachers-and-bip-to-buy-compass-datacenters-in-55bn-deal/10067301.article"
+    },
+    "note": null
+  },
+  "switch": {
+    "name": "Switch", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.switch.com", "city": "Las Vegas", "lat": 36.06, "lon": -115.21, "kind": "head office",
+    "owner": "DigitalBridge (now part of SoftBank) and IFM Investors, with Aware Super as a minority holder",
+    "valuation": {
+      "usdBn": 80,
+      "what": "up to about $80bn including debt, discussed for a planned listing, as reported by Reuters; it was taken private for $11bn in 2022",
+      "date": "July 2026",
+      "source": "https://www.thestar.com.my/tech/tech-news/2026/07/14/exclusive-data-center-firm-switch-taps-banks-for-ipo-that-could-value-it-up-to-80-billion-sources-say"
+    },
+    "note": "Reported in 2026 to have filed confidentially for a US listing; no pricing or first day of trading could be confirmed by late November 2026."
+  },
+  "databank": {
+    "name": "DataBank", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.databank.com", "city": "Dallas", "lat": 32.78, "lon": -96.80, "kind": "head office",
+    "owner": "Funds managed by DigitalBridge (now part of SoftBank), with AustralianSuper, Swiss Life, EDF Invest and others",
+    "valuation": {
+      "usdBn": 25,
+      "what": "price approaching $25bn for a majority stake being offered to buyers, as reported by the Wall Street Journal; no deal announced",
+      "date": "July 2026",
+      "source": "https://www.bisnow.com/national/news/data-center-capital-markets/databank-edgecore-courting-buyers-potential-sales-135412"
+    },
+    "note": "Reported in July 2026 to be seeking buyers for a majority stake."
+  },
+  "relateddigital": {
+    "name": "Related Digital", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.related-digital.com", "city": "Dallas", "lat": 32.78, "lon": -96.80, "kind": "head office",
+    "owner": "Related Companies, the privately owned New York property developer",
+    "note": "Launched in March 2025 as Related Companies' data centre arm."
+  },
+  "tract": {
+    "name": "Tract", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.tract.com", "city": "Denver", "lat": 39.74, "lon": -104.99, "kind": "head office",
+    "owner": "Tract Capital, its founder's firm; launched in 2022 with Columbia Capital",
+    "note": null
+  },
+  "primarydigital": {
+    "name": "Primary Digital Infrastructure", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://primaryinfra.com", "city": null, "lat": null, "lon": null, "kind": null,
+    "owner": "Independent; founded in 2024 by four data centre industry veterans, ownership not disclosed",
+    "note": null
+  },
+  "dpr": {
+    "name": "DPR Construction", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.dpr.com", "city": "Redwood City", "lat": 37.49, "lon": -122.23, "kind": "head office",
+    "owner": "Its employees",
+    "note": null
+  },
+  "turner": {
+    "name": "Turner Construction", "cc": "US", "status": "public", "listing": "Xetra: HOT",
+    "cap": 28.09, "capDate": "2026-11-27",
+    "quote": "https://www.google.com/finance/quote/HOT:ETR",
+    "url": "https://www.turnerconstruction.com", "city": "New York", "lat": 40.76, "lon": -74.00, "kind": "head office",
+    "owner": "Hochtief, itself majority-owned by ACS of Spain",
+    "note": "A subsidiary of Hochtief; the listing and market value shown are Hochtief's."
+  },
+  "holder": {
+    "name": "Holder Construction", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.holderconstruction.com", "city": "Atlanta", "lat": 33.88, "lon": -84.46, "kind": "head office",
+    "owner": "Privately held",
+    "note": null
+  },
+  "mortenson": {
+    "name": "Mortenson", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.mortenson.com", "city": "Minneapolis", "lat": 44.99, "lon": -93.35, "kind": "head office",
+    "owner": "The Mortenson family",
+    "note": null
+  },
+  "rosendin": {
+    "name": "Rosendin", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.rosendin.com", "city": "San Jose", "lat": 37.36, "lon": -121.88, "kind": "head office",
+    "owner": "Its employees",
+    "note": null
+  },
+  "burnsmcd": {
+    "name": "Burns & McDonnell", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.burnsmcd.com", "city": "Kansas City", "lat": 38.96, "lon": -94.61, "kind": "head office",
+    "owner": "Its employees",
+    "note": null
+  },
+  "blackveatch": {
+    "name": "Black & Veatch", "cc": "US", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.bv.com", "city": "Overland Park", "lat": 38.92, "lon": -94.66, "kind": "head office",
+    "owner": "Its employees",
+    "note": null
+  },
+  "g42": {
+    "name": "G42", "cc": "AE", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.g42.ai", "city": "Abu Dhabi", "lat": 24.45, "lon": 54.38, "kind": "head office",
+    "owner": "Abu Dhabi investors, with Mubadala, Silver Lake and Microsoft among its backers",
+    "note": null
+  },
+  "humain": {
+    "name": "Humain", "cc": "SA", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://www.humain.com", "city": "Riyadh", "lat": 24.71, "lon": 46.68, "kind": "head office",
+    "owner": "Public Investment Fund (51%) and Aramco (49%)",
+    "note": "Launched by the Public Investment Fund in May 2025; Aramco completed its purchase of a 49% stake at the start of November 2026."
+  },
+  "firmus": {
+    "name": "Firmus", "cc": "AU", "status": "private", "listing": null,
+    "cap": null, "capDate": null, "quote": null,
+    "url": "https://firmus.co", "city": "Launceston", "lat": -41.45, "lon": 147.18, "kind": "head office",
+    "owner": "Founders and investors including Coatue, Nvidia and Blackstone",
+    "valuation": {
+      "usdBn": 10.5,
+      "what": "more than $10.5bn (about A$15bn), in a funding round of about $2bn",
+      "date": "August 2026",
+      "source": "https://dealroom.co/news/143731-nvidia-backed-firmus-raises-2b-doubling-valuation-to-10-5b/"
+    },
+    "note": "Withdrew its planned A$44bn listing on the ASX in October 2026 and said it would raise money privately instead."
+  }
+}
