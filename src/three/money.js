@@ -11,7 +11,7 @@ const v = (x, y, z) => new V3(x, y, z);
 //
 //   113 blocks  the building: 74 from the lender, 37 from the equity partner, 2 from
 //               the developer
-//   282 blocks  the chips and servers that go in it, which someone else pays for
+//   374 blocks  the chips and servers that go in it, which someone else pays for
 //   109 blocks  the gap: what the leased building is worth beyond what it cost
 //   rent        $144 million a year, rising 3% a year, for fifteen years
 //
@@ -20,7 +20,7 @@ const v = (x, y, z) => new V3(x, y, z);
 // pure function of the step and how far it has been scrolled.
 // ---------------------------------------------------------------------------------
 const P = 0.46; // block pitch
-const N = { build: 113, gap: 109, chips: 282, refi: 74 };
+const N = { build: 113, gap: 109, chips: 374, refi: 74 };
 const SPLIT = { loan: 74, partner: 37, dev: 2, gapPartner: 84, gapDev: 25 };
 const EARLY = 8; // blocks of equity spent before the tenant signs
 const YEARS = 15;
@@ -79,8 +79,8 @@ function ledgerTexture() {
   return t;
 }
 
-function cardTexture(name, sub) {
-  const [cv, ctx] = makeCanvas(512, 192);
+/** A place card: the seat's name, and under it whoever is sitting there. */
+function drawCard(ctx, name, sub) {
   ctx.fillStyle = '#fbfcfb';
   ctx.fillRect(0, 0, 512, 192);
   ctx.strokeStyle = '#14171a';
@@ -89,14 +89,20 @@ function cardTexture(name, sub) {
   ctx.fillStyle = '#14171a';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = `700 84px ${FONT_DISPLAY}`;
-  ctx.fillText(name, 256, sub ? 78 : 100);
-  if (sub) {
-    ctx.fillStyle = '#57606a';
-    ctx.font = `500 34px ${FONT_LABEL}`;
-    ctx.fillText(sub, 256, 148);
+  if (!sub) {
+    ctx.font = `700 84px ${FONT_DISPLAY}`;
+    ctx.fillText(name, 256, 100);
+    return;
   }
-  return canvasTexture(cv);
+  // the seat in small type, its occupant in large
+  ctx.fillStyle = '#3c4650';
+  ctx.font = `600 42px ${FONT_LABEL}`;
+  ctx.fillText(name, 256, 48);
+  ctx.fillStyle = '#14171a';
+  let size = 78;
+  ctx.font = `700 ${size}px ${FONT_DISPLAY}`;
+  while (ctx.measureText(sub).width > 470 && size > 40) ctx.font = `700 ${(size -= 4)}px ${FONT_DISPLAY}`;
+  ctx.fillText(sub, 256, 122);
 }
 
 function leaseTexture() {
@@ -151,23 +157,28 @@ export function createMoney() {
 
   // ---------- the parties, each behind a place card ----------
   const YAW = 0.3;
-  // `foot` is how many blocks square this party's pile is: wide and low where the pile
-  // stands in front of its own card
+  // Under each seat's name, who sat there in one real deal (Abilene, until another is
+  // picked). `foot` is how many blocks square the party's pile is: wide and low where it
+  // stands in front of its own card.
   const CARDS = {
-    landowner: { at: [-4.9, -5.4], name: 'Landowner', foot: 4 },
-    tenant: { at: [0, -5.9], name: 'Tenant', sub: 'one long lease', foot: 4 },
-    lender: { at: [4.9, -5.4], name: 'Lender', sub: 'paid first', foot: 6 },
-    developer: { at: [-6.1, -0.9], name: 'Developer', sub: 'the site, and the promote', foot: 3 },
-    builder: { at: [6.1, -0.9], name: 'Builders', sub: 'and equipment makers', foot: 6 },
-    partner: { at: [-2.3, 5.2], name: 'Equity partner', sub: 'an infrastructure fund', foot: 4 },
-    bonds: { at: [3.4, 5.2], name: 'Long-term lenders', sub: 'cheaper, longer debt', foot: 4 },
+    landowner: { at: [-4.9, -5.4], name: 'Landowner', sub: 'Lancium', foot: 4 },
+    tenant: { at: [0, -5.9], name: 'Tenant', sub: 'Oracle', foot: 4 },
+    lender: { at: [4.9, -5.4], name: 'Lender', sub: 'JPMorgan', foot: 6 },
+    developer: { at: [-6.1, -0.9], name: 'Developer', sub: 'Crusoe', foot: 3 },
+    builder: { at: [6.1, -0.9], name: 'Builders', sub: 'Crusoe', foot: 6 },
+    partner: { at: [-2.3, 5.2], name: 'Equity partner', sub: 'Blue Owl', foot: 4 },
+    bonds: { at: [3.4, 5.2], name: 'Long-term lenders', sub: '', foot: 4 },
   };
   const cardBack = solid(0xdfe4e5, { roughness: 0.8 });
   for (const [id, c] of Object.entries(CARDS)) {
     const g = new THREE.Group();
     g.position.set(c.at[0], 0, c.at[1]);
     g.rotation.y = YAW;
-    const face = new THREE.MeshStandardMaterial({ map: cardTexture(c.name, c.sub), roughness: 0.8 });
+    const [cv, ctx] = makeCanvas(512, 192);
+    c.ctx = ctx;
+    c.map = canvasTexture(cv);
+    drawCard(ctx, c.name, c.sub);
+    const face = new THREE.MeshStandardMaterial({ map: c.map, roughness: 0.8 });
     const m = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.08, 0.05), [cardBack, cardBack, cardBack, cardBack, face, cardBack]);
     m.position.y = 0.52;
     m.rotation.x = -0.3;
@@ -243,7 +254,13 @@ export function createMoney() {
   for (let i = 0; i < SPLIT.partner; i++) SENIOR.push('partner');
   for (let i = 0; i < SPLIT.dev; i++) SENIOR.push('dev');
 
-  const readout = { phase: 'x', done: 0, now: -1, year: 1, rent: 144 };
+  // when each part of the lease step begins, and where its row of yearly rent stands
+  const LEASE = { month: 0.13, year: 0.3, more: 0.36, total: 0.86 };
+  const LOAN_META = 0.8; // when the loan step turns to how Meta did it
+  const ROW_X = -3.3;
+  const ROW_STEP = 0.62;
+  const ROW_Z = 3.3;
+  const readout = { phase: 'x', done: 0, now: -1, month: 1, year: 1, rent: 144 };
   const view = { mode: 'parties', u: 0, cards: {} };
   const showCards = (ids) => {
     for (const [id, c] of Object.entries(CARDS)) c.group.visible = ids.includes(id);
@@ -332,7 +349,9 @@ export function createMoney() {
       hide(B.chips);
     },
 
-    // one signature, and fifteen years of rent behind it
+    // The lease, in the order it pays: signed, then twelve months of rent one after another,
+    // then fourteen more years, each a bar a little taller than the last. At the end the
+    // first seven years turn pale: that much rent is what the building cost.
     lease(u) {
       showCards(['tenant']);
       siteTile.visible = trayPlate.visible = true;
@@ -342,27 +361,33 @@ export function createMoney() {
         m.scale.y = 1;
         m.position.set(TILE.x - 0.6 + k * 0.4, 0.28, TILE.z);
       });
-      const sign = easeInOutCubic(span(u, 0.02, 0.12));
+      const sign = easeInOutCubic(span(u, 0.02, 0.1));
       lease.visible = true;
       arc(_p.set(CARDS.tenant.pile.x, 0.9, CARDS.tenant.pile.z), LEASE_AT, sign, 2.4, lease.position);
       lease.rotation.set(-0.25, YAW, 0);
-      // each year's rent lands as its own stack, in a row along the front of the table
+      const from = slot(0, CARDS.tenant.pile, 1, new V3());
+      // how much of the rent, counted from the first block, it takes to pay for the building
+      const paid = smoothstep(LEASE.total, LEASE.total + 0.08, u) * N.build;
       let year = 0;
       for (let k = 0; k < YEARS; k++) {
-        const t0 = 0.16 + k * 0.05;
-        if (u >= t0 + 0.02) year = k + 1;
-        const base = _q.set(-6.86 + k * 0.98, 0, 3.6);
+        // the first year is paid slowly, a month at a time; the rest arrive a year at a time
+        const t0 = k ? LEASE.more + (k - 1) * 0.034 : LEASE.month;
+        const dur = k ? 0.02 : 0.14;
+        if (u >= t0 + dur) year = k + 1;
         for (let j = 0; j < RENT[k]; j++) {
-          const e = easeOutCubic(span(u, t0 + (j / RENT[k]) * 0.03, t0 + 0.03 + (j / RENT[k]) * 0.03));
-          const p = slot(j, base, 2, _p);
-          p.y += (1 - e) * 3;
-          put(B.rent, RENT_AT[k] + j, p, clamp(e * 5));
-          paint(B.rent, RENT_AT[k] + j, COL.rent, 1, COL.rent);
+          const e = easeInOutCubic(span(u, t0 + (j / RENT[k]) * dur, t0 + (j / RENT[k]) * dur + 0.035));
+          // a bar two blocks deep, a year to a bar
+          _p.set(ROW_X + k * ROW_STEP, P / 2 + Math.floor(j / 2) * P, ROW_Z + ((j % 2) - 0.5) * P);
+          arc(from, _p, e, 2.6);
+          const g = RENT_AT[k] + j;
+          put(B.rent, g, _a, clamp(e * 8));
+          paint(B.rent, g, COL.cost, clamp(paid - g), COL.rent);
         }
       }
-      readout.phase = u < 0.16 ? 'sign' : u > 0.93 ? 'total' : 'rent';
+      readout.month = clamp(Math.ceil(span(u, LEASE.month, LEASE.month + 0.16) * 12), 1, 12);
       readout.year = Math.max(1, year);
       readout.rent = Math.round(144 * 1.03 ** (Math.max(1, year) - 1));
+      readout.phase = u < LEASE.month ? 'sign' : u < LEASE.year ? 'price' : u < LEASE.more ? 'year' : u < LEASE.total ? 'rent' : 'total';
       for (const im of [B.build, B.gap, B.chips, B.refi]) hide(im);
     },
 
@@ -391,7 +416,9 @@ export function createMoney() {
       for (const im of [B.gap, B.rent, B.refi]) hide(im);
     },
 
-    // who pays for the building: the loan at the bottom, the equity on top of it
+    // who pays for the building: the loan at the bottom, the equity on top of it. Then the
+    // same stack the way Meta financed its Hyperion campus: nine-tenths of it borrowed, by
+    // a company Meta owns a fifth of.
     loan(u) {
       showCards(['lender', 'partner', 'developer']);
       siteTile.visible = trayPlate.visible = lease.visible = false;
@@ -400,11 +427,15 @@ export function createMoney() {
       const wave = (a, b, i, n) => smoothstep(a + (i / n) * (b - a) * 0.7, a + (i / n) * (b - a) * 0.7 + (b - a) * 0.3, u);
       for (let i = 0; i < N.build; i++) {
         const who = SENIOR[i];
-        const k = who === 'lender' ? wave(0.12, 0.42, i, SPLIT.loan) : who === 'partner' ? wave(0.46, 0.72, i - SPLIT.loan, SPLIT.partner) : wave(0.78, 0.88, i - SPLIT.loan - SPLIT.partner, SPLIT.dev);
+        const k = who === 'lender' ? wave(0.1, 0.36, i, SPLIT.loan) : who === 'partner' ? wave(0.4, 0.6, i - SPLIT.loan, SPLIT.partner) : wave(0.64, 0.72, i - SPLIT.loan - SPLIT.partner, SPLIT.dev);
         put(B.build, i, slot(i, at, 5, _p));
         paint(B.build, i, COL[who], k);
+        // Meta's way: 90% bonds, 8% the fund's equity, 2% Meta's own
+        const m = wave(LOAN_META, LOAN_META + 0.12, i, N.build);
+        if (m > 0) B.build.setColorAt(i, _c.lerp(_d.setHex(i < 102 ? COL.refi : i < 111 ? COL.partner : COL.chips), m));
       }
-      readout.phase = u < 0.12 ? 'cost' : u < 0.46 ? 'debt' : u < 0.78 ? 'equity' : 'dev';
+      readout.phase = u < 0.1 ? 'cost' : u < 0.4 ? 'debt' : u < 0.64 ? 'equity' : u < LOAN_META ? 'dev' : 'meta';
+      letter(u >= LOAN_META ? HYPERION : null);
       for (const im of [B.gap, B.rent, B.refi, B.chips]) hide(im);
     },
 
@@ -445,7 +476,23 @@ export function createMoney() {
     },
   };
 
+  // The names on the place cards: the deal picked in the card, unless a step is talking
+  // about one deal in particular.
+  const HYPERION = { lender: 'Bond buyers', partner: 'Blue Owl', developer: 'Meta' };
+  let cast = null;
+  let lettered;
+  function letter(names) {
+    const want = names || cast;
+    if (want === lettered) return;
+    lettered = want;
+    for (const [id, c] of Object.entries(CARDS)) {
+      drawCard(c.ctx, c.name, want ? want[id] || '' : c.sub);
+      c.map.needsUpdate = true;
+    }
+  }
+
   function set(mode, u) {
+    if (mode !== 'loan') letter(null);
     view.mode = mode;
     view.u = u;
     readout.done = 0;
@@ -459,11 +506,10 @@ export function createMoney() {
   const VIEW = {
     table: at(0, 0.7, -0.4, 0.3, 0.6, 44),
     table2: at(0, 0.7, -0.4, 0.36, 0.58, 43),
-    rentA: at(0.2, 1.1, 2.2, 0.86, 0.4, 36),
-    rentB: at(0.6, 1.2, 2.2, 0.8, 0.38, 36),
-    rentAll: at(0.4, 1.0, 1.4, 0.74, 0.44, 40),
-    bill: at(0, 2.5, 0.2, 0.42, 0.3, 36),
-    bill2: at(0, 2.7, 0.2, 0.34, 0.27, 38),
+    rentA: at(0.8, 1.9, 0.2, 0.3, 0.46, 40),
+    rentB: at(0.9, 2.1, 0.2, 0.4, 0.44, 40),
+    bill: at(0, 3.1, 0.2, 0.42, 0.28, 40),
+    bill2: at(0, 3.4, 0.2, 0.34, 0.25, 42),
     stack: at(0, 1.2, -0.4, 0.34, 0.5, 43),
     stack2: at(0, 1.2, -0.4, 0.28, 0.5, 43),
     sold: at(0, 2.0, -0.4, 0.34, 0.44, 43),
@@ -471,7 +517,7 @@ export function createMoney() {
   };
   const KEYS = {
     parties: [[0, 'table'], [1, 'table2']],
-    lease: [[0, 'table'], [0.16, 'rentA'], [0.5, 'rentA'], [0.86, 'rentB'], [0.96, 'rentAll'], [1, 'rentAll']],
+    lease: [[0, 'table'], [0.1, 'table'], [0.2, 'rentA'], [1, 'rentB']],
     bill: [[0, 'bill'], [1, 'bill2']],
     loan: [[0, 'stack'], [1, 'stack2']],
     split: [[0, 'sold'], [0.36, 'sold'], [0.6, 'sold2'], [1, 'sold2']],
@@ -508,24 +554,29 @@ export function createMoney() {
       T('refi', 'The construction loan, repaid', pileTop('lender', 74), 'n', STEP[6] + 0.09, 1.01),
     ],
     lease: [
-      T('y1', 'Year 1', [-6.86, 2.3, 3.6], 'n', 0.2, 0.9),
-      T('y15', 'Year 15', [-6.86 + 14 * 0.98, 3.2, 3.6], 'n', 0.9, 1.01),
-      T('doc', 'Signed before anything is built', [LEASE_AT.x, 2.0, LEASE_AT.z], 'n', 0.12, 0.3),
+      T('doc', 'Signed before anything is built', [LEASE_AT.x, 2.0, LEASE_AT.z], 'n', 0.07, LEASE.month),
+      T('m', 'a month, from the tenant', [ROW_X, 2.2, ROW_Z], 'n', LEASE.month + 0.02, LEASE.year, '$12M'),
+      T('y1', 'Year 1', [ROW_X, 3.5, ROW_Z], 'n', LEASE.year, LEASE.total, '$144M'),
+      T('y15', 'Year 15', [ROW_X + 14 * ROW_STEP, 5.4, ROW_Z], 'n', 0.83, 1.01, '$218M'),
+      T('cost', 'pays for the building', [ROW_X + 3 * ROW_STEP, 4.3, ROW_Z], 'n', LEASE.total + 0.06, 1.01, '7 years'),
     ],
     bill: [
-      T('b', 'The building, with its power and cooling', [-2.2, 2.7, 0.2], 'n', 0.3, 1.01, '$1.13B'),
-      T('c', 'Chips and servers', [2.2, 5.8, 0.2], 'n', 0.86, 1.01, '$2.82B'),
+      T('b', 'The building: $1.13 billion', [-2.2, 2.7, 0.2], 'n', 0.3, 1.01, '23%'),
+      T('c', 'Chips and servers: $3.74 billion', [2.2, 7.5, 0.2], 'n', 0.86, 1.01, '77%'),
     ],
     loan: [
-      T('l', 'The loan', [1.2, 0.8, 1.3], 'e', 0.3, 1.01, '65%'),
-      T('p', 'The equity partner', [1.2, 1.95, 1.3], 'e', 0.62, 1.01, '33%'),
-      T('d', 'The developer', [1.2, 2.5, 1.3], 'e', 0.86, 1.01, '2%'),
+      T('l', 'The loan', [1.2, 0.8, 1.3], 'e', 0.26, LOAN_META, '65%'),
+      T('p', 'The equity partner', [1.2, 1.95, 1.3], 'e', 0.52, LOAN_META, '33%'),
+      T('d', 'The developer', [1.2, 2.5, 1.3], 'e', 0.7, LOAN_META, '2%'),
+      T('mb', 'Bonds, to 2049, at 6.58%', [1.2, 1.1, 1.3], 'e', LOAN_META + 0.07, 1.01, '90%'),
+      T('mo', 'Blue Owl’s funds', [1.2, 2.0, 1.3], 'e', LOAN_META + 0.1, 1.01, '8%'),
+      T('mm', 'Meta itself', [1.2, 2.9, 1.3], 'e', LOAN_META + 0.12, 1.01, '2%'),
     ],
     split: [
       T('v', 'Worth, once leased', [0, 4.5, 0.2], 'n', 0.3, 0.4, '$2.22B'),
-      T('l', 'Its loan back, with interest', pileTop('lender', 74), 'n', 0.52, 1.01, '$735M'),
-      T('p', 'To the equity partner', pileTop('partner', 121, 6), 'n', 0.74, 1.01, '$1.22B'),
-      T('d', 'To the developer', pileTop('developer', 27), 'n', 0.92, 1.01, '$270M'),
+      T('l', 'of the profit. Its loan back, with interest', pileTop('lender', 74), 'n', 0.52, 1.01, '0%'),
+      T('p', 'of the profit: $840 million', pileTop('partner', 121, 6), 'n', 0.74, 1.01, '77%'),
+      T('d', 'of the profit: $250 million', pileTop('developer', 27), 'n', 0.92, 1.01, '23%'),
     ],
   };
 
@@ -539,6 +590,12 @@ export function createMoney() {
     pose,
     night: () => 0,
     tagsAt: (mode, u) => (TAGS[mode] || []).filter((t) => u >= t.from && u < t.to),
+    /** Seat a real deal at the table: a name for each place card, or none. */
+    setCast(names) {
+      cast = names;
+      lettered = undefined;
+      letter(null);
+    },
     update() {},
   };
 }
