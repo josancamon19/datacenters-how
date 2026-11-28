@@ -35,9 +35,10 @@ const GATE_X = -8.5;
 const TANK = { x: 26.5, z: 19 };
 const FEED_Z = -12;
 // one colour each for the four things that run past the site, here and in the card's key
-export const KEY = { power: 0xf5c518, gas: 0xe8743b, fiber: 0x6a4df0, water: 0x4f86bb };
-// when each of them is picked out in the step that finds the site, and when all four are
-const LAND = [0.1, 0.3, 0.5, 0.68, 0.84];
+export const KEY = { land: 0xa39c62, power: 0xf5c518, gas: 0xe8743b, fiber: 0x6a4df0, water: 0x4f86bb };
+// when each thing on the list is picked out in the step that finds the site (the land
+// itself, then the four lines), and last when all of them are
+const LAND = [0.06, 0.22, 0.4, 0.56, 0.7, 0.84];
 
 export const LAYERS = ['shell', 'net', 'racks', 'cooling', 'gear', 'onsite', 'grid', 'land'];
 const LIFT = { land: 0, grid: 6, onsite: 6, gear: 4.6, cooling: 4.6, racks: 11, net: 17, shell: 25 };
@@ -353,6 +354,7 @@ export function createCampus() {
     water: glow(ribbon(creek, 11, 0.09), 0x4f86bb),
     homes: glow(ribbon([[-27, 40], [58, 40]], 10.5, 0.08), C.yellow),
     pads: glow(ribbon([[HALL_X[0] - 6, HALL_Z], [HALL_X[3] + 9, HALL_Z]], 16, 0.08), C.yellow),
+    land: glow(ribbon([[PARCEL.x0, (PARCEL.z0 + PARCEL.z1) / 2], [PARCEL.x1, (PARCEL.z0 + PARCEL.z1) / 2]], PARCEL.z1 - PARCEL.z0, 0.085), 0xffffff),
   };
 
   // The same three again, drawn bold enough to pick out from high above. Each is lit when
@@ -879,21 +881,22 @@ export function createCampus() {
   const PHASE = [0.06, 0.36, 0.66, 0.95];
 
   const MODES = {
-    // found: a field with four things running past it. Each is picked out in turn and
-    // stays on, fainter, and at the end all four are lit together.
+    // found: the list of what a site needs, gone down one at a time. The land itself, then
+    // the four things running past it. Each stays on, fainter, and at the end all are lit.
     land(u, st) {
-      const all = smoothstep(LAND[4], LAND[4] + 0.05, u);
+      const ids = ['land', 'power', 'gas', 'fiber', 'water'];
+      const all = smoothstep(LAND[5], LAND[5] + 0.05, u);
       let now = -1;
       let done = 0;
-      ['power', 'gas', 'fiber', 'water'].forEach((id, i) => {
+      ids.forEach((id, i) => {
         const met = smoothstep(LAND[i], LAND[i] + 0.04, u);
         const own = met * (1 - smoothstep(LAND[i + 1] - 0.03, LAND[i + 1] + 0.01, u));
-        st.hl[id] = Math.max(own, met * 0.4, all);
+        st.hl[id] = id === 'land' ? own * 0.8 : Math.max(own, met * 0.4, all);
         if (u >= LAND[i]) now = i;
         if (u >= LAND[i + 1] - 0.02) done = i + 1;
       });
       readout.done = done;
-      readout.now = done === 4 ? -1 : now;
+      readout.now = done === ids.length ? -1 : now;
       readout.phase = 'x';
     },
     // checked: eight questions, in the order they kill deals
@@ -1079,7 +1082,7 @@ export function createCampus() {
     four2: at(W(-6, 0.5, 4), 0.3, 0.46, 42),
   };
   const KEYS = {
-    land: [[0, 'wide'], [LAND[0] + 0.04, 'map'], [LAND[4], 'map2'], [1, 'wide2']],
+    land: [[0, 'wide'], [LAND[0] + 0.06, 'map'], [LAND[5], 'map2'], [1, 'wide2']],
     audit: [
       [0, 'wide2'],
       [CHECKS[0][0] + 0.03, 'line'],
@@ -1141,11 +1144,11 @@ export function createCampus() {
   const T = (id, text, p, dir, from, to) => ({ id, text, at: W(p[0], p[1], p[2]), dir, from, to });
   const TAGS = {
     land: [
-      T('parcel', 'The field: about 130 acres', [16, 0.3, 4], 'n', 0.02, 1.01),
-      { ...T('power', 'a 345,000-volt line', [-12, 7.4, LINE_Z], 'n', LAND[0] + 0.03, 1.01), big: 'Power', color: KEY.power },
-      { ...T('gas', 'a pipeline, buried', [PIPE_X, 0.8, 4], 'w', LAND[1] + 0.03, 1.01), big: 'Gas', color: KEY.gas },
-      { ...T('fiber', 'long-haul cable, along the road', [2, 0.6, ROAD_Z - 2], 'n', LAND[2] + 0.03, 1.01), big: 'Fiber', color: KEY.fiber },
-      { ...T('water', 'a creek, and the ground it floods', [-57, 0.5, 14], 'e', LAND[3] + 0.03, 1.01), big: 'Water', color: KEY.water },
+      { ...T('land', '130 acres here: 920 by 550 metres', [14, 0.3, 2], 'n', 0.02, 1.01), big: 'Land', color: KEY.land },
+      { ...T('power', 'a 345,000-volt line', [-12, 7.4, LINE_Z], 'n', LAND[1] + 0.03, 1.01), big: 'Power', color: KEY.power },
+      { ...T('gas', 'a pipeline, buried', [PIPE_X, 0.8, 4], 'w', LAND[2] + 0.03, 1.01), big: 'Gas', color: KEY.gas },
+      { ...T('fiber', 'long-haul cable, along the road', [2, 0.6, ROAD_Z - 2], 'n', LAND[3] + 0.03, 1.01), big: 'Fiber', color: KEY.fiber },
+      { ...T('water', 'a creek, and the ground it floods', [-57, 0.5, 14], 'e', LAND[4] + 0.03, 1.01), big: 'Water', color: KEY.water },
     ],
     audit: [
       T('a0', 'Is there room on this line, in writing?', [-12, 6.8, LINE_Z], 'n', CHECKS[0][0], CHECKS[1][0]),

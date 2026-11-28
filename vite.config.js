@@ -36,7 +36,7 @@ function stepHtml(s, i) {
     `<h2>${esc(s.title)}</h2>`,
     paras(s.body),
     s.neck ? p(`Bottleneck ${s.neck.n}: ${s.neck.text}`) : '',
-    s.checklist ? `<ol>${s.checklist.items.map(([name, text]) => `<li><b>${esc(name)}.</b> ${esc(text || '')}</li>`).join('')}</ol>` : '',
+    s.checklist ? `<ol>${s.checklist.items.map(([name, text, , amount]) => `<li><b>${esc(name)}${amount ? `: ${esc(amount)}` : ''}.</b> ${esc(text || '')}</li>`).join('')}</ol>` : '',
     s.compare ? `<table><tr><td></td>${s.compare.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${s.compare.rows.map(([k, ...v]) => `<tr><th>${esc(k)}</th>${v.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>` : '',
     s.readout ? phases(said(s.id)) : '',
     s.deals ? DEALS.map((d) => `<h3>${esc(d.name)}</h3><ul>${[...SEATS.filter(([k]) => d.seats[k]).map(([k, role]) => [role, d.seats[k]]), ...(d.extra || [])].map(([role, who]) => `<li><b>${esc(role)}:</b> ${esc(who)}</li>`).join('')}</ul>`).join('') : '',

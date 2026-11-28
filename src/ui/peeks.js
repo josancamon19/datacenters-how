@@ -61,6 +61,40 @@ const NOTES = [
     ],
     src: [S.semi('elon-is-doing-it-again-spacex-will'), ['Yahoo Finance', 'https://finance.yahoo.com/news/iren-signs-microsoft-9-7-132523930.html']],
   })],
+  ['find', '50 to 100 acres', () => ({
+    title: 'How much land the largest took',
+    body: [
+      rows([
+        ['Vantage’s Frontier, Texas: 1.4 GW', '1,200 acres'],
+        ['Amazon’s Rainier, Indiana: 2.2 GW', '1,200 acres'],
+        ['Microsoft’s Fairwater, Atlanta', '85 acres'],
+        ['xAI’s Colossus 2, Memphis', 'a warehouse and 100 acres'],
+      ]),
+      cap('The first two work out at half an acre to an acre a megawatt. The last two show how little a site can do with, if it must.'),
+    ],
+    src: [['Vantage', 'https://vantage-dc.com/data-center-locations/north-america/shackelford-county-tx'], ['Data Center Frontier', 'https://www.datacenterfrontier.com/machine-learning/article/55299331/amazons-project-rainier-sets-new-standard-for-ai-supercomputing-at-scale'], S.semi('xais-colossus-2-first-gigawatt-datacenter')],
+  })],
+  ['find', '125 MW', () => ({
+    title: 'From the chips up to the site',
+    body: [
+      rows([
+        ['72 GPUs, at 1.4 kW each', 'about 100 kW'],
+        ['One rack, with its processors and switches', '135 kW'],
+        ['Cooling and losses, as allowed for here', 'a quarter on top'],
+      ]),
+      cap('So 100 MW of racks is about 125 MW at the fence. The newest liquid-cooled designs claim less: 10% to 15% on top.'),
+    ],
+    src: [['Lenovo', 'https://lenovopress.lenovo.com/lp2357'], ['Nvidia', 'https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era'], S.semi('elon-is-doing-it-again-spacex-will')],
+  })],
+  ['find', '25 million cubic feet a day', () => ({
+    title: 'Gas has to be promised, not just near',
+    body: [
+      p('One Texas campus, Nexus Hubbard, has 150 million cubic feet a day under contract from its pipeline company: enough for about 750 MW.'),
+      p('Its air permit application covers 5,230 MW, seven times that. A pipeline on the map is not gas you can burn. What counts is how much the pipeline company will commit.'),
+      cap('The 25 million cubic feet here is arithmetic on that contract.'),
+    ],
+    src: [S.semi('what-is-so-hard-about-behind-the')],
+  })],
   // ---------- 03 audit ----------
   ['audit', 'The power is real', () => ({
     title: 'A lease lost to a late connection',

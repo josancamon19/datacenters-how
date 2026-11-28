@@ -33,7 +33,8 @@ function buildStep(s, i) {
           'ol',
           { class: `checks${s.checklist.ordered ? ' is-ordered' : ''}${s.checklist.key ? ' is-key' : ''}`, dataset: { checks: s.id } },
           // a key to the picture gives each row the colour of the thing it names
-          s.checklist.items.map(([name, text, color]) => el('li', { style: color ? `--c:${color}` : null }, [el('b', { text: name }), text ? el('span', { text }) : null]))
+          // and, where the list is a list of needs, how much of each
+          s.checklist.items.map(([name, text, color, amount]) => el('li', { style: color ? `--c:${color}` : null }, [el('b', { text: name }), amount ? el('em', { text: amount }) : null, text ? el('span', { text }) : null]))
         )
       : null,
     s.compare
