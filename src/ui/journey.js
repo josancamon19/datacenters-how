@@ -28,8 +28,9 @@ function buildStep(s, i) {
     s.checklist
       ? el(
           'ol',
-          { class: `checks${s.checklist.ordered ? ' is-ordered' : ''}`, dataset: { checks: s.id } },
-          s.checklist.items.map(([name, text]) => el('li', {}, [el('b', { text: name }), text ? el('span', { text }) : null]))
+          { class: `checks${s.checklist.ordered ? ' is-ordered' : ''}${s.checklist.key ? ' is-key' : ''}`, dataset: { checks: s.id } },
+          // a key to the picture gives each row the colour of the thing it names
+          s.checklist.items.map(([name, text, color]) => el('li', { style: color ? `--c:${color}` : null }, [el('b', { text: name }), text ? el('span', { text }) : null]))
         )
       : null,
     s.compare
@@ -199,7 +200,7 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
   // ---------- tags on object scenes ----------
   const tagEls = {};
   const liveTags = new Set();
-  function tag(id, x, y, dir, big, text) {
+  function tag(id, x, y, dir, big, text, color) {
     // skip a label that would sit under the masthead, off the page, or in the text column
     if (y < 78 || y > stage.h - 24 || (stage.w > 860 && x < stage.w * 0.41)) return;
     let node = tagEls[id];
@@ -213,6 +214,9 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
       node.replaceChildren(...(big ? [el('b', { text: big })] : []), text);
     }
     node.dataset.dir = dir || 'e';
+    // a label for one of several colour-coded things wears that colour on its edge
+    node.classList.toggle('has-key', color != null);
+    if (color != null) node.style.setProperty('--c', `#${color.toString(16).padStart(6, '0')}`);
     node.style.setProperty('--x', `${x.toFixed(1)}px`);
     node.style.setProperty('--y', `${y.toFixed(1)}px`);
     node.classList.add('is-on');
@@ -499,7 +503,7 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
         if (g.parent) g.parent.localToWorld(_v.copy(g.at));
         else _v.copy(g.at);
         stage.project(_v, _p);
-        tag(`${seg.actor}:${g.id}`, _p.x, _p.y, g.dir, g.big || null, g.text);
+        tag(`${seg.actor}:${g.id}`, _p.x, _p.y, g.dir, g.big || null, g.text, g.color);
       }
     }
     flushTags();

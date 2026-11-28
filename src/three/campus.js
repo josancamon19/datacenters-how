@@ -34,6 +34,10 @@ const ROAD_Z = 33;
 const GATE_X = -8.5;
 const TANK = { x: 26.5, z: 19 };
 const FEED_Z = -12;
+// one colour each for the four things that run past the site, here and in the card's key
+export const KEY = { power: 0xf5c518, gas: 0xe8743b, fiber: 0x6a4df0, water: 0x4f86bb };
+// when each of them is picked out in the step that finds the site, and when all four are
+const LAND = [0.1, 0.3, 0.5, 0.68, 0.84];
 
 export const LAYERS = ['shell', 'net', 'racks', 'cooling', 'gear', 'onsite', 'grid', 'land'];
 const LIFT = { land: 0, grid: 6, onsite: 6, gear: 4.6, cooling: 4.6, racks: 11, net: 17, shell: 25 };
@@ -320,7 +324,7 @@ export function createCampus() {
   lines(land, wirePts, inkLine(0.55));
 
   // the gas pipeline: buried, so all that shows is a line of marker posts
-  const gasPosts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 0.9, 0.22), M('land', C.yellow, { roughness: 0.6 }), 11);
+  const gasPosts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 0.9, 0.22), M('land', KEY.gas, { roughness: 0.6 }), 11);
   for (let i = 0; i < 11; i++) gasPosts.setMatrixAt(i, m4.makeTranslation(PIPE_X, 0.45, -42 + i * 8.4));
   reg(gasPosts, land, { pick: false });
   const dashed = (pts, color, dash = 1.2, gap = 0.9) => {
@@ -329,9 +333,9 @@ export function createCampus() {
     l.raycast = () => {};
     return l;
   };
-  land.add(dashed([v(PIPE_X, 0.07, -46), v(PIPE_X, 0.07, 46)], 0x8a6d00));
+  land.add(dashed([v(PIPE_X, 0.07, -46), v(PIPE_X, 0.07, 46)], 0x9a4a1c));
   // long-haul fiber follows the road
-  const FIBER = 0x6a4df0;
+  const FIBER = KEY.fiber;
   land.add(dashed([v(-64, 0.07, ROAD_Z - 2), v(64, 0.07, ROAD_Z - 2)], FIBER, 0.7, 0.7));
 
   // corridors of light, to point at one of those at a time
@@ -344,12 +348,60 @@ export function createCampus() {
   };
   const HL = {
     power: glow(ribbon([[-64, LINE_Z], [64, LINE_Z]], 6, 0.08), C.yellow),
-    gas: glow(ribbon([[PIPE_X, -46], [PIPE_X, 46]], 4.5, 0.08), C.yellow),
+    gas: glow(ribbon([[PIPE_X, -46], [PIPE_X, 46]], 4.5, 0.08), KEY.gas),
     fiber: glow(ribbon([[-64, ROAD_Z - 2], [64, ROAD_Z - 2]], 2.2, 0.08), FIBER),
     water: glow(ribbon(creek, 11, 0.09), 0x4f86bb),
     homes: glow(ribbon([[-27, 40], [58, 40]], 10.5, 0.08), C.yellow),
     pads: glow(ribbon([[HALL_X[0] - 6, HALL_Z], [HALL_X[3] + 9, HALL_Z]], 16, 0.08), C.yellow),
   };
+
+  // The same three again, drawn bold enough to pick out from high above. Each is lit when
+  // the story points at it: the wires thicken, the buried pipe shows through the ground,
+  // the cable under the road verge lights up, and beads of light run along whichever is on.
+  const boldMat = {};
+  const BOLD = {};
+  for (const id of ['power', 'gas', 'fiber']) {
+    boldMat[id] = new THREE.MeshBasicMaterial({ color: KEY[id], transparent: true, opacity: 0, depthWrite: false });
+    BOLD[id] = new THREE.Group();
+    BOLD[id].renderOrder = 3;
+    land.add(BOLD[id]);
+  }
+  const boldMesh = (id, geo) => {
+    const m = new THREE.Mesh(geo, boldMat[id]);
+    m.raycast = () => {};
+    m.renderOrder = 3;
+    BOLD[id].add(m);
+    return m;
+  };
+  const wirePath = [];
+  for (let n = 0; n < PYLONS.length - 1; n++) {
+    arms(PYLONS[n]).forEach((a, i) => {
+      const b = arms(PYLONS[n + 1])[i];
+      const pts = [];
+      for (let k = 0; k <= 8; k++) pts.push(a.clone().lerp(b, k / 8).add(v(0, -0.9 * 4 * (k / 8) * (1 - k / 8), 0)));
+      boldMesh('power', new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 10, 0.34, 5));
+      if (i === 2) wirePath.push(...pts);
+    });
+  }
+  boldMesh('gas', new THREE.CylinderGeometry(0.5, 0.5, BASE.d, 10)).rotation.x = Math.PI / 2;
+  BOLD.gas.position.set(PIPE_X, 0.55, 0);
+  boldMesh('fiber', new THREE.BoxGeometry(BASE.w, 0.5, 0.5)).position.set(0, 0.3, ROAD_Z - 2);
+  const FLOW = [
+    { id: 'power', path: wirePath, hex: 0xfff3b4, speed: 16 },
+    { id: 'gas', path: [v(PIPE_X, 0.6, -46), v(PIPE_X, 0.6, 46)], hex: 0xffd9bf, speed: 9 },
+    { id: 'fiber', path: [v(-64, 0.5, ROAD_Z - 2), v(64, 0.5, ROAD_Z - 2)], hex: 0xdcd4ff, speed: 26 },
+  ];
+  const PER_FLOW = 16;
+  const flow = new THREE.InstancedMesh(new THREE.SphereGeometry(0.8, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), FLOW.length * PER_FLOW);
+  flow.raycast = () => {};
+  flow.frustumCulled = false;
+  flow.renderOrder = 4;
+  land.add(flow);
+  FLOW.forEach((f, k) => {
+    f.lens = f.path.slice(1).map((q, i) => q.distanceTo(f.path[i]));
+    f.total = f.lens.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < PER_FLOW; i++) flow.setColorAt(k * PER_FLOW + i, new THREE.Color(f.hex));
+  });
 
   // the parcel line, staked out corner to corner
   const boundaryPts = [];
@@ -452,7 +504,7 @@ export function createCampus() {
     steel: M('onsite', 0xaab3b9, { roughness: 0.4, metalness: 0.6 }),
     stack: M('onsite', 0x8d969c, { roughness: 0.5, metalness: 0.4 }),
     battery: M('onsite', 0xe9ecea, { roughness: 0.6 }),
-    gas: M('onsite', C.yellow, { roughness: 0.5, metalness: 0.2 }),
+    gas: M('onsite', KEY.gas, { roughness: 0.5, metalness: 0.2 }),
   };
   const plantPad = box(onsite, PLANT.w, 0.08, PLANT.d, 0, 0.04, 0, om.pad, { shadow: false, edge: softEdge });
   const GENSETS = 8;
@@ -755,6 +807,11 @@ export function createCampus() {
       m.visible = a > 0.005;
       m.material.opacity = a * 0.42;
     }
+    for (const id of Object.keys(BOLD)) {
+      const a = st.hl[id] || 0;
+      BOLD[id].visible = a > 0.01;
+      boldMat[id].opacity = Math.min(1, a * 1.1);
+    }
     borings.visible = st.borings > 0.01;
     borings.scale.y = Math.max(0.01, st.borings);
 
@@ -822,10 +879,22 @@ export function createCampus() {
   const PHASE = [0.06, 0.36, 0.66, 0.95];
 
   const MODES = {
-    // found: an empty field with three things running past it
+    // found: a field with four things running past it. Each is picked out in turn and
+    // stays on, fainter, and at the end all four are lit together.
     land(u, st) {
-      st.hl = { power: bump(u, 0.1, 0.32), gas: bump(u, 0.34, 0.54), fiber: bump(u, 0.56, 0.74), water: bump(u, 0.76, 0.93) };
-      readout.phase = u < 0.1 ? 'field' : u < 0.33 ? 'power' : u < 0.55 ? 'gas' : u < 0.75 ? 'fiber' : 'water';
+      const all = smoothstep(LAND[4], LAND[4] + 0.05, u);
+      let now = -1;
+      let done = 0;
+      ['power', 'gas', 'fiber', 'water'].forEach((id, i) => {
+        const met = smoothstep(LAND[i], LAND[i] + 0.04, u);
+        const own = met * (1 - smoothstep(LAND[i + 1] - 0.03, LAND[i + 1] + 0.01, u));
+        st.hl[id] = Math.max(own, met * 0.4, all);
+        if (u >= LAND[i]) now = i;
+        if (u >= LAND[i + 1] - 0.02) done = i + 1;
+      });
+      readout.done = done;
+      readout.now = done === 4 ? -1 : now;
+      readout.phase = 'x';
     },
     // checked: eight questions, in the order they kill deals
     audit(u, st) {
@@ -990,6 +1059,9 @@ export function createCampus() {
     wide: at(W(0, 0, 2), 0.5, 0.56, 55),
     wide2: at(W(0, 0, 2), 0.72, 0.52, 53),
     wide3: at(W(0, 0, 2), 0.34, 0.6, 55),
+    // high enough to read the site like a map
+    map: at(W(0, 0, 3), 0.4, 0.84, 51),
+    map2: at(W(0, 0, 3), 0.58, 0.78, 50),
     high: at(W(0, 0, 0), 0.5, 0.86, 56),
     line: at(W(-22, 2, -26), 0.86, 0.36, 30),
     pipe: at(W(42, 0, -6), -0.36, 0.5, 34),
@@ -1007,7 +1079,7 @@ export function createCampus() {
     four2: at(W(-6, 0.5, 4), 0.3, 0.46, 42),
   };
   const KEYS = {
-    land: [[0, 'wide'], [0.1, 'wide'], [0.2, 'line'], [0.3, 'line'], [0.42, 'pipe'], [0.52, 'pipe'], [0.63, 'road'], [0.72, 'road'], [0.83, 'creek'], [0.91, 'creek'], [1, 'wide2']],
+    land: [[0, 'wide'], [LAND[0] + 0.04, 'map'], [LAND[4], 'map2'], [1, 'wide2']],
     audit: [
       [0, 'wide2'],
       [CHECKS[0][0] + 0.03, 'line'],
@@ -1069,11 +1141,11 @@ export function createCampus() {
   const T = (id, text, p, dir, from, to) => ({ id, text, at: W(p[0], p[1], p[2]), dir, from, to });
   const TAGS = {
     land: [
-      T('line', 'A 345,000-volt line', [-12, 6.8, LINE_Z], 'n', 0.12, 0.33),
-      T('pipe', 'A gas pipeline, buried', [PIPE_X, 1.2, -8], 'n', 0.36, 0.55),
-      T('fiber', 'Long-haul fiber, along the road', [-2, 0.4, ROAD_Z - 2], 'n', 0.58, 0.75),
-      T('creek', 'A creek, and the ground it floods', [-55, 0.4, 16], 'n', 0.78, 0.93),
-      T('parcel', 'About 130 acres of field', [0, 0.3, 0], 'n', 0.02, 0.1),
+      T('parcel', 'The field: about 130 acres', [16, 0.3, 4], 'n', 0.02, 1.01),
+      { ...T('power', 'a 345,000-volt line', [-12, 7.4, LINE_Z], 'n', LAND[0] + 0.03, 1.01), big: 'Power', color: KEY.power },
+      { ...T('gas', 'a pipeline, buried', [PIPE_X, 0.8, 4], 'w', LAND[1] + 0.03, 1.01), big: 'Gas', color: KEY.gas },
+      { ...T('fiber', 'long-haul cable, along the road', [2, 0.6, ROAD_Z - 2], 'n', LAND[2] + 0.03, 1.01), big: 'Fiber', color: KEY.fiber },
+      { ...T('water', 'a creek, and the ground it floods', [-57, 0.5, 14], 'e', LAND[3] + 0.03, 1.01), big: 'Water', color: KEY.water },
     ],
     audit: [
       T('a0', 'Is there room on this line, in writing?', [-12, 6.8, LINE_Z], 'n', CHECKS[0][0], CHECKS[1][0]),
@@ -1149,6 +1221,23 @@ export function createCampus() {
         t.position.set(dir * x, 0, ROAD_Z + dir * 0.55);
         t.rotation.y = dir > 0 ? 0 : Math.PI;
       });
+      FLOW.forEach((f, k) => {
+        const a = view.st.hl[f.id] || 0;
+        for (let i = 0; i < PER_FLOW; i++) {
+          if (a < 0.3) {
+            flow.setMatrixAt(k * PER_FLOW + i, hidden);
+            continue;
+          }
+          let d = (((time * f.speed + (i * f.total) / PER_FLOW) % f.total) + f.total) % f.total;
+          let seg = 0;
+          while (seg < f.lens.length - 1 && d > f.lens[seg]) d -= f.lens[seg++];
+          _w.copy(f.path[seg]).lerp(f.path[seg + 1], d / f.lens[seg]);
+          const sc = 0.55 + 0.45 * a;
+          flow.setMatrixAt(k * PER_FLOW + i, m4.makeScale(sc, sc, sc).setPosition(_w.x, _w.y, _w.z));
+        }
+      });
+      flow.instanceMatrix.needsUpdate = true;
+      flow.visible = view.st.explode < 0.02;
       let n = 0;
       const st = view.st;
       halls.forEach((h, k) => {

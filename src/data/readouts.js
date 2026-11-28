@@ -3,13 +3,6 @@
 // sentence]; a function is handed the scene's readout and returns the pair.
 
 export const READOUTS = {
-  find: {
-    field: ['A field', 'About 130 acres, between a power line and a county road.'],
-    power: ['A high-voltage line', 'Lines this size move electricity across a state. Whether this one has 100 MW to spare is the first question.'],
-    gas: ['A gas pipeline', 'The other way to get power is to burn gas on the site. That needs a large pipeline close by, with fuel to spare.'],
-    fiber: ['Fiber', 'Long-haul fiber tends to follow roads and railways. A site wants two separate routes out.'],
-    water: ['A creek', 'And the ground it floods, which the parcel stays clear of.'],
-  },
   routes: {
     plan: ['The plan, on the ground', 'Four halls of 25 MW. Now for where the power comes from.'],
     grid: ['Route A: the grid', 'Build a substation and tap the line. The cheapest power there is, after a long wait.'],

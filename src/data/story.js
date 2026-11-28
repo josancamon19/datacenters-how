@@ -54,10 +54,21 @@ export const STEPS = [
     title: 'Hunt where power already runs',
     body: [
       'The search starts from a map of power lines, not a map of land. Utilities publish how much room their lines have. Grid operators publish who is already waiting to connect.',
-      'The commonest shortcut is an old industrial site. A retired coal plant, a smelter, a paper mill or a crypto mine already has a large substation and a connection.',
-      'This one is a field. Scroll to see what runs past it.',
+      'A data center needs things brought to it: electricity above all, gas if it will make its own, a link for its data, and sometimes water. This field has all four running past. Scroll to pick them out.',
     ],
-    readout: true,
+    checklist: {
+      key: true,
+      items: [
+        ['Power', 'A 345,000-volt line, the size that moves electricity across a state. Whether it has 100 MW to spare is the first question.', '#f5c518'],
+        ['Gas', 'A buried pipeline. The other way to get power is to burn gas on the site, which needs a large pipeline close by with fuel to spare.', '#e8743b'],
+        ['Fiber', 'Long-haul cable, carrying data in and out. It tends to follow roads and railways, and a site wants two separate routes.', '#6a4df0'],
+        ['Water', 'A creek, and the ground it floods. Some cooling needs water, and the buildings must stand clear of the flood.', '#4f86bb'],
+      ],
+    },
+    more: {
+      label: 'The commonest shortcut',
+      body: ['An old industrial site. A retired coal plant, a smelter, a paper mill or a crypto mine already has a large substation and a connection.'],
+    },
     note: 'The site is invented, to show the parts. They are drawn the size real ones are.',
     len: 300,
     view: 'object',

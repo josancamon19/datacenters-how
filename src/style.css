@@ -2486,3 +2486,36 @@ body.is-static .hero .col {
     white-space: normal;
   }
 }
+
+/* a key to the picture: each row wears the colour of the line it names, and is dim
+   until the picture has pointed at that line */
+.checks.is-key li::before {
+  top: 0.74rem;
+  left: 0;
+  width: 1.25rem;
+  height: 0.42rem;
+  border: 0;
+  background: var(--c);
+  opacity: 0.3;
+  transition: opacity 0.25s ease;
+}
+.checks.is-key li.is-on::before,
+.checks.is-key li.is-now::before {
+  background: var(--c);
+  opacity: 1;
+}
+.checks.is-key li.is-on::after {
+  content: none;
+}
+.checks.is-key li {
+  padding-left: 2rem;
+}
+/* the same colour on the edge of that line's label in the picture */
+.tag.has-key {
+  border-left: 7px solid var(--c);
+  gap: 0.4rem;
+}
+.tag.has-key b {
+  font-size: 1.35rem;
+  line-height: 0.95;
+}
