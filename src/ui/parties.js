@@ -181,8 +181,7 @@ export function createParties() {
   // Hyperscalers, labs and chip designers are left out: at trillions of dollars each
   // they would flatten every other bar.
   const LEFT_OUT = new Set(['tenants', 'labs', 'chips']);
-  // Foundry and packaging are mostly the same companies, so they share one bar. Counted
-  // apart, TSMC, Samsung and Intel would each be added up twice.
+  // Seats that are mostly the same companies can share one bar. None do at present.
   const TOGETHER = [];
   const bars = [];
   for (const s of STAGES) {
@@ -219,7 +218,7 @@ export function createParties() {
             const unlisted = members.filter((m) => m.cap == null);
             return el('li', {}, [
               el('div', { class: 'vname' }, [
-                // "Foundry and packaging": each name goes to its own stage in the diagram
+                // where two seats share a bar, each name goes to its own seat in the diagram
                 el(
                   'b',
                   { class: 'vtitle' },

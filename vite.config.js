@@ -4,7 +4,7 @@ import { COMPANIES, STAGES, MONEY, COUNTRY_NAMES, PARTIES_INTRO } from './src/da
 import { PARTS, PART_ORDER } from './src/data/parts.js';
 import { READOUTS } from './src/data/readouts.js';
 
-const SITE = 'https://datacenters.how';
+const SITE = 'https://datacentershow.web.app';
 
 // ---------------------------------------------------------------------------------
 // The page builds its text with JavaScript, beside 3D scenes that need WebGL. A search

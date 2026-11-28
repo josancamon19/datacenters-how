@@ -14,9 +14,8 @@ const _p = {};
 
 function buildStep(s, i) {
   const no = String(i + 1).padStart(2, '0');
-  // What changes as the step is scrolled: the line that says what the picture is showing,
-  // the switch on the transistor, the reply being written. Kept together so that a
-  // narrow screen can pin them under the picture.
+  // What changes as the step is scrolled: the line that says what the picture is showing.
+  // Kept apart so that a narrow screen can pin it under the picture.
   const live = [s.readout ? el('p', { class: 'readout', dataset: { readout: s.id }, 'aria-live': 'off' }) : null].filter(Boolean);
   // The label is kept apart from the rest so that a narrow screen can pin the two
   // separately: the label as a bar under the picture, the rest beneath it.
