@@ -7,6 +7,8 @@ import json
 us = json.load(open('research/market-us.json'))
 intl = json.load(open('research/market-intl.json'))
 data = {**intl, **us}
+# not in the gathered sheets: the company that owns the land at Abilene and manages its power
+data['lancium'] = {'name': 'Lancium', 'cc': 'US', 'status': 'private', 'owner': 'Privately held', 'url': 'https://lancium.com', 'city': 'The Woodlands', 'lat': 30.17, 'lon': -95.5, 'kind': 'head office'}
 
 # what each company is called on the page, where the fact sheet's name is too long
 NAMES = {

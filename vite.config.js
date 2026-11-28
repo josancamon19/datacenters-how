@@ -3,6 +3,7 @@ import { STEPS } from './src/data/story.js';
 import { COMPANIES, STAGES, MONEY, COUNTRY_NAMES, PARTIES_INTRO } from './src/data/companies.js';
 import { PARTS, PART_ORDER } from './src/data/parts.js';
 import { READOUTS } from './src/data/readouts.js';
+import { DEALS, SEATS } from './src/data/deals.js';
 
 const SITE = 'https://datacentershow.web.app';
 
@@ -38,6 +39,7 @@ function stepHtml(s, i) {
     s.checklist ? `<ol>${s.checklist.items.map(([name, text]) => `<li><b>${esc(name)}.</b> ${esc(text || '')}</li>`).join('')}</ol>` : '',
     s.compare ? `<table><tr><td></td>${s.compare.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${s.compare.rows.map(([k, ...v]) => `<tr><th>${esc(k)}</th>${v.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>` : '',
     s.readout ? phases(said(s.id)) : '',
+    s.deals ? DEALS.map((d) => `<h3>${esc(d.name)}</h3><ul>${[...SEATS.filter(([k]) => d.seats[k]).map(([k, role]) => [role, d.seats[k]]), ...(d.extra || [])].map(([role, who]) => `<li><b>${esc(role)}:</b> ${esc(who)}</li>`).join('')}</ul>`).join('') : '',
     facts(s.facts),
     s.analogy ? p(s.analogy) : '',
     [].concat(s.more || []).map((m) => `<h3>${esc(m.label)}</h3>${paras(m.body)}`).join(''),

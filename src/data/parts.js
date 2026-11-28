@@ -48,9 +48,9 @@ export const PARTS = {
     label: 'Chips and servers',
     sub: 'The tenant’s, not the landlord’s',
     title: 'Chips and servers',
-    what: 'About 570 racks, each holding 72 GPUs. This is what the building exists to power and cool.',
+    what: 'About 740 racks, each holding 72 GPUs. This is what the building exists to power and cool.',
     body: [
-      'It is the larger part of the bill, and usually someone else’s. The tenant buys the racks and installs them. The landlord owns the shell, the power and the cooling.',
+      'It is 77% of the bill, and usually someone else’s. The tenant buys the racks and installs them. The landlord owns the shell, the power and the cooling.',
       'The clocks do not match. Chips age out in about five years. The power gear under them lasts thirty.',
     ],
     facts: [
@@ -69,8 +69,8 @@ export const PARTS = {
     title: 'Cooling plant',
     what: 'Chillers outdoors, a loop of water past every hall, and pump units inside that feed the racks.',
     body: [
-      'A rack sends about 90% of its heat into liquid and 10% into the room’s air. The liquid runs in a sealed loop and is not used up.',
-      'The fights over water are about the outdoor side, where some sites evaporate water to dump heat.',
+      'A rack sends about 90% of its heat into liquid and 10% into the room’s air. That liquid runs in a sealed loop: it is filled once, and not used up.',
+      'Water is only consumed outdoors, and only at sites that shed their heat by evaporation. The fights over water are about those.',
     ],
     facts: [
       ['Owned by', 'The landlord'],

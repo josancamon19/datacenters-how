@@ -250,7 +250,7 @@ export const STAGES = [
     col: 1,
     span: 2,
     row: 4,
-    step: 'models',
+    step: 'chips',
     companies: [
       ['coreweave', 'Chips first. 1.7 GW live, 4.6 GW contracted'],
       ['crusoe', 'Power first. Over 6 GW contracted'],
@@ -322,9 +322,9 @@ export const MONEY = [
   {
     col: 1,
     row: 5,
-    figure: 'about $4 billion',
-    text: 'is what 100 MW costs all in, on the newest Nvidia racks. The building, with its power and cooling, is about $1.1 billion of it.',
-    src: 'Bernstein; JLL',
+    figure: '23%',
+    text: 'of the bill for 100 MW is the building, with all its power and cooling: about $1.1 billion of $4.9 billion. The other 77% is chips and servers.',
+    src: 'JLL; SemiAnalysis',
   },
   {
     col: 4,
@@ -336,8 +336,8 @@ export const MONEY = [
   {
     col: 1,
     row: 6,
-    figure: '5% to 10%',
-    text: 'of project capital is all a developer typically spends before a tenant signs. Leases come first, then debt, then building.',
+    figure: '2% in, 23% out',
+    text: 'In the worked example the developer supplies 2% of the money and takes 23% of the profit. Before a tenant signs, only 5% to 10% of the project’s capital is at risk.',
     src: 'SemiAnalysis',
   },
   {

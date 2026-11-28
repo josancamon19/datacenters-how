@@ -555,6 +555,13 @@ export const FACTS = {
     "note": "Did not list in 2026; its IPO is now reported to be planned for 2027.",
     "url": "https://lambda.ai"
   },
+  "lancium": {
+    "name": "Lancium",
+    "cc": "US",
+    "status": "private",
+    "owner": "Privately held",
+    "url": "https://lancium.com"
+  },
   "lselectric": {
     "name": "LS Electric",
     "cc": "KR",
@@ -1815,6 +1822,15 @@ export const MARKET = {
       "cc": "US",
       "lat": 37.78,
       "lon": -122.42,
+      "kind": "head office"
+    }
+  },
+  "lancium": {
+    "place": {
+      "city": "The Woodlands",
+      "cc": "US",
+      "lat": 30.17,
+      "lon": -95.5,
       "kind": "head office"
     }
   },
