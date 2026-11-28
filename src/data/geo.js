@@ -12,7 +12,7 @@ export const PLACES = {
   amsterdam: { lat: 52.37, lon: 4.9, name: 'Amsterdam', note: 'Nebius', dir: 'e' },
   greenville: { lat: 34.85, lon: -82.39, name: 'Greenville', note: 'GE Vernova turbines', dir: 'e' },
   bergen: { lat: 60.39, lon: 5.32, name: 'Bergen', note: 'Gas engines', dir: 'e' },
-  ulsan: { lat: 35.54, lon: 129.31, name: 'Ulsan', note: 'Transformers', dir: 'e' },
+  korea: { lat: 35.1, lon: 129.04, name: 'South Korea', note: 'The largest transformers', dir: 'e' },
   taoyuan: { lat: 25.06, lon: 121.28, name: 'Taiwan', note: 'Racks', dir: 'w' },
   guadalajara: { lat: 20.52, lon: -103.18, name: 'Guadalajara', note: 'Racks finished for US buyers', dir: 'w' },
 };
@@ -21,7 +21,7 @@ export const PLACES = {
 export const ARCS = [
   { id: 'turbines', from: 'greenville', to: 'abilene', lift: 0.05 },
   { id: 'engines', from: 'bergen', to: 'abilene' },
-  { id: 'transformers', from: 'ulsan', to: 'abilene' },
+  { id: 'transformers', from: 'korea', to: 'abilene' },
   { id: 'rack', from: 'taoyuan', to: 'abilene' },
   { id: 'mex', from: 'taoyuan', to: 'guadalajara' },
   { id: 'mexus', from: 'guadalajara', to: 'abilene', lift: 0.03 },

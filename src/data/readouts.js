@@ -32,6 +32,15 @@ export const READOUTS = {
     equity: ['$376 million: the equity partner', 'An infrastructure fund. Its money goes in before the lender’s does.'],
     dev: ['$20 million: the developer', '5% of the equity. The rest of what it brings is the site.'],
   },
+  howbuild: {
+    start: ['Month 0', 'Both break ground on the same day. One yellow dot is about ten workers.'],
+    f0: (r) => [`Month ${r.month}: ground works`, 'The same for both: clearing, trenching, slabs. In the factory, the modules are already being built.'],
+    f1: (r) => [`Month ${r.month}: shells`, 'A frame and walls. Both go up fast.'],
+    f2: (r) => [`Month ${r.month}: fit-out`, 'One hall is filled piece by piece. The other takes finished modules off trucks.'],
+    f3: (r) => [`Month ${r.month}: one is being tested`, 'The factory-built hall is being commissioned. The other is still being fitted out.'],
+    ahead: (r) => [`Month ${r.month}: one is live`, 'The factory-built hall is earning rent. The other has months to go.'],
+    done: ['Month 22: both are live', 'Eight months apart, for the same hall.'],
+  },
   build: {
     start: ['Ground broken', 'The plan is still on the ground.'],
     work: ['1 of 5: site work', 'Clear and level the land. Trench for power, water and fiber. Pour the slabs. The digging is shallow: no basement.'],
