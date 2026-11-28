@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://semis.how/sitemap.xml
+Sitemap: https://datacenters.how/sitemap.xml
