@@ -1,6 +1,6 @@
 {
-  "name": "datacenters.how",
-  "short_name": "datacenters.how",
+  "name": "datacenter.how",
+  "short_name": "datacenter.how",
   "description": "An interactive explainer of how an AI data center gets built, who pays for it and who is paid.",
   "start_url": "/",
   "display": "browser",
