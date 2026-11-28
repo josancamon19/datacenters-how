@@ -1,6 +1,6 @@
 import { COMPANIES, COUNTRY_NAMES, CHECKED, STAGES } from '../data/companies.js';
 import { URLS, hostOf } from '../data/shares.js';
-import { MARKET, formatCap, groupValue, groupNote } from '../data/market.js';
+import { MARKET, formatCap, groupValue, groupNote, groupWord } from '../data/market.js';
 import { el } from '../lib/util.js';
 
 let pop;
@@ -157,9 +157,9 @@ export function whoList(ids, label) {
     ),
     // how much money this group of companies represents, to weigh one step against another
     worth.n
-      ? el('p', { class: 'who-total', title: 'Whole companies are counted, not only their part in this step.' }, [
+      ? el('p', { class: 'who-total', title: 'Whole companies are counted, not only their part in this step. A private company is counted at its latest reported valuation.' }, [
           el('b', { text: formatCap(worth.total) }),
-          ` combined market value${groupNote(worth)}`,
+          ` ${groupWord(worth)}${groupNote(worth)}`,
         ])
       : null,
   ].filter(Boolean);

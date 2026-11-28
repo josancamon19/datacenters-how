@@ -16,23 +16,37 @@ export function formatCap(bn) {
 }
 
 /**
- * What a group of companies is worth together. Only listed companies have a market
- * value, so `n` says how many of the `count` named were added up.
+ * What one company is worth, in billions of US dollars: its market value if it is
+ * listed, otherwise its latest reported valuation (a deal price, a funding round, or
+ * a figure discussed for a listing). `est` marks the second kind.
+ */
+export function worthOf(id) {
+  const m = MARKET[id];
+  if (!m) return null;
+  if (m.cap != null) return { bn: m.cap, est: false };
+  if (m.valuation) return { bn: m.valuation.usdBn, est: true };
+  return null;
+}
+
+/**
+ * What a group of companies is worth together. `n` says how many of the `count` named
+ * were added up, and `est` how many of those are private valuations, not market values.
  */
 export function groupValue(ids) {
   const seen = new Set();
   let total = 0;
   let n = 0;
+  let est = 0;
   for (const id of ids || []) {
     if (seen.has(id)) continue;
     seen.add(id);
-    const cap = MARKET[id]?.cap;
-    if (cap != null) {
-      total += cap;
-      n++;
-    }
+    const w = worthOf(id);
+    if (!w) continue;
+    total += w.bn;
+    n++;
+    if (w.est) est++;
   }
-  return { total, n, count: seen.size };
+  return { total, n, count: seen.size, est };
 }
 
 /**
@@ -48,10 +62,15 @@ export function privateFigure(m) {
   return { text: `${word} ${formatCap(v.usdBn)}`, title: `${v.what}, ${v.date}` };
 }
 
-/** "of the 4 listed", or nothing when every company in the group is counted. */
-export function groupNote({ n, count }) {
-  if (n === count) return '';
-  return n === 1 ? ' (the one listed)' : ` (the ${n} listed)`;
+/** What kind of figure a group's total is: a market value, or one that leans on private valuations. */
+export const groupWord = ({ est }) => (est ? 'combined value' : 'combined market value');
+
+/** What the total is made of, where it is not simply every company's market value. */
+export function groupNote({ n, count, est }) {
+  const parts = [];
+  if (est) parts.push(est === n ? (n === 1 ? 'a private valuation' : 'private valuations') : est === 1 ? 'one a private valuation' : `${est} of them private valuations`);
+  if (n < count) parts.push(count - n === 1 ? 'one with no figure' : `${count - n} with no figure`);
+  return parts.length ? ` (${parts.join('; ')})` : '';
 }
 
 /** Where to pin a company: its site for the stage this step is about, else its main one. */

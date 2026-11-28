@@ -1,7 +1,7 @@
 import { STAGES, LINKS, MONEY, COMPANIES, COUNTRY_NAMES, PARTIES_INTRO } from '../data/companies.js';
 import { STEPS } from '../data/story.js';
 import { URLS, hostOf } from '../data/shares.js';
-import { MARKET, MARKET_DATE, formatCap, groupValue, groupNote, privateFigure } from '../data/market.js';
+import { MARKET, MARKET_DATE, formatCap, groupValue, groupNote, groupWord, worthOf, privateFigure } from '../data/market.js';
 import { el } from '../lib/util.js';
 import { openCompany, chip } from './popover.js';
 
@@ -62,6 +62,7 @@ export function createParties() {
       el('span', {}, [el('i', { class: 'mark', dataset: { status: 'public' } }), 'Listed on a stock exchange']),
       el('span', {}, [el('i', { class: 'mark', dataset: { status: 'private' } }), 'Privately held. Shown with its latest valuation, or yearly sales where there is none']),
       el('span', {}, [el('b', { class: 'cap-key', text: '$69B' }), `Market value at ${MARKET_DATE}. The ticker beside it opens the live quote`]),
+      el('span', {}, [el('b', { class: 'cap-key', text: 'valued $31B' }), 'A private company’s latest reported valuation. Totals count it too']),
       el('span', {}, [el('b', { class: 'tight', text: 'Tight spot 1' }), 'Where a project is held up, in the order the journey meets them']),
     ]),
     filter,
@@ -136,7 +137,7 @@ export function createParties() {
         ]),
         el('p', { class: 'what', text: s.what }),
         worth.n
-          ? el('p', { class: 'total' }, [el('b', { text: formatCap(worth.total) }), ` combined market value${groupNote(worth)}`])
+          ? el('p', { class: 'total' }, [el('b', { text: formatCap(worth.total) }), ` ${groupWord(worth)}${groupNote(worth)}`])
           : null,
         rows,
         s.also
@@ -174,7 +175,7 @@ export function createParties() {
     );
   }
 
-  // Which stages carry the most market value. One bar per stage, largest first, and each
+  // Which seats carry the most value. One bar per stage, largest first, and each
   // block in a bar is one company, so it is plain who is being added up. It comes after
   // the diagram, as its own part of the page: the heading, key and filter above belong
   // to the diagram alone.
@@ -193,7 +194,7 @@ export function createParties() {
     const members = [];
     for (const st of stages) {
       for (const [id, role] of st.companies) {
-        if (!members.some((m) => m.id === id)) members.push({ id, role, stage: st.id, c: COMPANIES[id], cap: MARKET[id]?.cap });
+        if (!members.some((m) => m.id === id)) members.push({ id, role, stage: st.id, c: COMPANIES[id], cap: worthOf(id)?.bn, est: !!worthOf(id)?.est });
       }
     }
     members.sort((p, q) => (q.cap ?? -1) - (p.cap ?? -1));
@@ -205,15 +206,16 @@ export function createParties() {
   const point = (seg, on) => seg.closest('li').querySelector(`.vcos [data-id="${seg.dataset.id}"]`)?.classList.toggle('is-hot', on);
   const chart = ranked.length
     ? el('div', { class: 'value' }, [
-        el('h2', { text: 'Where the market value sits' }),
+        el('h2', { text: 'Where the value sits' }),
         el('p', {
           class: 'value-note',
-          text: 'Each bar adds up what the stock market says the listed companies at one seat are worth. Each block in a bar is one company, named underneath. Biggest first.',
+          text: 'Each bar adds up what the companies at one seat are worth: the stock market’s figure for a listed company, the latest reported valuation for a private one, shown hatched. Each block is one company, named underneath. Biggest first.',
         }),
         el(
           'ol',
           { class: 'value-rows' },
           ranked.map(({ stages, what, members, worth }) => {
+            // every company with a figure: a market value, or a private valuation
             const listed = members.filter((m) => m.cap != null);
             const unlisted = members.filter((m) => m.cap == null);
             return el('li', {}, [
@@ -236,11 +238,11 @@ export function createParties() {
                     el(
                       'button',
                       {
-                        class: 'vseg',
+                        class: m.est ? 'vseg is-est' : 'vseg',
                         type: 'button',
                         style: `flex:${m.cap} 1 0`,
-                        title: `${m.c.name}: ${formatCap(m.cap)}`,
-                        'aria-label': `${m.c.name}, ${formatCap(m.cap)}`,
+                        title: `${m.c.name}: ${formatCap(m.cap)}${m.est ? ', a private valuation' : ''}`,
+                        'aria-label': `${m.c.name}, ${formatCap(m.cap)}${m.est ? ', a private valuation' : ''}`,
                         'aria-expanded': 'false',
                         dataset: { id: m.id },
                         onclick: (e) => {
@@ -260,8 +262,8 @@ export function createParties() {
               ),
               el('b', { class: 'vtotal', text: formatCap(worth.total) }),
               el('p', { class: 'vcos' }, [
-                ...listed.flatMap((m, i) => [i ? ', ' : null, el('span', { dataset: { id: m.id }, text: `${m.c.name} ${formatCap(m.cap)}` })]),
-                unlisted.length ? `. Not listed, so not counted: ${unlisted.map((m) => m.c.name).join(', ')}` : '',
+                ...listed.flatMap((m, i) => [i ? ', ' : null, el('span', { dataset: { id: m.id }, text: `${m.c.name} ${formatCap(m.cap)}${m.est ? ' (valued)' : ''}` })]),
+                unlisted.length ? `. No figure, so not counted: ${unlisted.map((m) => m.c.name).join(', ')}` : '',
                 '.',
               ]),
             ]);
@@ -269,7 +271,7 @@ export function createParties() {
         ),
         el('p', {
           class: 'value-note small',
-          text: `Values at ${MARKET_DATE}. Whole companies are counted, though data centers are a small part of some: a bank, a maker of excavators. A company that sits at two seats is counted at the first. Hyperscalers, labs and chip designers are left out, because at trillions of dollars each they would flatten every other bar.`,
+          text: `Market values at ${MARKET_DATE}. A private company is counted at its latest reported valuation, which may be a deal price, a funding round or only a figure discussed for a listing, and some are years old: open a company to see which. Whole companies are counted, though data centers are a small part of some: a bank, a maker of excavators. A company that sits at two seats is counted at the first. Hyperscalers, labs and chip designers are left out, because at trillions of dollars each they would flatten every other bar.`,
         }),
       ])
     : null;
