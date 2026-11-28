@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>From Land to Compute: how an AI data center gets built | datacenters.how</title>
+    <meta name="description" content="Take an AI data center apart in 3D, then follow one from an empty field to a signed power agreement, a lease, a loan, a building, racks of chips and rent. See who does each part, and who is paid." />
+    <!--preload:fonts-->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://datacenters.how/" />
+    <meta name="theme-color" content="#eef1f0" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="datacenters.how" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://datacenters.how/" />
+    <meta property="og:title" content="From Land to Compute" />
+    <meta property="og:description" content="Take an AI data center apart in 3D, then follow one from an empty field to a signed power agreement, a lease, a loan, a building, racks of chips and rent. See who does each part, and who is paid." />
+    <meta property="og:image" content="https://datacenters.how/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A 100-megawatt data center campus taken apart into its layers: building, network, racks, cooling, power gear, on-site power, grid connection and land." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="From Land to Compute" />
+    <meta name="twitter:description" content="Take an AI data center apart in 3D, then follow one from an empty field to a signed power agreement, a lease, a loan, a building, racks of chips and rent. See who does each part, and who is paid." />
+    <meta name="twitter:image" content="https://datacenters.how/og.png" />
+    <meta name="twitter:image:alt" content="A 100-megawatt data center campus taken apart into its layers: building, network, racks, cooling, power gear, on-site power, grid connection and land." />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://datacenters.how/#site",
+            "url": "https://datacenters.how/",
+            "name": "datacenters.how",
+            "description": "An interactive explainer of how an AI data center gets built, who pays for it and who is paid.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Article",
+            "@id": "https://datacenters.how/#article",
+            "isPartOf": { "@id": "https://datacenters.how/#site" },
+            "mainEntityOfPage": "https://datacenters.how/",
+            "headline": "From Land to Compute",
+            "description": "Take an AI data center apart in 3D, then follow one from an empty field to a signed power agreement, a lease, a loan, a building, racks of chips and rent. See who does each part, and who is paid.",
+            "image": ["https://datacenters.how/og.png"],
+            "datePublished": "2026-11-28",
+            "dateModified": "__BUILD_DATE__",
+            "inLanguage": "en",
+            "author": { "@type": "Organization", "name": "datacenters.how", "url": "https://datacenters.how/" },
+            "publisher": { "@type": "Organization", "name": "datacenters.how", "url": "https://datacenters.how/" },
+            "about": [
+              { "@type": "Thing", "name": "Data center" },
+              { "@type": "Thing", "name": "Project finance" },
+              { "@type": "Thing", "name": "Electrical grid" },
+              { "@type": "Thing", "name": "Cloud computing" },
+              { "@type": "Thing", "name": "AI data center" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-ambient="day" class="is-loading">
+    <div id="backdrop" aria-hidden="true"></div>
+
+    <div id="stage">
+      <div id="globe-layer" class="layer">
+        <canvas id="globe-canvas" aria-hidden="true"></canvas>
+        <div id="globe-labels"></div>
+      </div>
+
+      <div id="obj-layer" class="layer">
+        <canvas id="obj-canvas" role="img" aria-label="Interactive 3D model"></canvas>
+        <svg id="leaders" aria-hidden="true"></svg>
+        <div id="callouts"></div>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <a class="wordmark" href="#campus">datacenters.how</a>
+      <nav aria-label="Sections">
+        <a href="#campus">The campus</a>
+        <a href="#journey">The journey</a>
+        <a href="#parties">Who does what</a>
+      </nav>
+    </header>
+
+    <nav id="rail" aria-label="Chapters of the journey"></nav>
+
+    <main>
+      <section id="campus" class="hero">
+        <div class="col">
+          <div class="intro" id="intro">
+            <h1>From Land to Compute</h1>
+            <p class="lede">
+              Every AI data center is the same deal: a site with power on a date, one tenant&rsquo;s signature,
+              borrowed money, and a building wrapped around someone else&rsquo;s chips.
+            </p>
+            <dl class="sheet">
+              <div><dt>Worked example</dt><dd>A 100 MW campus, in four halls of 25 MW</dd></div>
+              <div><dt>Holds</dt><dd>about 570 racks, 41,000 GPUs</dd></div>
+              <div><dt>The building costs</dt><dd>about $1.1 billion</dd></div>
+              <div><dt>With the chips</dt><dd>about $4 billion</dd></div>
+              <div><dt>Rents for</dt><dd>about $144 million a year, power on top</dd></div>
+              <div><dt>Slowest part</dt><dd>the grid connection: over four years</dd></div>
+            </dl>
+            <p class="hint">
+              <span class="for-mouse">Point at a layer to name it. Click to open it.</span>
+              <span class="for-touch">Tap a layer to open it.</span>
+              Scroll to follow one from an empty field to the first rent.
+            </p>
+          </div>
+          <div class="detail" id="detail" hidden></div>
+        </div>
+
+        <div class="tools" id="tools">
+          <label class="apart">
+            <span>Built</span>
+            <input type="range" id="explode" min="0" max="100" value="0" aria-label="Take the campus apart" />
+            <span>Taken apart</span>
+          </label>
+          <p class="scale" id="scale"></p>
+        </div>
+      </section>
+
+      <!--prerender:parts-->
+
+      <section id="journey" aria-label="The journey, from a field to rent"><!--prerender:journey--></section>
+
+      <section id="parties" aria-label="Who does what"><!--prerender:parties--></section>
+    </main>
+
+    <div id="popover" role="dialog" aria-label="Company" hidden></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
