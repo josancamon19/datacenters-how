@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://datacentershow.web.app/sitemap.xml
+Sitemap: https://datacenters-how.web.app/sitemap.xml

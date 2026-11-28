@@ -5,7 +5,7 @@ import { PARTS, PART_ORDER } from './src/data/parts.js';
 import { READOUTS } from './src/data/readouts.js';
 import { DEALS, SEATS } from './src/data/deals.js';
 
-const SITE = 'https://datacentershow.web.app';
+const SITE = 'https://datacenters-how.web.app';
 
 // ---------------------------------------------------------------------------------
 // The page builds its text with JavaScript, beside 3D scenes that need WebGL. A search
