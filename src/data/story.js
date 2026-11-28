@@ -490,7 +490,7 @@ export const STEPS = [
     place: 'Taiwan to Texas',
     title: 'The chips are a separate bill, and a separate loan',
     body: [
-      'Nvidia decides who gets supply. A buyer’s place in line is set a year or two before the chips exist, by orders that cannot be cancelled.',
+      'Nvidia decides who gets supply, and publishes no rule for how. The line forms early: Nvidia won its own place at the chip factories with orders placed a year or two ahead, which it could not cancel.',
       'A hyperscaler pays cash. A neocloud borrows, in a company set up to own the chips and the contract. The price of that loan follows the customer behind the contract, not the chips.',
     ],
     neck: { n: 3, text: 'Chips. With power increasingly made on site, it is chips and memory that cap how fast capacity is added.' },
