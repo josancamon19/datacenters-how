@@ -2098,7 +2098,7 @@ body.is-static .hero .col {
 }
 .pk-rows div {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(30%, 1fr) auto;
   gap: 0.7rem;
   padding: 0.3rem 0;
   border-bottom: 1px solid var(--line);
@@ -2112,6 +2112,14 @@ body.is-static .hero .col {
   margin: 0;
   font: 700 1.15rem/1.05 var(--display);
   text-align: right;
+}
+/* where the right-hand side is a sentence, not a figure */
+.pk-rows.is-prose div {
+  grid-template-columns: 34% 1fr;
+}
+.pk-rows.is-prose dd {
+  font: 500 0.92rem/1.32 var(--text);
+  text-align: left;
 }
 .pk-key {
   display: flex;
@@ -2572,7 +2580,25 @@ body.is-static .hero .col {
   font: 500 0.93rem/1.25 var(--text);
 }
 
-/* a label in the picture that has a note behind it: it can be pointed at */
+/* a label in the picture that has a note behind it: it can be pointed at. It keeps a
+   label's look, not the dotted underline a phrase in the text gets. */
+.tag.peek {
+  display: flex;
+  padding: 0.3rem 0.5rem 0.28rem;
+  border: 1px solid var(--fg);
+  border-radius: 2px;
+  background: var(--halo);
+  color: var(--fg);
+  font: 600 0.95rem/1.12 var(--label);
+}
+.tag.peek.is-on {
+  background: var(--halo);
+  color: var(--fg);
+  border-bottom-color: var(--fg);
+}
+.tag.peek.has-key {
+  border-left: 7px solid var(--c);
+}
 .tag.has-note.is-on {
   pointer-events: auto;
   cursor: help;
@@ -2583,7 +2609,8 @@ body.is-static .hero .col {
   margin-left: 0.1rem;
   opacity: 0.6;
 }
-.tag.has-note:hover,
-.tag.has-note.is-on[aria-expanded='true'] {
+.tag.peek:hover,
+.tag.peek[aria-expanded='true'] {
   background: var(--yellow);
+  color: var(--ink);
 }

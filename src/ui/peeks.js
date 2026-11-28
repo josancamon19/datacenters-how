@@ -1,4 +1,7 @@
-import { peek, phrase, figure, p, cap, big, rows, bars, list } from './peek.js';
+import { peek, phrase, figure, p, cap, big, rows as figures, pairs, bars, list } from './peek.js';
+
+// a table of figures, unless what is on the right is a sentence: then it is set as text
+const rows = (items) => (items.some(([, value]) => value.length > 30) ? pairs(items) : figures(items));
 
 // ---------------------------------------------------------------------------------
 // Notes in the margin. A phrase or a figure in a step's card carries a dotted line;
@@ -59,6 +62,14 @@ const NOTES = [
     src: [S.semi('elon-is-doing-it-again-spacex-will'), ['Yahoo Finance', 'https://finance.yahoo.com/news/iren-signs-microsoft-9-7-132523930.html']],
   })],
   // ---------- 03 audit ----------
+  ['audit', 'The power is real', () => ({
+    title: 'A lease lost to a late connection',
+    body: [
+      p('In 2026 Microsoft walked away from a 50 MW lease at Nscale’s site at Loughton, near London, after the grid connection was reportedly delayed into the 2030s.'),
+      p('The tenant had the best credit rating there is. Without power on a date, that did not help.'),
+    ],
+    src: [['InvestorPlace', 'https://investorplace.com/hypergrowthinvesting/2026/10/microsofts-23040-chip-data-center-stalled-on-a-power-problem/'], ['The Next Web', 'https://thenextweb.com/news/microsoft-rejects-nscale-texas-option']],
+  })],
   ['audit', 'The community will not fight it', () => ({
     title: 'How much is really being stopped',
     body: [
@@ -86,6 +97,20 @@ const NOTES = [
     ],
     src: [S.semi('from-tokens-to-burgers-a-water-footprint')],
   })],
+  // ---------- 04 the option ----------
+  ['option', 'pay the owner a fee', () => ({
+    title: 'Who the owner usually is',
+    body: [
+      rows([
+        ['A retired power plant', 'A utility, or an independent power producer'],
+        ['A closed factory, smelter or mill', 'The industrial company, or whoever bought it after it shut'],
+        ['A crypto mine', 'The mining company. Many are converting to AI'],
+        ['Land already assembled with power', 'A developer or fund that means to sell or lease it'],
+        ['Raw land', 'Farmers and families, sometimes a government'],
+      ]),
+      cap('The county’s property records name the owner of any parcel.'),
+    ],
+  })],
   // ---------- 05 the power paper ----------
   ['paper', 'about 474 GW of requests', () => ({
     title: 'A queue far larger than the grid',
@@ -98,6 +123,18 @@ const NOTES = [
       cap('Most requests are placeholders. Of 410 GW in the queue in April 2026, SemiAnalysis judged 311 GW to be phantom: the same project filed in several places.'),
     ],
     src: [['POWER', 'https://www.powermag.com/texas-audit-could-delay-49-8-gw-of-data-center-load-cost-projects-up-to-15-billion/'], S.semi('stop-saying-half-of-2026-us-datacenter'), S.semi('how-ai-labs-are-solving-the-power')],
+  })],
+  ['paper', 'Texas asks at least $100,000 for the study', () => ({
+    title: 'The rules changed three times in 2026',
+    body: [
+      list([
+        ['Texas', 'paused', 'In August the governor ordered an audit of every data center in the grid queue. New large connections wait on it, and the grid operator reports on 10 December.'],
+        ['The mid-Atlantic', 'said no', 'On 9 October federal regulators rejected most of the PJM grid’s plan, including a way to connect sooner in exchange for accepting cuts.'],
+        ['The central states', 'said yes', 'The Southwest Power Pool now offers large customers up to seven years of power that can be interrupted, while they wait for a firm connection.'],
+      ]),
+      cap('The Texas rule proposed for loads of 75 MW and up also asks a fee of $50,000 a megawatt that is not refunded.'),
+    ],
+    src: [['Data Center Dynamics', 'https://datacenterdynamics.com/en/news/ercot-to-complete-texas-data-center-audit-by-december'], ['Utility Dive', 'https://www.utilitydive.com/news/ferc-pjm-large-load-interconnection-iras-byonc/832716/'], ['Greenberg Traurig', 'https://www.gtlaw.com/es/insights/2026/3/texas-senate-bill-6-update-what-data-centers-large-load-customers-should-know-about-proposed-interconnection-standards']],
   })],
   ['paper', 'over four years on average', () => ({
     title: 'How long the grid takes',
@@ -155,6 +192,17 @@ const NOTES = [
     src: [S.rmi, S.semi('what-is-so-hard-about-behind-the'), ['Dwarkesh Podcast', 'https://www.dwarkesh.com/p/dylan-patel']],
   })],
   // ---------- 07 permits ----------
+  ['permits', 'Even off the grid', () => ({
+    title: 'With no wire to the grid at all',
+    body: [
+      p('Making power for your own use on your own land is generally allowed without the utility’s consent. There are three catches.'),
+      rows([
+        ['Selling any of it', 'Makes you a regulated power producer'],
+        ['Wanting the grid as a backstop', 'Is still a connection, so you are back in the queue'],
+        ['A few states', 'Give the local utility the sole right to serve customers'],
+      ]),
+    ],
+  })],
   ['permits', 'The state: an air permit', () => ({
     title: 'The line at 250 tons',
     body: [
@@ -303,6 +351,21 @@ const NOTES = [
       ]),
     ],
     src: [S.jll, ['White & Case', 'https://debtexplorer.whitecase.com/explorer/charticle/print/3696377'], ['Bloomberg', 'https://www.bloomberg.com/news/articles/2025-09-04/banks-ready-38-billion-of-debt-for-data-centers-tied-to-oracle']],
+  })],
+  ['loan', 'Borrowed for Meta’s Hyperion campus', () => ({
+    title: 'How Meta did it, off its books',
+    body: [
+      rows([
+        ['Who owns the campus', 'A separate company: Blue Owl’s funds 80%, Meta 20%'],
+        ['What that company borrowed', '$27 billion of the $30 billion, in bonds to 2049 at 6.58%'],
+        ['What that costs', 'At least a point more than Meta pays on its own debt'],
+        ['Meta’s lease', 'Four years at a time. It can hand back some or all at each renewal'],
+        ['Its promise', 'A capped payment if it leaves within 16 years and the campus is worth too little'],
+        ['The cushion', 'Rent covers the debt payments 1.12 times'],
+      ]),
+      cap('Because renewing is not counted as probable, most of the obligation stays off Meta’s books. The clocks do not match: chips age out in five years, the tenant can leave every four, the debt runs twenty-three.'),
+    ],
+    src: [S.brookings, ['Meta', 'https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/'], S.ifr],
   })],
   ['loan', 'Lenders check three things', () => ({
     title: 'Loans that were made',
@@ -480,7 +543,7 @@ const NOTES = [
         ['A neocloud owns', 'The chips too, and sells computing'],
         ['Capital for each megawatt', 'About $11 million, against two to four times that'],
         ['The customer signs', 'A 10 to 15 year lease, against a compute contract of a few years'],
-        ['It lives or dies on', 'The delivery date. For a neocloud, also chip supply, usage and renewal'],
+        ['What it depends on', 'The delivery date. For a neocloud, also chip supply, usage and renewal'],
       ]),
     ],
     src: [S.wing],
@@ -752,6 +815,36 @@ const TAG_NOTES = {
     ],
     [S.semi('how-ai-labs-are-solving-the-power'), ['Dwarkesh Podcast', 'https://www.dwarkesh.com/p/dylan-patel']]
   ),
+  'usmap:abilene': part(
+    'Abilene, Texas',
+    'Eight buildings on a campus that Crusoe built, Oracle rents and OpenAI uses.',
+    'The first two were running 15 months after ground was broken.',
+    [
+      ['Planned power', '1.2 GW'],
+      ['Paid for by', 'A $15 billion venture, with $9.4 billion of JPMorgan loans'],
+    ],
+    [S.crusoe, S.epoch]
+  ),
+  'usmap:elpaso': part('El Paso, Texas', 'Meta’s next campus, due to start running in 2028.', null, [['Planned power', '1 GW'], ['Owned by', 'BlackRock 80%, Meta 20%'], ['Paid for with', 'Over $12 billion of bonds']], [['The Next Web', 'https://thenextweb.com/news/blackrock-12bn-meta-el-paso-data-centre-debt']]),
+  'usmap:hyperion': part(
+    'Richland Parish, Louisiana',
+    'Meta’s Hyperion campus. Nine buildings are planned for the first 2 GW, and in July 2026 Meta raised the plan to 5 GW.',
+    null,
+    [
+      ['Planned power', '2 GW by 2030, then 5 GW'],
+      ['Owned by', 'Blue Owl 80%, Meta 20%'],
+      ['Paid for with', '$27.3 billion of bonds'],
+    ],
+    [S.epoch, S.ifr]
+  ),
+  'usmap:memphis': part(
+    'Memphis, Tennessee',
+    'xAI’s Colossus 2. Its first cluster was running 233 days after the land was cleared.',
+    'It makes its own power: 41 gas turbines, across the state line in Mississippi.',
+    [['Running by October 2026', 'about 1.2 GW of chips']],
+    [S.epoch, S.semi('what-is-so-hard-about-behind-the')]
+  ),
+  'usmap:rainier': part('New Carlisle, Indiana', 'Amazon’s Project Rainier, built for Anthropic on 1,200 acres, with about 30 buildings planned.', null, [['Planned power', '2.2 GW'], ['Running by October 2026', 'about 0.9 GW']], [S.epoch]),
   'campus:bat': part('Batteries', 'Racks training a model swing their power draw in a fraction of a second, thousands of them together.', 'Engines cannot follow that. Batteries take the swings, and carry the site while a spare engine starts.', null, [S.semi('what-is-so-hard-about-behind-the')]),
 };
 /** The note for a label in the picture, if it has one. */

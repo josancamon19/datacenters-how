@@ -12,41 +12,26 @@
 export const STEPS = [
   {
     id: 'market',
-    place: 'Northern Virginia, and then elsewhere',
-    title: 'It starts with power, not land',
+    place: 'The United States',
+    title: 'Data centers go where the power is',
     body: [
-      'A data center goes wherever electricity can be had on a date. Land is easy. A hundred megawatts, as much as a small city draws, is not.',
+      'A data center is built wherever electricity can be had on a date. Land is easy. A hundred megawatts, as much as a small city draws, is not.',
       'You cannot rent your way there. Northern Virginia, the largest market in the world, had 10.8 MW left to lease in the first half of 2026.',
-      'So the largest campuses go up where the power is: on the plains of west Texas, in a Louisiana parish, on the edge of Memphis.',
     ],
+    readout: true,
     facts: [
       ['Left to lease in Northern Virginia, first half of 2026', '10.8 MW', 'CBRE'],
       ['A grid connection in a primary market takes', 'over four years', 'JLL'],
     ],
-    src: 'CBRE; JLL',
+    src: 'CBRE; JLL; Crusoe; Meta; Epoch AI; Data Center Frontier',
     who: ['microsoft', 'alphabet', 'amazon', 'meta', 'oracle'],
-    whoLabel: 'Who needs the megawatts. Point at one to find it on the globe.',
-    note: 'Drag the globe to turn it. Pinch, or hold Ctrl and scroll, to zoom.',
-    len: 170,
-    view: 'globe',
+    whoLabel: 'Who needs the megawatts',
+    len: 320,
+    view: 'object',
+    actor: 'usmap',
+    mode: 'market',
     ambient: 'day',
-    globe: {
-      gather: true,
-      focus: [
-        [0, 30, -40, 6.2],
-        [0.4, 40, -79, 3.0],
-        [0.62, 40, -79, 3.0],
-        [1, 34, -94, 3.3],
-      ],
-      routes: [],
-      places: [
-        ['ashburn', 0.34],
-        ['abilene', 0.72],
-        ['hyperion', 0.8],
-        ['memphis', 0.86],
-      ],
-      countries: ['US'],
-    },
+    portal: 'abilene',
   },
   {
     id: 'find',
@@ -54,6 +39,7 @@ export const STEPS = [
     title: 'Find land with power, gas and fiber',
     body: [
       'The search starts from a map of power lines, not a map of land. Utilities publish how much room their lines have. Grid operators publish who is already waiting to connect.',
+      'The commonest shortcut is an old industrial site, which already has a substation and a connection.',
       'A data center needs three things brought to it: electricity above all, gas if it will make its own, and a link for its data. Water matters less than most people think. This field has all four running past. Scroll to pick them out.',
     ],
     checklist: {
@@ -64,10 +50,6 @@ export const STEPS = [
         ['Fiber', 'Long-haul cable, carrying data in and out. It tends to follow roads and railways, and a site wants two separate routes.', '#6a4df0'],
         ['Water', 'A creek, and the ground it floods. The loop that cools the chips is filled once and sealed, so the creek matters most as a flood line to build clear of.', '#4f86bb'],
       ],
-    },
-    more: {
-      label: 'The commonest shortcut',
-      body: ['An old industrial site. A retired coal plant, a smelter, a paper mill or a crypto mine already has a large substation and a connection.'],
     },
     note: 'The site is invented, to show the parts. They are drawn the size real ones are.',
     len: 300,
@@ -81,7 +63,7 @@ export const STEPS = [
     id: 'audit',
     place: 'The same field',
     title: 'Audit the site: eight checks',
-    body: ['A site is put to eight questions, the most deadly first. If the first two hold, most of the rest can be solved.'],
+    body: ['A site is put to eight questions, in the order they most often end a deal. If the first two hold, most of the rest can be solved.'],
     checklist: {
       items: [
         ['The power is real', 'A written commitment from the utility, with megawatts and a date. Lenders underwrite exactly this.'],
@@ -92,12 +74,6 @@ export const STEPS = [
         ['The ground', 'No flood zone, soil that carries heavy buildings, room to grow.'],
         ['Labor', 'Electricians and contractors within reach.'],
         ['Money terms', 'The price of power, tax breaks, and who pays for grid upgrades.'],
-      ],
-    },
-    more: {
-      label: 'Proof that power is the killer',
-      body: [
-        'Microsoft walked away from a 50 MW lease at Nscale’s Loughton site, near London, after grid power was reportedly delayed into the 2030s. The tenant was the strongest credit there is, and the lease still died.',
       ],
     },
     src: 'Lev; InvestorPlace',
@@ -117,13 +93,6 @@ export const STEPS = [
       'The paper comes in three steps: a confidentiality agreement, a one-page letter of intent that binds nobody, then the option itself.',
       'A landowner who knows what the site is worth may prefer a long ground lease, or a share of the income, to a single payment.',
     ],
-    more: {
-      label: 'Who owns the sites',
-      body: [
-        'It depends on what the site used to be. A retired power plant belongs to a utility or an independent power producer. A closed factory, smelter or mill belongs to the industrial company, or whoever bought it after it shut. A crypto mine belongs to a mining company, and many of those are converting to AI.',
-        'Raw land belongs to farmers and families, sometimes to government. And some land is already assembled with its power, by a developer or fund that means to sell or lease it. The county’s property records name the owner of any parcel.',
-      ],
-    },
     len: 190,
     view: 'object',
     actor: 'campus',
@@ -145,14 +114,6 @@ export const STEPS = [
       ['Waiting to connect in Texas', 'about 474 GW', 'POWER'],
       ['Security before the study, at 100 MW', 'about $5 million', 'Arithmetic on the proposed Texas rule'],
     ],
-    more: {
-      label: 'Three rule changes in 2026',
-      body: [
-        'Texas paused. In early August the governor ordered an audit of every data center in the grid queue, and new large connections wait on it. The grid operator is due to report on 10 December.',
-        'The mid-Atlantic fast lane failed. On 9 October federal regulators rejected most of the PJM grid’s plan, which included a way to connect without new supply in exchange for accepting cuts.',
-        'The central United States said yes. The Southwest Power Pool now offers large loads up to seven years of interruptible service while they wait for a firm connection.',
-      ],
-    },
     src: 'Texas Legislature; Greenberg Traurig; POWER; Data Center Dynamics; Utility Dive',
     len: 190,
     view: 'globe',
@@ -215,12 +176,6 @@ export const STEPS = [
       ],
     },
     facts: [['Local ballot measures on data centers, 3 November 2026', '40 of 41 went against them', 'Industrial Info']],
-    more: {
-      label: 'With no wire to the grid at all',
-      body: [
-        'Making power for your own use on your own land is generally allowed without the utility’s consent. There are three catches. Selling power to anyone else makes you a regulated power producer. Wanting the grid as a backstop is still a connection, so you are back in the queue. And a few states give the local utility the sole right to serve customers.',
-      ],
-    },
     note: 'Rules differ by state and county. This is a map, not legal advice.',
     src: 'Industrial Info',
     len: 320,
@@ -315,14 +270,6 @@ export const STEPS = [
     facts: [
       ['Borrowed for Meta’s Hyperion campus', '90%', 'Van Nieuwerburgh, Brookings'],
     ],
-    more: {
-      label: 'How Meta did it, off its books',
-      body: [
-        'Meta’s Hyperion campus, in Louisiana, belongs to a separate company. Blue Owl’s funds own 80% of it and Meta 20%. That company, not Meta, borrowed about $27 billion of the $30 billion cost, in bonds that run to 2049 at 6.58%: at least a point more than Meta pays on its own debt.',
-        'Meta rents the campus back four years at a time, and can hand back some or all of it at each renewal. Because renewing is not counted as probable, most of the obligation stays off Meta’s books. In return it has promised a capped payment if it leaves within 16 years and the campus is worth too little.',
-        'The cushion is thin: the rent covers the debt payments 1.12 times. And the clocks do not match. The chips age out in about five years, the tenant can leave every four, and the debt runs twenty-three.',
-      ],
-    },
     src: 'Lev; Commercial Observer; Van Nieuwerburgh, Brookings; Meta; IFR',
     who: ['jpmorgan', 'morganstanley', 'mufg', 'goldman'],
     whoLabel: 'Banks that arrange the loans',

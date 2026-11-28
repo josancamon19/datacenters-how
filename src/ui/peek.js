@@ -174,6 +174,8 @@ export const p = (text) => el('p', { text });
 export const cap = (text) => el('p', { class: 'pk-cap', text });
 export const big = (figure, text) => el('p', { class: 'pk-big' }, [el('b', { text: figure }), el('span', { text })]);
 export const rows = (items) => el('dl', { class: 'pk-rows' }, items.map(([k, v]) => el('div', {}, [el('dt', { text: k }), el('dd', { text: v })])));
+/** The same, for values that are a sentence and not a figure: set as text, and given the room. */
+export const pairs = (items) => el('dl', { class: 'pk-rows is-prose' }, items.map(([k, v]) => el('div', {}, [el('dt', { text: k }), el('dd', { text: v })])));
 export const key = (items) => el('p', { class: 'pk-key' }, items.map(([cls, text]) => el('span', { class: cls, text })));
 
 /** Upright bars on one baseline, the figure on each cap: [label, height, text on the cap, 'plan'?]. */
