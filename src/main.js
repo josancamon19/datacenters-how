@@ -8,11 +8,13 @@ import { createCampus } from './three/campus.js';
 import { createMoney } from './three/money.js';
 import { createPower } from './three/power.js';
 import { createHall } from './three/hall.js';
+import { createRace } from './three/race.js';
 import { PLACES, ARCS } from './data/geo.js';
 import { createExplorer } from './ui/explorer.js';
 import { createJourney } from './ui/journey.js';
 import { createParties } from './ui/parties.js';
 import { initPopover } from './ui/popover.js';
+import { initPeeks } from './ui/peeks.js';
 
 async function boot() {
   // Textures are drawn with the page's own typefaces, so wait for them.
@@ -45,6 +47,7 @@ async function boot() {
     money: stage.add('money', createMoney()),
     power: stage.add('power', createPower()),
     hall: stage.add('hall', createHall()),
+    race: stage.add('race', createRace()),
   };
   stage.show('campus');
 
@@ -54,6 +57,8 @@ async function boot() {
   const explorer = createExplorer({ stage, campus: actors.campus });
   const parties = createParties();
   const journey = createJourney({ stage, actors, explorer, places: PLACES, arcs: ARCS });
+  // notes in the margin: the detail behind a phrase or a figure
+  const notes = initPeeks();
 
   const onResize = () => {
     stage.resize();
@@ -87,7 +92,7 @@ async function boot() {
   requestAnimationFrame(frame);
 
   if (import.meta.env.DEV) {
-    window.__dbg = { stage, actors, explorer, journey };
+    window.__dbg = { stage, actors, explorer, journey, notes };
     // jump straight to a point in a step: __go('build', 0.5)
     window.__go = (id, u) => {
       const node = document.getElementById(`step-${id}`);
