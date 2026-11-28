@@ -142,8 +142,8 @@ export function createRace() {
   // name boards, standing behind each hall
   const SIGN_YAW = 0.5;
   for (const [kind, name, sub] of [
-    ['site', 'Built on site', 'parts, assembled by hand'],
-    ['factory', 'Built in a factory', 'modules, set in place'],
+    ['site', 'Stick-built', 'fitted by hand, on site'],
+    ['factory', 'Modular', 'built in a factory'],
   ]) {
     const back = solid(0xdfe4e5, { roughness: 0.8 });
     const face = new THREE.MeshStandardMaterial({ map: signTexture(name, sub), roughness: 0.8 });

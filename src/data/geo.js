@@ -8,20 +8,12 @@ export const PLACES = {
   ercot: { lat: 30.6, lon: -97.4, name: 'Texas', note: '474 GW waiting to connect', dir: 's' },
   spp: { lat: 34.75, lon: -92.29, name: 'Southwest Power Pool', note: 'Power you can be cut off from, while you wait', dir: 'n' },
   pjm: { lat: 40.1, lon: -75.45, name: 'PJM, the mid-Atlantic grid', note: 'Its fast lane was rejected', dir: 'n' },
-  london: { lat: 51.51, lon: -0.13, name: 'London', note: 'Nscale, Fluidstack', dir: 'w' },
-  amsterdam: { lat: 52.37, lon: 4.9, name: 'Amsterdam', note: 'Nebius', dir: 'e' },
-  greenville: { lat: 34.85, lon: -82.39, name: 'Greenville', note: 'GE Vernova turbines', dir: 'e' },
-  bergen: { lat: 60.39, lon: 5.32, name: 'Bergen', note: 'Gas engines', dir: 'e' },
-  korea: { lat: 35.1, lon: 129.04, name: 'South Korea', note: 'The largest transformers', dir: 'e' },
   taoyuan: { lat: 25.06, lon: 121.28, name: 'Taiwan', note: 'Racks', dir: 'w' },
   guadalajara: { lat: 20.52, lon: -103.18, name: 'Guadalajara', note: 'Racks finished for US buyers', dir: 'w' },
 };
 
 // Routes show the usual direction of trade, not one particular shipment.
 export const ARCS = [
-  { id: 'turbines', from: 'greenville', to: 'abilene', lift: 0.05 },
-  { id: 'engines', from: 'bergen', to: 'abilene' },
-  { id: 'transformers', from: 'korea', to: 'abilene' },
   { id: 'rack', from: 'taoyuan', to: 'abilene' },
   { id: 'mex', from: 'taoyuan', to: 'guadalajara' },
   { id: 'mexus', from: 'guadalajara', to: 'abilene', lift: 0.03 },
