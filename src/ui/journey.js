@@ -5,7 +5,10 @@ import { placeFor } from '../data/market.js';
 import { Globe } from '../three/globe.js';
 import { el, clamp, lerp, smoothstep, span, damp, easeInOutCubic, prefersReducedMotion } from '../lib/util.js';
 import { whoList } from './popover.js';
+import { peek } from './peek.js';
+import { tagNote } from './peeks.js';
 import { READOUTS } from '../data/readouts.js';
+import { DEALS, SEATS } from '../data/deals.js';
 
 const AMB_RGB = { day: [236, 240, 238], ledger: [201, 226, 209], dark: [14, 17, 20] };
 
@@ -50,6 +53,21 @@ function buildStep(s, i) {
           s.facts.map(([k, v]) => el('div', {}, [el('dt', { text: k }), el('dd', { text: v })]))
         )
       : null,
+    // real deals, one at a time: a tab for each, and who sat in which seat
+    ...(s.deals
+      ? [
+          el('p', { class: 'who-label', text: s.deals.label }),
+          el('div', { class: 'deals', dataset: { deals: s.id } }, [
+            el(
+              'div',
+              { class: 'deal-tabs', role: 'tablist', 'aria-label': 'Real deals' },
+              DEALS.map((d, i) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(i === 0), dataset: { deal: d.id }, text: d.tab }))
+            ),
+            el('p', { class: 'deal-name' }),
+            el('dl', { class: 'cast' }),
+          ]),
+        ]
+      : []),
     s.analogy ? el('p', { class: 'analogy', text: s.analogy }) : null,
     s.note ? el('p', { class: 'src', text: s.note }) : null,
     // one question a reader might still have, or several
@@ -207,6 +225,12 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
     if (!node) {
       node = tagEls[id] = el('div', { class: 'tag' });
       dom.callouts.append(node);
+      // some labels have more to say: point at one and a note opens beside it
+      const note = tagNote(id);
+      if (note) {
+        node.classList.add('has-note');
+        peek(node, note);
+      }
     }
     const key = `${big || ''}|${text}`;
     if (node._key !== key) {
@@ -238,6 +262,24 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
   for (const node of dom.journey.querySelectorAll('[data-readout]')) readouts[node.dataset.readout] = node;
   const setReadout = (name, big, small) =>
     put(`r:${name}`, `${big}|${small}`, () => readouts[name].replaceChildren(big, el('small', { text: small })));
+
+  // a real deal, seated: its names in the card's list and on the place cards in the picture
+  for (const box of dom.journey.querySelectorAll('[data-deals]')) {
+    const tabs = [...box.querySelectorAll('[data-deal]')];
+    const seat = (id) => {
+      const d = DEALS.find((x) => x.id === id);
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.deal === id)));
+      box.querySelector('.deal-name').textContent = d.name;
+      const rows = [...SEATS.filter(([k]) => d.seats[k]).map(([k, role]) => [role, d.seats[k]]), ...(d.extra || [])];
+      box.querySelector('.cast').replaceChildren(...rows.map(([role, who]) => el('div', {}, [el('dt', { text: role }), el('dd', { text: who })])));
+      actors.money.setCast(d.cards);
+    };
+    box.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-deal]');
+      if (t) seat(t.dataset.deal);
+    });
+    seat(DEALS[0].id);
+  }
 
   // lists that fill in as their step is scrolled
   const checkLists = {};

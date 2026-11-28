@@ -2519,3 +2519,67 @@ body.is-static .hero .col {
   font-size: 1.35rem;
   line-height: 0.95;
 }
+
+/* real deals, one at a time: a tab for each, then who sat in which seat */
+.deal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.26rem;
+  margin-top: 0.4rem;
+}
+.deal-tabs button {
+  font: 600 0.84rem/1 var(--label);
+  padding: 0.3rem 0.42rem 0.28rem;
+  border: 1px solid var(--fg);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+}
+.deal-tabs button[aria-selected='true'] {
+  background: var(--fg);
+  color: var(--halo);
+}
+.deal-name {
+  margin: 0.5rem 0 0;
+  font: 700 1.24rem/1.1 var(--display);
+  letter-spacing: 0.01em;
+}
+.cast {
+  margin: 0.3rem 0 0;
+  border-top: 1px solid var(--line);
+  /* room for the fullest deal, so the card does not jump as deals are picked */
+  min-height: 8.6rem;
+}
+.cast > div {
+  display: grid;
+  grid-template-columns: 6.6rem 1fr;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.2rem 0 0.18rem;
+  border-bottom: 1px solid var(--line);
+}
+.cast dt {
+  font: 600 0.9rem/1.25 var(--label);
+  color: var(--fg-2);
+}
+.cast dd {
+  margin: 0;
+  font: 500 0.93rem/1.25 var(--text);
+}
+
+/* a label in the picture that has a note behind it: it can be pointed at */
+.tag.has-note.is-on {
+  pointer-events: auto;
+  cursor: help;
+}
+.tag.has-note::after {
+  content: '+';
+  font: 700 1.05rem/1 var(--display);
+  margin-left: 0.1rem;
+  opacity: 0.6;
+}
+.tag.has-note:hover,
+.tag.has-note.is-on[aria-expanded='true'] {
+  background: var(--yellow);
+}

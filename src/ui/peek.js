@@ -47,7 +47,8 @@ function place() {
   const edge = col ? col.getBoundingClientRect().right : r.right;
   const w = card.offsetWidth;
   const h = card.offsetHeight;
-  const x = Math.min(edge + 34, window.innerWidth - w - 12);
+  // a label out in the picture: the note goes to its left if there is no room on the right
+  const x = !col && edge + 22 + w > window.innerWidth - 12 ? Math.max(12, r.left - w - 22) : Math.min(edge + (col ? 34 : 22), window.innerWidth - w - 12);
   const mid = r.top + r.height / 2;
   const y = clamp(mid - Math.min(h / 2, 84), 70, Math.max(70, window.innerHeight - h - 14));
   card.style.left = `${x}px`;

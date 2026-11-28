@@ -73,10 +73,16 @@ const NOTES = [
     src: [S.semi('everyone-says-datacenter-moratoriums'), ['Industrial Info', 'https://www.industrialinfo.com/iirenergy/industry-news/article/data-center-ballot-measures-pass-by-wide-margins-in-dozens-of-communities--364689']],
   })],
   ['audit', 'Water and cooling', () => ({
-    title: 'How much water',
+    title: 'Filled once, or used up?',
     body: [
-      big('346 million gallons a year', 'is what xAI’s Colossus 2 uses at 400 MW, by SemiAnalysis’s estimate.'),
-      p('It sets that beside the water behind the burgers sold by two and a half In-N-Out restaurants. The sealed loop to the chips uses none up: the water goes where heat is dumped outdoors by evaporation.'),
+      p('Both are true, of different water. The liquid that runs past the chips is in a sealed loop: filled once, and not used up.'),
+      p('What can use water is the last step, outdoors, where the heat is shed to the air. Dry coolers use none. Coolers that wet themselves on hot days do.'),
+      rows([
+        ['xAI’s Colossus 2: coolers running wet', '30% of the time'],
+        ['Water it evaporates in a year, at 400 MW', '267 million gallons'],
+        ['Its whole water footprint, set beside one burger chain’s restaurants', 'about 2.5 of them'],
+      ]),
+      cap('SemiAnalysis’s estimate. xAI is building a plant to run it on recycled wastewater.'),
     ],
     src: [S.semi('from-tokens-to-burgers-a-water-footprint')],
   })],
@@ -179,7 +185,7 @@ const NOTES = [
       p('The simplest version skips nearly all of this: sell the powered, permitted site to a larger developer.'),
     ],
   })],
-  ['parties', 'Spent before a tenant signs', () => ({
+  ['parties', 'Spend the early money', () => ({
     title: 'What is at risk without a tenant',
     body: [
       rows([
@@ -190,6 +196,20 @@ const NOTES = [
       cap('Arithmetic on SemiAnalysis’s 5% to 10%, taking project capital to mean the building. Only the first two steps are priced in millions. Everything after needs an infrastructure fund.'),
     ],
     src: [S.semi('datacenters-2027-the-year-of-acceleration')],
+  })],
+  ['parties', 'Real deals', () => ({
+    title: 'More deals of the same shape',
+    body: [
+      list([
+        ['Saline, Michigan', 'Related Digital', 'For Oracle and OpenAI. Blackstone put in about $2 billion; $14 billion of bonds at 7.5%, most of them bought by PIMCO.'],
+        ['El Paso, Texas', 'Meta', '1 GW. BlackRock owns 80%, Meta 20%, with over $12 billion of bonds.'],
+        ['Lake Mariner, New York', 'TeraWulf', 'A bitcoin mine leased to Fluidstack for $6.7 billion. Google stands behind $3.2 billion of the rent.'],
+        ['Ward County, Texas', 'Nscale', 'For Microsoft. JPMorgan led a loan of up to $1.85 billion against the chips.'],
+        ['Chips for Anthropic', 'Apollo, Blackstone', '$35 billion to buy Google’s chips and lease them to the lab.'],
+      ]),
+      cap('The pattern holds: a developer with a site, a fund or bond buyers with the money, and a tenant whose credit, or whose backer’s, the lenders are really lending against.'),
+    ],
+    src: [['The Next Web', 'https://thenextweb.com/news/oracle-data-centre-16-billion-financing-stargate'], ['Quartz', 'https://qz.com/blackrock-meta-texas-data-center-bonds-072126'], ['Nscale', 'https://www.nscale.com/press-releases/nscale-3-billion-delayed-draw-term-loans'], ['The Paypers', 'https://thepaypers.com/fintech/news/apollo-and-blackstone-close-usd-35-billion-chip-financing-deal-for-anthropic']],
   })],
   // ---------- 09 the lease ----------
   ['lease', 'what a lender will lend against', () => ({
@@ -209,7 +229,7 @@ const NOTES = [
     ],
     src: [['Fortune', 'https://fortune.com/2026/09/18/sp-kept-oracle-investment-grade-its-own-numbers-dont-support-that-call/'], ['Business Today', 'https://www.businesstoday.com.my/2026/10/31/meta-faces-negative-rating-outlook-as-ai-investments-mount/']],
   })],
-  ['lease', 'about $100 to $150 a kilowatt a month', () => ({
+  ['lease', 'about $100 to $150', () => ({
     title: 'Leases that were signed',
     body: [
       list([
@@ -221,6 +241,17 @@ const NOTES = [
       cap('The last rate is arithmetic on the reported totals.'),
     ],
     src: [['Data Center Dynamics', 'https://www.datacenterdynamics.com/en/news/hut-8-signs-245mw-capacity-deal-with-fluidstack-as-part-of-multi-gigawatt-partnership-with-anthropic'], S.semi('nvidias-backstop-universe-heads-i')],
+  })],
+  ['lease', 'One tenant', () => ({
+    title: 'Who the tenant is',
+    body: [
+      list([
+        ['A hyperscaler', 'most often', 'Microsoft, Google, Amazon, Oracle, Meta. The signer lenders like best. It brings its own chips.'],
+        ['A neocloud', 'often', 'CoreWeave, Fluidstack, Lambda, Nscale. It owns the chips and sells computing, and signs on the strength of its own contract with a lab.'],
+        ['A lab itself', 'rarely', 'OpenAI and Anthropic mostly rent through the first two.'],
+      ]),
+      cap('Digital Realty and Equinix are not tenants. They are landlords, doing the developer’s job at scale.'),
+    ],
   })],
   ['lease', '10 to 15 years', () => ({
     title: 'Read the firm term, not the headline',
@@ -234,58 +265,8 @@ const NOTES = [
     ],
     src: [S.columbia, S.semi('datacenters-2027-the-year-of-acceleration'), ['Meta', 'https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/']],
   })],
-  // ---------- 10 landlord or neocloud ----------
-  ['models', 'A landlord owns the powered building', () => ({
-    title: 'Who is who, on two real sites',
-    body: [
-      cap('Abilene, Texas: 1.2 GW'),
-      rows([
-        ['Lancium', 'owns the land, manages the power'],
-        ['Crusoe', 'designs, builds and operates'],
-        ['Blue Owl, Primary Digital', 'fund it and co-own it'],
-        ['JPMorgan', 'lent $2.3 billion, then $7.1 billion'],
-        ['Oracle', 'the tenant'],
-        ['OpenAI', 'Oracle’s customer'],
-      ]),
-      cap('River Bend, Louisiana: 245 MW'),
-      rows([
-        ['Hut 8', 'builds and owns'],
-        ['Fluidstack', 'the tenant: installs and runs the chips'],
-        ['Anthropic', 'Fluidstack’s customer'],
-        ['Google', 'guarantees the rent'],
-      ]),
-    ],
-    src: [S.crusoe, ['Bloomberg', 'https://www.bloomberg.com/news/articles/2025-05-22/jpmorgan-leads-7-1-billion-loan-for-blue-owl-tied-data-center'], S.hut8],
-  })],
-  ['models', 'A neocloud owns the chips too', () => ({
-    title: 'Five neoclouds, five starting points',
-    body: [
-      list([
-        ['CoreWeave', 'chips first', 'Owns GPUs and mostly leases its buildings. 1.7 GW live, 4.6 GW contracted, and $35 billion of debt.'],
-        ['Crusoe', 'power first', 'Began by generating electricity at oil fields. Builds its own campuses and its own power gear. Over 6 GW contracted.'],
-        ['Fluidstack', 'the tenant in the middle', 'Leases powered buildings from others and runs the chips for a lab, with Google behind its rent.'],
-        ['Nebius', 'built abroad', 'Out of Yandex’s Dutch parent. Over 4 GW contracted, much of it for Microsoft and Meta.'],
-        ['Nscale', 'the caution', 'Microsoft walked from its UK site over grid delay, then declined to expand in Texas.'],
-      ]),
-    ],
-    src: [['Baxtel', 'https://baxtel.com/news/coreweave-tops-1-7gw-active-power-as-backlog-reaches-132-5b'], ['SiliconANGLE', 'https://siliconangle.com/2026/09/17/ai-data-center-builder-crusoe-valued-at-30-9b-in-3-9b-round/'], ['The Next Web', 'https://thenextweb.com/news/microsoft-rejects-nscale-texas-option']],
-  })],
-  ['models', 'sells computing', () => ({
-    title: 'How well they run what they sell',
-    body: [
-      p('SemiAnalysis tests GPU clouds and ranks them. Its September 2026 list:'),
-      rows([
-        ['Platinum', 'CoreWeave, Nebius'],
-        ['Gold', 'Google Cloud, Oracle'],
-        ['Silver', 'Lambda, Microsoft Azure, Firmus, TensorWave, GMI'],
-        ['Bronze', 'Amazon, Together, Crusoe and seven more'],
-      ]),
-      cap('Crusoe fell two tiers in a year. Building fast and running a cloud well are different skills.'),
-    ],
-    src: [S.semi('clustermax-30-the-industry-standard')],
-  })],
   // ---------- 11 the bill ----------
-  ['bill', 'Building, power and cooling, per MW', () => ({
+  ['bill', 'Chips and servers, per MW', () => ({
     title: 'Inside the building’s bill',
     body: [
       rows([
@@ -297,7 +278,7 @@ const NOTES = [
     ],
     src: [S.semi('inside-the-800vdc-revolution-part'), S.semi('we-visited-chinas-stargate-in-inner'), S.semi('ai-value-capture-the-shift-to-model')],
   })],
-  ['bill', 'a different party usually pays for them', () => ({
+  ['bill', 'A different party usually pays for them', () => ({
     title: 'Who owns what, and for how long',
     body: [
       rows([
@@ -336,22 +317,18 @@ const NOTES = [
     src: [S.ifr, ['Bloomberg', 'https://www.bloomberg.com/news/articles/2025-09-04/banks-ready-38-billion-of-debt-for-data-centers-tied-to-oracle'], S.crusoe, ['The Next Web', 'https://thenextweb.com/news/oracle-data-centre-16-billion-financing-stargate']],
   })],
   // ---------- 13 the slow parts ----------
-  ['gear', 'Transformers and switchgear, quoted', () => ({
-    title: 'The waits, in 2026',
+  ['gear', 'orders the slow parts itself', () => ({
+    title: 'Where it is made',
     body: [
-      bars([
-        ['Large gas turbines', 62, '', 'over 5 years'],
-        ['The largest transformers', 48, '', 'up to 4 years'],
-        ['Jet-derived turbines', 40, '', '40 months'],
-        ['Gas engines', 24, '', 'up to 2 years'],
-        ['Switchgear', 21, '', '1 to 2 years'],
-        ['Backup generators', 18, '', '70 to 90 weeks'],
-        ['Chillers', 15, '', '12 to 18 months'],
-        ['Fuel cells', 3, '', '90 days'],
+      list([
+        ['Large gas turbines', 'Greenville, South Carolina', 'GE Vernova’s main plant. Siemens Energy and Mitsubishi are the other two makers.'],
+        ['Gas engines', 'Norway, Finland, Austria', 'Bergen, Wärtsilä and Jenbacher. Crusoe has about 750 MW on order from Bergen.'],
+        ['The largest transformers', 'South Korea, Europe', 'LS Electric is shipping $312 million of them to one American data center through 2029.'],
+        ['Fuel cells', 'California', 'Bloom Energy, doubling its factory to 2 GW a year.'],
       ]),
-      cap('Before the pandemic, switchgear took about 24 weeks.'),
+      cap('New American plants are coming: Hitachi’s for transformers in Virginia in 2028, Siemens Energy’s in North Carolina, Eaton’s for switchgear in Nebraska.'),
     ],
-    src: [S.utilityDive, ['Reuters', 'https://www.kitco.com/news/off-the-wire/2026-05-11/us-power-transformer-buyers-scramble-imports-factory-slots'], ['Pipeline & Gas Journal', 'https://pgjonline.com/news/2026/september/dash-for-small-gas-turbines-set-to-impact-data-center-costs']],
+    src: [S.powerEng, ['Reuters', 'https://www.kitco.com/news/off-the-wire/2026-05-11/us-power-transformer-buyers-scramble-imports-factory-slots'], ['TechRepublic', 'https://www.techrepublic.com/article/news-crusoe-boom-turbine-deal/']],
   })],
   ['gear', 'a place in a factory’s queue', () => ({
     title: 'How long the queues are',
@@ -379,7 +356,7 @@ const NOTES = [
     ],
     src: [S.semi('the-wild-wild-west-of-lego-datacenters'), S.semi('elon-is-doing-it-again-spacex-will')],
   })],
-  ['howbuild', 'about 12,000 hours of skilled labor', () => ({
+  ['howbuild', '12,000', () => ({
     title: 'The hours, and who works them',
     body: [
       bars([
@@ -395,8 +372,8 @@ const NOTES = [
     ],
     src: [S.semi('the-wild-wild-west-of-lego-datacenters')],
   })],
-  ['howbuild', 'finished modules', () => ({
-    title: 'Who builds this way',
+  ['howbuild', 'Crusoe makes its own modules in Colorado', () => ({
+    title: 'Who is betting on modular',
     body: [
       list([
         ['Crusoe', 'Spark', 'Whole small data centers from a 352,000 square foot factory in Colorado, delivered in as little as three months.'],
@@ -409,6 +386,21 @@ const NOTES = [
     src: [S.semi('the-wild-wild-west-of-lego-datacenters'), ['Crusoe', 'https://crusoe.ai/resources/newsroom/crusoe-announces-new-manufacturing-facility-to-produce-modular-ai-factories'], ['SiliconANGLE', 'https://siliconangle.com/2026/07/21/ai-data-center-builder-fluidstack-raises-830m-7-5b-valuation/']],
   })],
   // ---------- 15 the build ----------
+  ['build', 'Electricians are what runs short', () => ({
+    title: 'Short of electricians, so they cost more',
+    body: [
+      rows([
+        ['Electricians’ share of all hours on a build', '30% to 40%'],
+        ['Skilled workers the United States is short of in 2027', '288,000'],
+        ['Workers on site at Abilene, at its peak', 'over 9,000'],
+        ['What Crusoe raised wages by to get them', '30%'],
+        ['What labor has added to the cost of a megawatt', '20% to 30%'],
+      ]),
+      p('Dylan Patel of SemiAnalysis expects electricians’ wages to double or triple again. His point is that labor raises the cost of the build-out. It does not cap it.'),
+      cap('The other answer is to need fewer of them on site: see the step before this one.'),
+    ],
+    src: [S.semi('the-wild-wild-west-of-lego-datacenters'), S.semi('what-is-so-hard-about-behind-the'), ['Dwarkesh Podcast', 'https://www.dwarkesh.com/p/dylan-patel']],
+  })],
   ['build', 'Each hall at Crusoe’s Abilene campus', () => ({
     title: 'How fast the fastest were',
     body: [
@@ -465,7 +457,7 @@ const NOTES = [
     src: [['JLL', 'https://www.jll.com/en-de/guides/do-you-know-the-seven-stages-of-data-center-commissioning']],
   })],
   // ---------- 18 chips ----------
-  ['chips', 'Nvidia decides who gets supply', () => ({
+  ['chips', 'Nvidia decides who gets its chips', () => ({
     title: 'What is known about the line',
     body: [
       p('Nvidia publishes no rule. Its chief executive has said only: “We allocate fairly.”'),
@@ -478,6 +470,33 @@ const NOTES = [
       cap('It has booked one server maker’s entire factory through 2026.'),
     ],
     src: [['Fortune', 'https://fortune.com/2024/02/21/nvidia-earnings-ceo-jensen-huang-gpu-demand-supply-allocate-fairly/'], ['Futurum', 'https://futurumgroup.com/?p=98250'], ['Tom’s Hardware', 'https://www.tomshardware.com/desktops/servers/nvidia-books-entire-server-plant-capacity-through-2026-pushing-out-other-potential-customers-to-build-blackwell-and-rubin-ai-servers']],
+  })],
+  ['chips', 'A neocloud', () => ({
+    title: 'Landlord, or neocloud',
+    body: [
+      p('Who owns the chips decides what kind of company this is.'),
+      rows([
+        ['A landlord owns', 'The powered building. Its tenant brings the chips'],
+        ['A neocloud owns', 'The chips too, and sells computing'],
+        ['Capital for each megawatt', 'About $11 million, against two to four times that'],
+        ['The customer signs', 'A 10 to 15 year lease, against a compute contract of a few years'],
+        ['It lives or dies on', 'The delivery date. For a neocloud, also chip supply, usage and renewal'],
+      ]),
+    ],
+    src: [S.wing],
+  })],
+  ['chips', 'sells computing by the hour', () => ({
+    title: 'Five neoclouds, five starting points',
+    body: [
+      list([
+        ['CoreWeave', 'chips first', 'Owns GPUs and mostly leases its buildings. 1.7 GW live, 4.6 GW contracted, and $35 billion of debt.'],
+        ['Crusoe', 'power first', 'Began by generating electricity at oil fields. Builds its own campuses and its own power gear. Over 6 GW contracted.'],
+        ['Fluidstack', 'the tenant in the middle', 'Leases powered buildings from others and runs the chips for a lab, with Google behind its rent.'],
+        ['Nebius', 'built abroad', 'Out of Yandex’s Dutch parent. Over 4 GW contracted, much of it for Microsoft and Meta.'],
+        ['Nscale', 'the caution', 'Microsoft walked from its UK site over grid delay, then declined to expand in Texas.'],
+      ]),
+    ],
+    src: [['Baxtel', 'https://baxtel.com/news/coreweave-tops-1-7gw-active-power-as-backlog-reaches-132-5b'], ['SiliconANGLE', 'https://siliconangle.com/2026/09/17/ai-data-center-builder-crusoe-valued-at-30-9b-in-3-9b-round/'], ['The Next Web', 'https://thenextweb.com/news/microsoft-rejects-nscale-texas-option']],
   })],
   ['chips', 'the customer behind the contract', () => ({
     title: 'One borrower, four prices',
@@ -497,7 +516,7 @@ const NOTES = [
     ],
     src: [S.coreweave, S.wing, S.semi('nvidia-gpu-debt-backstop-unleashes')],
   })],
-  ['chips', 'it is chips and memory', () => ({
+  ['chips', 'From 2027 it turns round', () => ({
     title: 'What ran short, and when',
     body: [
       rows([
@@ -536,6 +555,35 @@ const NOTES = [
       cap('On one 54-day run on older chips, Meta counted 419 GPU server failures.'),
     ],
     src: [S.semi('clustermax-30-the-industry-standard')],
+  })],
+  ['on', 'Speed here separates one operator from another', () => ({
+    title: 'How well they run what they sell',
+    body: [
+      p('SemiAnalysis tests GPU clouds and ranks them. Its September 2026 list:'),
+      rows([
+        ['Platinum', 'CoreWeave, Nebius'],
+        ['Gold', 'Google Cloud, Oracle'],
+        ['Silver', 'Lambda, Microsoft Azure, Firmus, TensorWave, GMI'],
+        ['Bronze', 'Amazon, Together, Crusoe and seven more'],
+      ]),
+      cap('Crusoe fell two tiers in a year. Building fast and running a cloud well are different skills.'),
+    ],
+    src: [S.semi('clustermax-30-the-industry-standard')],
+  })],
+  ['on', 'The five-year market rate for a megawatt', () => ({
+    title: 'A year in the tenant’s books',
+    body: [
+      cap('The same 100 MW, rented out as computing on five-year contracts'),
+      rows([
+        ['Takes in', '$1.2 billion to $1.6 billion'],
+        ['Rent to the landlord', '$144 million'],
+        ['Electricity, for about 125 MW drawn from the grid', '$60 million to $125 million'],
+        ['The chips, written off over five years', '$750 million'],
+        ['Left, before interest and staff', '$180 million to $650 million'],
+      ]),
+      cap('Arithmetic on SemiAnalysis’s market rate and chip cost, this page’s rent, and what large customers pay the grid. The chips are the cost that matters: write them off over three years, not five, and the low case is a loss.'),
+    ],
+    src: [S.semi('elon-is-doing-it-again-spacex-will'), S.semi('ai-value-capture-the-shift-to-model'), S.rmi],
   })],
   ['on', 'What a megawatt has to earn a year', () => ({
     title: 'What it has to earn',
@@ -577,7 +625,7 @@ const NOTES = [
     ],
     src: [S.alantra, S.bclp],
   })],
-  ['split', 'Equity partner: $376 million in', () => ({
+  ['split', 'The developer’s share of the profit', () => ({
     title: 'The split, line by line',
     body: [
       rows([
@@ -605,6 +653,109 @@ const NOTES = [
     src: [['Forbes', 'https://www.forbes.com/sites/giacomotognini/2026/10/16/why-debt-laden-neoclouds-could-become-a-trillion-dollar-wework-20/'], S.semi('datacenters-2027-the-year-of-acceleration'), S.brookings],
   })],
 ];
+
+// Labels in the picture can carry a note too: what the thing is, why it is there, and
+// what it costs as far as anyone has said. Keyed by scene and label.
+const part = (title, what, why, figures, src) => () => ({ title, body: [p(what), why ? p(why) : null, figures ? rows(figures) : null], src });
+const TAG_NOTES = {
+  'campus:slab': part('The slab', 'A thick concrete floor at ground level. There is no basement: the digging is shallow.', 'It has to carry about 1.5 tonnes for every rack.', null, [['HPE', 'https://www.hpe.com/int/en/collaterals/collateral.a50009224enw.html']]),
+  'campus:frame': part(
+    'The shell',
+    'A steel frame, closed in with wall panels made in a factory, then a roof.',
+    'This is the quick, cheap part. At Abilene each building took 672 panels and was weather-tight in under eight weeks.',
+    [
+      ['The whole building, with power and cooling', 'about $11.3 million a MW'],
+      ['Of which electrical work', '45% to 70%'],
+    ],
+    [S.semi('the-wild-wild-west-of-lego-datacenters'), S.jllOutlook]
+  ),
+  'campus:sub': part(
+    'The substation',
+    'Where the site meets the grid. It takes power off the high-voltage line and steps it down to a voltage the site can handle.',
+    'At 100 MW nothing can be borrowed: the project builds its own.',
+    [
+      ['Grid and substation work, on one estimate', 'about $2 million a MW'],
+      ['Its largest transformers take', '4 to 5 years'],
+    ],
+    [S.brookings]
+  ),
+  'campus:tx': part(
+    'Transformers',
+    'Two coils of copper round an iron core, with no moving parts. Thousands of volts go in and a few hundred come out.',
+    'Each hall has its own, to step the site’s voltage down to what the racks’ power shelves take.',
+    [
+      ['Quoted wait', '52 to 150 weeks'],
+      ['One order of the largest kind, for one American data center', '$312 million'],
+    ],
+    [['Terrapin', 'https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026'], ['Reuters', 'https://www.kitco.com/news/off-the-wire/2026-05-11/us-power-transformer-buyers-scramble-imports-factory-slots']]
+  ),
+  'campus:sw': part(
+    'Switchgear',
+    'The industrial version of a home breaker panel. It routes power to each row of racks and lets one section be shut off for repair.',
+    'If something shorts, it cuts the power at once. It does not change the voltage.',
+    [
+      ['All the electrical gear together', '$3.7 million to $4.0 million a MW'],
+      ['Quoted wait', '1 to 2 years'],
+    ],
+    [S.semi('inside-the-800vdc-revolution-part')]
+  ),
+  'campus:gen': part(
+    'Backup generators',
+    'Engines that start when the grid fails. Batteries carry the hall for the seconds they need to pick up the load.',
+    'A choice, not a law. Some of the largest AI halls leave them out and spend the money on more racks.',
+    [
+      ['The battery system', 'about $1.2 million a MW'],
+      ['Quoted wait for generators', '70 to 90 weeks'],
+    ],
+    [S.semi('inside-the-800vdc-revolution-part'), S.microsoft]
+  ),
+  'campus:ch': part(
+    'Chillers',
+    'They take the heat out of the building’s water and shed it to the air outside.',
+    'Every watt that goes into a chip comes out as heat, so the cooling is sized to the power: 25 MW in, 25 MW of heat out.',
+    [
+      ['A full cooling package', '$0.6 million to $0.7 million a MW'],
+      ['Liquid cooling for one rack', 'about $50,000'],
+      ['Quoted wait', '12 to 18 months'],
+    ],
+    [S.semi('the-wild-wild-west-of-lego-datacenters'), ['Tom’s Hardware', 'https://www.tomshardware.com/pc-components/cooling/cooling-system-for-a-single-nvidia-blackwell-ultra-nvl72-rack-costs-a-staggering-usd50-000-set-to-increase-to-usd56-000-with-next-generation-nvl144-racks']]
+  ),
+  'campus:main': part('The water main', 'A loop of water between the chillers outside and the pump units in the hall, which pass the cold on to the racks.', 'It is sealed. It is filled once, and the water is not used up.', null, null),
+  'campus:rows': part(
+    'The racks',
+    'What the building is for: 72 GPUs to a rack, about 185 racks to a 25 MW hall.',
+    'They are the tenant’s, not the landlord’s, and the larger part of the bill.',
+    [
+      ['One rack of the current generation', '$4.0 million to $4.3 million'],
+      ['One of the next', 'about $7.8 million'],
+    ],
+    [['PC Gamer', 'https://pcgamer.com/hardware/a-single-nvidia-vera-rubin-rack-is-estimated-to-cost-usd7-803-148-with-over-usd2-million-of-that-figure-spent-on-memory-alone']]
+  ),
+  'campus:a': part(
+    'Route A: a substation',
+    'A substation of the project’s own, tapping the utility’s high-voltage line.',
+    'The cheapest power there is, once the utility agrees and its own upgrades are built.',
+    [
+      ['The wait in a primary market', 'over 4 years'],
+      ['What large customers pay the grid', '$55 to $115 a MWh'],
+    ],
+    [S.jllOutlook, S.rmi]
+  ),
+  'campus:b': part(
+    'Route B: a gas plant',
+    'A row of gas engines or small turbines, fed from the pipeline. With no grid behind them, a site fits spares.',
+    'Power in about two years, not four or more.',
+    [
+      ['Gas engines', '$1,700 to $2,000 a kW'],
+      ['At most, all in', 'about $3,500 a kW'],
+      ['Power from it', '$100 to $165 a MWh'],
+    ],
+    [S.semi('how-ai-labs-are-solving-the-power'), ['Dwarkesh Podcast', 'https://www.dwarkesh.com/p/dylan-patel']]
+  ),
+  'campus:bat': part('Batteries', 'Racks training a model swing their power draw in a fraction of a second, thousands of them together.', 'Engines cannot follow that. Batteries take the swings, and carry the site while a spare engine starts.', null, [S.semi('what-is-so-hard-about-behind-the')]),
+};
+/** The note for a label in the picture, if it has one. */
+export const tagNote = (id) => TAG_NOTES[id] || null;
 
 export function initPeeks() {
   const missed = [];
