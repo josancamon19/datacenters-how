@@ -3,6 +3,11 @@
 // sentence]; a function is handed the scene's readout and returns the pair.
 
 export const READOUTS = {
+  market: {
+    full: ['Northern Virginia is full', 'The largest data center market in the world, with 10.8 MW left to lease. A new campus wants ten times that.'],
+    move: ['So it goes where the power is', 'The campus lands wherever 100 MW can be had on a date. Here, west Texas.'],
+    sites: ['The largest campuses now going up', 'Not one of them is in an old data center market.'],
+  },
   routes: {
     plan: ['The plan, on the ground', 'Four halls of 25 MW. Now for where the power comes from.'],
     grid: ['Route A: the grid', 'Build a substation and tap the line. The cheapest power there is, after a long wait.'],

@@ -10,6 +10,7 @@ import { createPower } from './three/power.js';
 import { createHall } from './three/hall.js';
 import { createRace } from './three/race.js';
 import { createWaits } from './three/waits.js';
+import { createUSMap } from './three/usmap.js';
 import { PLACES, ARCS } from './data/geo.js';
 import { createExplorer } from './ui/explorer.js';
 import { createJourney } from './ui/journey.js';
@@ -50,6 +51,7 @@ async function boot() {
     hall: stage.add('hall', createHall()),
     race: stage.add('race', createRace()),
     waits: stage.add('waits', createWaits()),
+    usmap: stage.add('usmap', createUSMap()),
   };
   stage.show('campus');
 
