@@ -5,7 +5,10 @@ import { PARTS, PART_ORDER } from './src/data/parts.js';
 import { READOUTS } from './src/data/readouts.js';
 import { DEALS, SEATS } from './src/data/deals.js';
 
-const SITE = 'https://datacenters-how.web.app';
+// Where the site is served. index.html and robots.txt are written with the first address;
+// a build with SITE_URL set swaps in another, e.g. SITE_URL=https://datacenter.how
+const HOME = 'https://datacenter-how.web.app';
+const SITE = (process.env.SITE_URL || HOME).replace(/\/$/, '');
 
 // ---------------------------------------------------------------------------------
 // The page builds its text with JavaScript, beside 3D scenes that need WebGL. A search
@@ -89,9 +92,11 @@ function seo() {
         .replace('<!--prerender:journey-->', journeyHtml())
         .replace('<!--prerender:parties-->', partiesHtml())
         .replace('<!--preload:fonts-->', preload)
-        .replaceAll('__BUILD_DATE__', built);
+        .replaceAll('__BUILD_DATE__', built)
+        .replaceAll(HOME, SITE);
     },
     generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n` });
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',

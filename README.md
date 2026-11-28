@@ -1,4 +1,4 @@
-# datacenters.how
+# datacenter.how
 
 An interactive explainer of how an AI data center gets built: from an empty field to a signed power agreement, a lease, a loan, a building, racks of chips and the first rent. A sister site to [semis.how](https://semis.how), built on the same engine.
 
@@ -16,14 +16,18 @@ npm run build    # production build in dist/
 
 ## Publish it
 
-The site is static. It is hosted on Firebase Hosting as a second site, `datacenters-how`, inside the `semishow` project that also serves semis.how. `firebase.json` names the site, so a deploy from this folder only ever touches this one:
+The site is static. It is hosted on Firebase Hosting as a second site, `datacenter-how`, inside the `semishow` project that also serves semis.how. `firebase.json` names the site, so a deploy from this folder only ever touches this one:
 
 ```sh
 npm run build
-firebase deploy --only hosting:datacenters-how
+firebase deploy --only hosting:datacenter-how
 ```
 
-It is served at https://datacenters-how.web.app.
+It is served at https://datacenter-how.web.app. The domain `datacenter.how` is attached to the same site. Once Firebase has verified it, build with the domain as the site's address, so the canonical, share and sitemap addresses use it:
+
+```sh
+SITE_URL=https://datacenter.how npm run build
+```
 
 ## Search engines
 

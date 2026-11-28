@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "datacenters-how",
+    "site": "datacenter-how",
     "public": "dist",
     "ignore": [
       "firebase.json",
