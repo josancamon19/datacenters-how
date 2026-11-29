@@ -16,18 +16,17 @@ npm run build    # production build in dist/
 
 ## Publish it
 
-The site is static. It is hosted on Firebase Hosting as a second site, `datacenter-how`, inside the `semishow` project that also serves semis.how. `firebase.json` names the site, so a deploy from this folder only ever touches this one:
+The site is static. It is served at https://datacenter.how from Firebase Hosting, inside the `semishow` project that also serves semis.how. `firebase.json` names two hosting sites, and a deploy from this folder only ever touches those two:
+
+- `datacenters-how` is the one the domain `datacenter.how` is attached to.
+- `datacenter-how` gets the same files, at https://datacenter-how.web.app.
 
 ```sh
 npm run build
-firebase deploy --only hosting:datacenter-how
+firebase deploy --only hosting
 ```
 
-It is served at https://datacenter-how.web.app. The domain `datacenter.how` is attached to the same site. Once Firebase has verified it, build with the domain as the site's address, so the canonical, share and sitemap addresses use it:
-
-```sh
-SITE_URL=https://datacenter.how npm run build
-```
+The page's canonical, share and sitemap addresses use https://datacenter.how. A build with `SITE_URL` set writes another address in their place.
 
 ## Search engines
 

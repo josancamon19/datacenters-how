@@ -5,9 +5,9 @@ import { PARTS, PART_ORDER } from './src/data/parts.js';
 import { READOUTS } from './src/data/readouts.js';
 import { DEALS, SEATS } from './src/data/deals.js';
 
-// Where the site is served. index.html and robots.txt are written with the first address;
-// a build with SITE_URL set swaps in another, e.g. SITE_URL=https://datacenter.how
-const HOME = 'https://datacenter-how.web.app';
+// Where the site is served. index.html is written with this address; a build with
+// SITE_URL set swaps in another.
+const HOME = 'https://datacenter.how';
 const SITE = (process.env.SITE_URL || HOME).replace(/\/$/, '');
 
 // ---------------------------------------------------------------------------------
