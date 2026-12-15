@@ -16,10 +16,7 @@ npm run build    # production build in dist/
 
 ## Publish it
 
-The site is static. It is served at https://datacenter.how from Firebase Hosting, inside the `semishow` project that also serves semis.how. `firebase.json` names two hosting sites, and a deploy from this folder only ever touches those two:
-
-- `datacenters-how` is the one the domain `datacenter.how` is attached to.
-- `datacenter-how` gets the same files, at https://datacenter-how.web.app.
+The site is static. It is served at https://datacenter.how from Firebase Hosting, inside the `semishow` project that also serves semis.how. `firebase.json` names one hosting site, `datacenters-how`, which the domain `datacenter.how` is attached to. A deploy from this folder only ever touches that site.
 
 ```sh
 npm run build
