@@ -72,12 +72,36 @@ async function boot() {
   addEventListener('resize', onResize);
   document.fonts.ready.then(onResize);
 
+  // Every scene is made ready before the reader reaches it, in the order the story does.
+  // First its shaders are handed to the graphics card, which builds them in the
+  // background; then, once they are built, the scene is drawn once out of sight, which
+  // loads its shapes and textures (see drawUnseen). One chore at a time, and only while
+  // the page is at rest, so what little each costs falls where nothing is moving.
+  const scenes = ['campus', 'usmap', 'globe', 'money', 'waits', 'race', 'power', 'hall'];
+  const ready = (name, how) => (name === 'globe' ? journey.globe : stage)[how](name);
+  const chores = [...scenes.map((name) => () => ready(name, 'compile')), ...scenes.map((name) => () => ready(name, 'warm'))];
+  const rest = { y: window.scrollY, since: 0, from: Infinity };
+  function warm(now) {
+    if (window.scrollY !== rest.y) {
+      rest.y = window.scrollY;
+      rest.since = now;
+    }
+    if (now < rest.from || now - rest.since < 250 || explorer.state.drag || explorer.state.sliding) return;
+    const drawing = chores.length <= scenes.length;
+    if (drawing && !(stage.built && journey.globe.built)) return;
+    chores.shift()();
+    // Shaders go over one scene a frame, then get a second to be built where the browser
+    // cannot say when they are. The draws are spaced out.
+    rest.from = now + (chores.length > scenes.length ? 0 : chores.length === scenes.length ? 1000 : 300);
+  }
+
   let last = performance.now();
   let drawn = 0;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const time = now / 1000;
+    if (chores.length) warm(now);
     journey.update(time, dt);
     explorer.update(time, dt);
     stage.render(time, dt);
@@ -90,6 +114,8 @@ async function boot() {
     if (drawn < 3 && ++drawn === 3) {
       document.body.classList.remove('is-loading');
       explorer.intro();
+      // the scenes still to come are made ready once the opening move has played
+      rest.from = now + 3200;
     }
     requestAnimationFrame(frame);
   }

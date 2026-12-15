@@ -222,7 +222,9 @@ export function createCampus() {
   };
   /** Drawn but not built: the same shapes in outline and a wash of white. */
   const GHOST = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false, roughness: 1 });
+  const ghostable = new Set();
   const ghost = (obj, on) => {
+    ghostable.add(obj);
     if (!!obj.userData.ghost === on) return;
     obj.userData.ghost = on;
     obj.traverse((m) => {
@@ -1199,6 +1201,15 @@ export function createCampus() {
     pose,
     night: () => 0,
     tagsAt: (mode, u) => (TAGS[mode] || []).filter((t) => u >= t.from && u < t.to),
+    /**
+     * Before the scene is made ready out of sight (see ObjStage.warm): put on what it
+     * only wears later in the story, the ghosts. Returns the way back.
+     */
+    unseen() {
+      const solid = [...ghostable].filter((obj) => !obj.userData.ghost);
+      for (const obj of solid) ghost(obj, true);
+      return () => solid.forEach((obj) => ghost(obj, false));
+    },
     setHover(id) {
       if (view.hover === id) return;
       view.hover = id;

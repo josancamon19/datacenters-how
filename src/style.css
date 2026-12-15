@@ -2625,3 +2625,62 @@ body.is-static .hero .col {
   letter-spacing: 0.01em;
   color: var(--fg);
 }
+
+/* ------------------------------------------------------------------
+   On a narrow screen a step's text is pinned by its last line, so
+   anything in it that changed height as the step was scrolled would
+   move every line above it. What changes is given its room up front.
+------------------------------------------------------------------- */
+/* what the step is saying now: one line of the several it can say */
+.readout .say {
+  display: none;
+}
+.readout .say.is-on {
+  display: block;
+}
+@media (max-width: 860px) {
+  /* every line shares one cell, so the cell is as tall as the longest */
+  .readout {
+    display: grid;
+    align-content: start;
+  }
+  .readout .say {
+    display: block;
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .readout .say.is-on {
+    visibility: visible;
+  }
+  /* A list's notes are folded shut rather than taken out, so the longest can be
+     measured and its room held for whichever note is showing (--hold, from journey.js). */
+  .checks {
+    min-height: var(--hold, 0px);
+  }
+  .checks li > span,
+  .checks.is-ordered li.is-now > span {
+    display: block;
+    height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+  .checks li > span::before {
+    content: '';
+    display: block;
+    height: 0.12rem;
+  }
+  .checks.is-ordered li > span::before {
+    height: 0.2rem;
+  }
+  .checks li.is-now > span,
+  .checks.is-ordered li.is-now > span {
+    height: auto;
+    visibility: visible;
+  }
+  /* the marked name stays a block, as wide as its words: set inline, its row is taller */
+  .checks.is-ordered li.is-now b {
+    display: block;
+    width: fit-content;
+  }
+}

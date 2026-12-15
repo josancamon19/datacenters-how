@@ -15,11 +15,25 @@ const AMB_RGB = { day: [236, 240, 238], ledger: [201, 226, 209], dark: [14, 17, 
 const _v = new THREE.Vector3();
 const _p = {};
 
-function buildStep(s, i) {
+const sayLine = (line, big, small) => line.replaceChildren(big, el('small', { text: small }));
+
+function buildStep(s, i, readoutOf) {
   const no = String(i + 1).padStart(2, '0');
   // What changes as the step is scrolled: the line that says what the picture is showing.
-  // Kept apart so that a narrow screen can pin it under the picture.
-  const live = [s.readout ? el('p', { class: 'readout', dataset: { readout: s.id }, 'aria-live': 'off' }) : null].filter(Boolean);
+  // Kept apart so that a narrow screen can pin it under the picture. Every line the step
+  // can say is in the page from the start and only the current one shows: a narrow screen
+  // stacks them in one cell, so the box is as tall as the longest and stays that tall.
+  const said = Object.entries((s.readout && READOUTS[s.id]) || {}).map(([phase, text]) => {
+    const line = el('span', { class: 'say', dataset: { phase } });
+    try {
+      // a line with figures in it is written out with the scene's opening figures for now
+      sayLine(line, ...(typeof text === 'function' ? text(readoutOf(s)) : text));
+    } catch {
+      // it is written when the scene first says it
+    }
+    return line;
+  });
+  const live = [s.readout ? el('p', { class: 'readout', dataset: { readout: s.id }, 'aria-live': 'off' }, said) : null].filter(Boolean);
   // The label is kept apart from the rest so that a narrow screen can pin the two
   // separately: the label as a bar under the picture, the rest beneath it.
   const rest = el('div', { class: 'rest' }, [
@@ -100,6 +114,7 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
     rail: document.getElementById('rail'),
     parties: document.getElementById('parties'),
     backdrop: document.getElementById('backdrop'),
+    stage: document.getElementById('stage'),
     objLayer: document.getElementById('obj-layer'),
     globeLayer: document.getElementById('globe-layer'),
     callouts: document.getElementById('callouts'),
@@ -109,7 +124,7 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
 
   // ---------- build the text column and the chapter rail ----------
   const stepEls = STEPS.map((s, i) => {
-    const node = buildStep(s, i);
+    const node = buildStep(s, i, (step) => actors[step.actor]?.readout || {});
     dom.journey.append(node);
     return node;
   });
@@ -162,8 +177,15 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
     { key: 'x', view: 'none', ambient: STEPS[STEPS.length - 1].ambient, after: true },
   ];
 
-  const L = { narrow: false, sw: -50 };
-  const rootStyle = document.documentElement.style;
+  const L = { narrow: false, sw: -50, vh: window.innerHeight, partiesTop: 0 };
+  // The page's lengths are set in vh. On a phone that is the window with the address bar
+  // tucked away, and it stays that size whether the bar is showing or not, while
+  // window.innerHeight follows the bar. The story is read in the unit the page is laid
+  // out in, so the picture does not jump each time the bar comes or goes.
+  const vhProbe = el('div', { 'aria-hidden': 'true', style: 'position:fixed;top:0;left:0;width:0;height:100vh;visibility:hidden;pointer-events:none' });
+  document.body.append(vhProbe);
+  // what wears the backdrop's colour on a narrow screen: the band, and each step's bar
+  const bgEls = [dom.stage, ...stepEls.map((node) => node.querySelector('.num'))];
   const setTextHeight = (rest) => rest.closest('.step').style.setProperty('--h', `${rest.offsetHeight}px`);
   // the text changes height as it is scrolled (the line that says what the picture shows)
   if (typeof ResizeObserver !== 'undefined') {
@@ -173,6 +195,7 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
 
   function measure() {
     const sy = window.scrollY;
+    L.vh = vhProbe.offsetHeight || window.innerHeight;
     const jt = dom.journey.getBoundingClientRect().top + sy;
     segs[0].top = 0;
     segs[0].bottom = jt;
@@ -183,7 +206,10 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
     });
     const last = segs[segs.length - 2];
     segs[segs.length - 1].top = last.bottom;
-    segs[segs.length - 1].bottom = last.bottom + window.innerHeight;
+    segs[segs.length - 1].bottom = last.bottom + L.vh;
+    // where the page below the journey starts, so that no frame has to ask the page
+    L.partiesTop = dom.parties.getBoundingClientRect().top + sy;
+    holdChecks();
     // how tall each step's text is: a narrow screen pins it by its last line (see .rest)
     for (const node of stepEls) setTextHeight(node.querySelector('.rest'));
     const wide = window.innerWidth > 860;
@@ -261,8 +287,17 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
   };
   const readouts = {};
   for (const node of dom.journey.querySelectorAll('[data-readout]')) readouts[node.dataset.readout] = node;
-  const setReadout = (name, big, small) =>
-    put(`r:${name}`, `${big}|${small}`, () => readouts[name].replaceChildren(big, el('small', { text: small })));
+  const setReadout = (name, phase, big, small) =>
+    put(`r:${name}`, `${phase}|${big}|${small}`, (key) => {
+      for (const line of readouts[name].children) {
+        const on = line.dataset.phase === phase;
+        line.classList.toggle('is-on', on);
+        if (on && line._key !== key) {
+          line._key = key;
+          sayLine(line, big, small);
+        }
+      }
+    });
 
   // a real deal, seated: its names in the card's list and on the place cards in the picture
   for (const box of dom.journey.querySelectorAll('[data-deals]')) {
@@ -284,7 +319,29 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
 
   // lists that fill in as their step is scrolled
   const checkLists = {};
-  for (const node of dom.journey.querySelectorAll('[data-checks]')) checkLists[node.dataset.checks] = [...node.children];
+  const checkEls = [...dom.journey.querySelectorAll('[data-checks]')];
+  for (const node of checkEls) checkLists[node.dataset.checks] = [...node.children];
+  // The item a list has reached carries a note, and the notes are not all one length. On
+  // a narrow screen the text is pinned by its last line, so a list that grew and shrank
+  // as it was worked through would move every line above it. Room is held for the
+  // longest note instead: there the notes not showing are folded shut, not taken out,
+  // so each can still be measured (see .checks in the stylesheet).
+  function holdChecks() {
+    const holds = checkEls.map((ol) => {
+      let rows = 0;
+      let open = 0;
+      let longest = 0;
+      for (const li of ol.children) {
+        rows += li.getBoundingClientRect().height;
+        const note = li.querySelector(':scope > span');
+        if (!note) continue;
+        open += note.getBoundingClientRect().height;
+        longest = Math.max(longest, note.scrollHeight);
+      }
+      return Math.ceil(ol.offsetHeight - ol.clientHeight + rows - open + longest);
+    });
+    checkEls.forEach((ol, i) => ol.style.setProperty('--hold', `${holds[i]}px`));
+  }
   const setChecks = (id, n, now) =>
     put(`c:${id}`, `${n}|${now}`, () =>
       checkLists[id].forEach((li, i) => {
@@ -386,7 +443,7 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
 
   function update(time, dt) {
     if (held) return;
-    const vh = window.innerHeight;
+    const vh = L.vh;
     const y = window.scrollY;
     S.y = reduced ? y : damp(S.y, y, 11, dt);
     if (Math.abs(S.y - y) < 0.4) S.y = y;
@@ -470,13 +527,17 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
     const rgb = [0, 1, 2].map((c) => Math.round(AMB_RGB.day[c] * W.day + AMB_RGB.ledger[c] * W.ledger + AMB_RGB.dark[c] * W.dark));
     put('bg', rgb.join(','), (v) => {
       dom.backdrop.style.background = `rgb(${v})`;
-      // the same colour for the picture's band and the pinned bars on a narrow screen
-      rootStyle.setProperty('--bg', `rgb(${v})`);
+      // The same colour for the picture's band and the pinned bars on a narrow screen.
+      // It is handed to those alone: set on the page, every element in it would be
+      // restyled on each frame the light is changing.
+      for (const node of bgEls) node.style.setProperty('--bg', `rgb(${v})`);
     });
-    const partiesTop = dom.parties.getBoundingClientRect().top;
+    // from the last measurement, not from the page: asking it here would make the browser
+    // lay the page out in the middle of every frame that had changed something
+    const partiesTop = L.partiesTop - y;
     const overPaper = partiesTop < 56;
     // on a narrow screen the picture's band slides away as the page below the journey arrives
-    put('lift', L.narrow ? Math.round(Math.min(0, partiesTop - stage.h)) : 0, (v) => rootStyle.setProperty('--lift', `${v}px`));
+    put('lift', L.narrow ? Math.round(Math.min(0, partiesTop - stage.h)) : 0, (v) => dom.stage.style.setProperty('--lift', `${v}px`));
     const name = overPaper ? 'day' : W.dark > 0.5 ? 'dark' : W.ledger > 0.5 ? 'ledger' : 'day';
     put('amb', name, (v) => (document.body.dataset.ambient = v));
     put('paper', overPaper, (v) => document.body.classList.toggle('over-paper', v));
@@ -529,7 +590,7 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
       const r = actor.readout;
       if (seg.step.readout && r) {
         const text = READOUTS[seg.step.id]?.[r.phase];
-        if (text) setReadout(seg.step.id, ...(typeof text === 'function' ? text(r) : text));
+        if (text) setReadout(seg.step.id, r.phase, ...(typeof text === 'function' ? text(r) : text));
       }
       if (seg.step.checklist && r) setChecks(seg.step.id, r.done ?? 0, r.now ?? -1);
     }
@@ -582,8 +643,13 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
 
   measure();
   // If the text column changes height after the last resize (a late font, a narrower
-  // layout settling), every step below it has moved: measure again.
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => measure()).observe(dom.journey);
+  // layout settling), every step below it has moved: measure again. The same goes for
+  // the hero above it, which grows on a narrow screen when a layer is opened.
+  if (typeof ResizeObserver !== 'undefined') {
+    const moved = new ResizeObserver(() => measure());
+    moved.observe(dom.journey);
+    moved.observe(document.getElementById('campus'));
+  }
   return {
     globe,
     state: S,

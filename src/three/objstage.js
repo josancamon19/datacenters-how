@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { lerp } from '../lib/util.js';
+import { drawUnseen } from './warm.js';
 
 // Lighting for the three kinds of light the story passes through: daylight on the site,
 // the even light of a counting table, and a data hall with the lights off.
@@ -118,6 +119,32 @@ export class ObjStage {
     this.ground.visible = !(a && a.noGround);
   }
 
+  /** Hand a scene's shaders over to be built. Nothing here waits for them. */
+  compile(name) {
+    const actor = this.actors[name];
+    this.renderer.compile(actor.group, this.camera, this.scene);
+    // and again in whatever it only wears later in the story, if it has such a thing
+    const undo = actor.unseen?.();
+    if (undo) this.renderer.compile(actor.group, this.camera, this.scene);
+    undo?.();
+  }
+  /** Whether every shader handed over is built, where the browser can say. */
+  get built() {
+    return this.renderer.info.programs.every((p) => p.isReady());
+  }
+
+  /** Draw a scene once, out of sight, so that nothing waits when it is first shown. */
+  warm(name) {
+    const actor = this.actors[name];
+    const on = this.actors[this.active];
+    const undo = actor.unseen?.();
+    // the scene on show sits this one out, unless it is the one being drawn
+    if (on && on !== actor) on.group.visible = false;
+    drawUnseen(this.renderer, this.scene, this.camera, actor.group);
+    if (on && on !== actor) on.group.visible = true;
+    undo?.();
+  }
+
   setAmbient(w) {
     blendColor(this.hemi.color, w, 'sky');
     blendColor(this.hemi.groundColor, w, 'ground');
@@ -148,13 +175,20 @@ export class ObjStage {
   resize() {
     // The canvas is the whole window on a wide screen, and a band across the top of a
     // narrow one (see #stage in the stylesheet): its own size is the size to draw at.
-    const w = (this.w = this.canvas.clientWidth || window.innerWidth);
-    const h = (this.h = this.canvas.clientHeight || window.innerHeight);
+    const w = this.canvas.clientWidth || window.innerWidth;
+    const h = this.canvas.clientHeight || window.innerHeight;
+    const wide = window.innerWidth > 860;
+    // A phone reports a resize each time its address bar hides or shows, though the band
+    // has not changed. Sizing the canvas again would throw its picture away for nothing.
+    if (w === this.w && h === this.h && wide === this.wide) return;
+    this.w = w;
+    this.h = h;
+    this.wide = wide;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     // The picture gets the right-hand 58% of a wide window, or all of the band.
     // Pull the camera back when that space is narrower than the layout was drawn for.
-    this.fit = Math.max(1, 0.928 / (((window.innerWidth > 860 ? 0.58 : 1) * w) / h));
+    this.fit = Math.max(1, 0.928 / (((wide ? 0.58 : 1) * w) / h));
     this.applyViewOffset();
     this.camera.updateProjectionMatrix();
   }

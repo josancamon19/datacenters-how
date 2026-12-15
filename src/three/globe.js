@@ -4,6 +4,7 @@ import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-50m.json';
 import { C } from './palette.js';
 import { clamp, lerp, el } from '../lib/util.js';
+import { drawUnseen } from './warm.js';
 
 const V3 = THREE.Vector3;
 const RAD = Math.PI / 180;
@@ -491,15 +492,34 @@ export class Globe {
   resize() {
     // the whole window on a wide screen, a band across the top of a narrow one
     const cv = this.renderer.domElement;
-    const w = (this.w = cv.clientWidth || window.innerWidth);
-    const h = (this.h = cv.clientHeight || window.innerHeight);
+    const w = cv.clientWidth || window.innerWidth;
+    const h = cv.clientHeight || window.innerHeight;
+    const wide = window.innerWidth > 860;
+    // nothing to do when a phone's address bar has only come or gone (see ObjStage.resize)
+    if (w === this.w && h === this.h && wide === this.wide) return;
+    this.w = w;
+    this.h = h;
+    this.wide = wide;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
-    this.fit = Math.max(1, 0.928 / (((window.innerWidth > 860 ? 0.58 : 1) * w) / h));
+    this.fit = Math.max(1, 0.928 / (((wide ? 0.58 : 1) * w) / h));
     this.applyViewOffset();
     this.camera.updateProjectionMatrix();
     this.dotMat.uniforms.uSize.value = h * this.renderer.getPixelRatio() * 0.0122;
     this.dotMat.uniforms.uMaxSize.value = 22 * this.renderer.getPixelRatio();
+  }
+
+  /** Hand the globe's shaders over to be built, and say whether they are (see ObjStage). */
+  compile() {
+    this.renderer.compile(this.scene, this.camera);
+  }
+  get built() {
+    return this.renderer.info.programs.every((p) => p.isReady());
+  }
+
+  /** Draw the globe once, out of sight, so that nothing waits when it is first shown. */
+  warm() {
+    drawUnseen(this.renderer, this.scene, this.camera, this.scene);
   }
 
   setMorph(m) {

@@ -121,7 +121,8 @@ export function createExplorer({ stage, campus }) {
 
   function selectPart(id) {
     S.part = id;
-    campus.setSelected(id);
+    // the model is lent to the journey while the reader is down there: the glow waits
+    campus.setSelected(S.active ? id : null);
     if (id) {
       endIntro(false);
       S.explodeTarget = 1;
@@ -301,14 +302,20 @@ export function createExplorer({ stage, campus }) {
       S.fade = 1;
       S.drag = null;
       if (S.part) {
-        S.part = null;
         campus.setSelected(null);
-        renderDetail();
+        // On a narrow screen an open layer's text is part of the page's length. Closing it
+        // because the reader scrolled on would pull the page up under their thumb, so
+        // there it stays open, and is found as it was left.
+        if (stage.w > 860) {
+          S.part = null;
+          renderDetail();
+        }
       }
       layoutCallouts();
     } else {
       stage.show('campus');
       S.orbit.yaw = S.orbit.pitch = 0;
+      campus.setSelected(S.part);
       snapRig();
       renderDetail();
     }
