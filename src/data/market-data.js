@@ -3,13 +3,13 @@
 // This file is generated: edit research/*.json or tools/build-market.py and run the tool.
 //
 // cap        market value in billions of US dollars at the close on capDate, converted at
-//            that week's exchange rates where the shares trade in another currency.
+//            that day's exchange rates where the shares trade in another currency.
 // valuation  private companies only: what a reported deal or funding round implies.
 //            Arithmetic on a deal price, not an appraisal.
 // place      where to pin the company on the globe: its head office, or its main plant
 //            where that is clearer.
 
-export const MARKET_DATE = 'the close on 27 November 2026';
+export const MARKET_DATE = 'the close on 14 December 2026';
 export const FACTS = {
   "abb": {
     "name": "ABB",
@@ -909,8 +909,8 @@ export const FACTS = {
 
 export const MARKET = {
   "abb": {
-    "cap": 141.92,
-    "capDate": "2026-11-27",
+    "cap": 143.16,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ABBN:SWX",
     "place": {
       "city": "Zurich",
@@ -921,8 +921,8 @@ export const MARKET = {
     }
   },
   "aep": {
-    "cap": 69.52,
-    "capDate": "2026-11-27",
+    "cap": 66.87,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/AEP:NASDAQ",
     "place": {
       "city": "Columbus",
@@ -948,8 +948,8 @@ export const MARKET = {
     }
   },
   "alphabet": {
-    "cap": 3380.36,
-    "capDate": "2026-11-27",
+    "cap": 3277.46,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/GOOGL:NASDAQ",
     "place": {
       "city": "Mountain View",
@@ -960,8 +960,8 @@ export const MARKET = {
     }
   },
   "amazon": {
-    "cap": 2747.83,
-    "capDate": "2026-11-27",
+    "cap": 2738.75,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/AMZN:NASDAQ",
     "place": {
       "city": "Seattle",
@@ -972,8 +972,8 @@ export const MARKET = {
     }
   },
   "amd": {
-    "cap": 703.17,
-    "capDate": "2026-11-27",
+    "cap": 676.61,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/AMD:NASDAQ",
     "place": {
       "city": "Santa Clara",
@@ -984,8 +984,8 @@ export const MARKET = {
     }
   },
   "amphenol": {
-    "cap": 185.54,
-    "capDate": "2026-11-27",
+    "cap": 179.64,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/APH:NYSE",
     "place": {
       "city": "Wallingford",
@@ -996,8 +996,8 @@ export const MARKET = {
     }
   },
   "anthropic": {
-    "cap": 1256.91,
-    "capDate": "2026-11-27",
+    "cap": 1646.9,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ANT:NASDAQ",
     "place": {
       "city": "San Francisco",
@@ -1008,8 +1008,8 @@ export const MARKET = {
     }
   },
   "apollo": {
-    "cap": 72.61,
-    "capDate": "2026-11-27",
+    "cap": 62.88,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/APO:NYSE",
     "place": {
       "city": "New York",
@@ -1020,8 +1020,8 @@ export const MARKET = {
     }
   },
   "applieddigital": {
-    "cap": 3.93,
-    "capDate": "2026-11-27",
+    "cap": 3.13,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/APLD:NASDAQ",
     "place": {
       "city": "Dallas",
@@ -1032,8 +1032,8 @@ export const MARKET = {
     }
   },
   "ares": {
-    "cap": 45.08,
-    "capDate": "2026-11-27",
+    "cap": 41.17,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ARES:NYSE",
     "place": {
       "city": "Los Angeles",
@@ -1044,8 +1044,8 @@ export const MARKET = {
     }
   },
   "arista": {
-    "cap": 220.75,
-    "capDate": "2026-11-27",
+    "cap": 239.07,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ANET:NYSE",
     "place": {
       "city": "Santa Clara",
@@ -1056,8 +1056,8 @@ export const MARKET = {
     }
   },
   "auras": {
-    "cap": 2.26,
-    "capDate": "2026-11-27",
+    "cap": 2.27,
+    "capDate": "2026-12-14",
     "place": {
       "city": "New Taipei",
       "cc": "TW",
@@ -1067,8 +1067,8 @@ export const MARKET = {
     }
   },
   "avc": {
-    "cap": 33.34,
-    "capDate": "2026-11-27",
+    "cap": 27.72,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/3017:TPE",
     "place": {
       "city": "Kaohsiung",
@@ -1079,8 +1079,8 @@ export const MARKET = {
     }
   },
   "bakerhughes": {
-    "cap": 47.14,
-    "capDate": "2026-11-27",
+    "cap": 44.31,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/BKR:NASDAQ",
     "place": {
       "city": "Houston",
@@ -1106,8 +1106,8 @@ export const MARKET = {
     }
   },
   "blackrock": {
-    "cap": 189.08,
-    "capDate": "2026-11-27",
+    "cap": 165.58,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/BLK:NYSE",
     "place": {
       "city": "New York",
@@ -1118,8 +1118,8 @@ export const MARKET = {
     }
   },
   "blackstone": {
-    "cap": 151.65,
-    "capDate": "2026-11-27",
+    "cap": 137.74,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/BX:NYSE",
     "place": {
       "city": "New York",
@@ -1139,8 +1139,8 @@ export const MARKET = {
     }
   },
   "bloom": {
-    "cap": 48.2,
-    "capDate": "2026-11-27",
+    "cap": 52.23,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/BE:NYSE",
     "place": {
       "city": "San Jose",
@@ -1151,8 +1151,8 @@ export const MARKET = {
     }
   },
   "blueowl": {
-    "cap": 14.68,
-    "capDate": "2026-11-27",
+    "cap": 13.5,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/OWL:NYSE",
     "place": {
       "city": "New York",
@@ -1178,8 +1178,8 @@ export const MARKET = {
     }
   },
   "broadcom": {
-    "cap": 1491.0,
-    "capDate": "2026-11-27",
+    "cap": 1661.8,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/AVGO:NASDAQ",
     "place": {
       "city": "Palo Alto",
@@ -1190,8 +1190,8 @@ export const MARKET = {
     }
   },
   "brookfield": {
-    "cap": 85.95,
-    "capDate": "2026-11-27",
+    "cap": 79.13,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/BAM:NYSE",
     "place": {
       "city": "New York",
@@ -1211,8 +1211,8 @@ export const MARKET = {
     }
   },
   "carrier": {
-    "cap": 44.63,
-    "capDate": "2026-11-27",
+    "cap": 41.28,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CARR:NYSE",
     "place": {
       "city": "Palm Beach Gardens",
@@ -1223,8 +1223,8 @@ export const MARKET = {
     }
   },
   "caterpillar": {
-    "cap": 256.82,
-    "capDate": "2026-11-27",
+    "cap": 243.32,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CAT:NYSE",
     "place": {
       "city": "Irving",
@@ -1235,8 +1235,8 @@ export const MARKET = {
     }
   },
   "celestica": {
-    "cap": 25.69,
-    "capDate": "2026-11-27",
+    "cap": 25.38,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CLS:NYSE",
     "place": {
       "city": "Toronto",
@@ -1247,8 +1247,8 @@ export const MARKET = {
     }
   },
   "cerebras": {
-    "cap": 22.9,
-    "capDate": "2026-11-27",
+    "cap": 24.79,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CBRS:NASDAQ",
     "place": {
       "city": "Sunnyvale",
@@ -1259,8 +1259,8 @@ export const MARKET = {
     }
   },
   "cipher": {
-    "cap": 2.59,
-    "capDate": "2026-11-27",
+    "cap": 2.93,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CIFR:NASDAQ",
     "place": {
       "city": "New York",
@@ -1271,8 +1271,8 @@ export const MARKET = {
     }
   },
   "cisco": {
-    "cap": 382.58,
-    "capDate": "2026-11-27",
+    "cap": 469.19,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CSCO:NASDAQ",
     "place": {
       "city": "San Jose",
@@ -1283,8 +1283,8 @@ export const MARKET = {
     }
   },
   "coherent": {
-    "cap": 44.08,
-    "capDate": "2026-11-27",
+    "cap": 49.66,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/COHR:NYSE",
     "place": {
       "city": "Saxonburg",
@@ -1325,8 +1325,8 @@ export const MARKET = {
     }
   },
   "corescientific": {
-    "cap": 3.66,
-    "capDate": "2026-11-27",
+    "cap": 3.31,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CORZ:NASDAQ",
     "place": {
       "city": "Dover",
@@ -1337,8 +1337,8 @@ export const MARKET = {
     }
   },
   "coreweave": {
-    "cap": 24.55,
-    "capDate": "2026-11-27",
+    "cap": 21.99,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CRWV:NASDAQ",
     "place": {
       "city": "Livingston",
@@ -1349,8 +1349,8 @@ export const MARKET = {
     }
   },
   "corning": {
-    "cap": 90.52,
-    "capDate": "2026-11-27",
+    "cap": 86.36,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/GLW:NYSE",
     "place": {
       "city": "Corning",
@@ -1361,8 +1361,8 @@ export const MARKET = {
     }
   },
   "credo": {
-    "cap": 21.72,
-    "capDate": "2026-11-27",
+    "cap": 15.83,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CRDO:NASDAQ",
     "place": {
       "city": "San Jose",
@@ -1388,8 +1388,8 @@ export const MARKET = {
     }
   },
   "cummins": {
-    "cap": 59.1,
-    "capDate": "2026-11-27",
+    "cap": 58.08,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CMI:NYSE",
     "place": {
       "city": "Columbus, Indiana",
@@ -1430,8 +1430,8 @@ export const MARKET = {
     }
   },
   "dell": {
-    "cap": 201.53,
-    "capDate": "2026-11-27",
+    "cap": 186.19,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/DELL:NYSE",
     "place": {
       "city": "Round Rock",
@@ -1442,8 +1442,8 @@ export const MARKET = {
     }
   },
   "delta": {
-    "cap": 88.49,
-    "capDate": "2026-11-27",
+    "cap": 73.81,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/2308:TPE",
     "place": {
       "city": "Taipei",
@@ -1469,8 +1469,8 @@ export const MARKET = {
     }
   },
   "digitalrealty": {
-    "cap": 64.35,
-    "capDate": "2026-11-27",
+    "cap": 61.47,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/DLR:NYSE",
     "place": {
       "city": "Austin",
@@ -1481,8 +1481,8 @@ export const MARKET = {
     }
   },
   "dominion": {
-    "cap": 59.76,
-    "capDate": "2026-11-27",
+    "cap": 55.98,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/D:NYSE",
     "place": {
       "city": "Richmond",
@@ -1493,8 +1493,8 @@ export const MARKET = {
     }
   },
   "doosan": {
-    "cap": 21.05,
-    "capDate": "2026-11-27",
+    "cap": 23.45,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/034020:KRX",
     "place": {
       "city": "Changwon",
@@ -1514,8 +1514,8 @@ export const MARKET = {
     }
   },
   "eaton": {
-    "cap": 126.62,
-    "capDate": "2026-11-27",
+    "cap": 123.33,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ETN:NYSE",
     "place": {
       "city": "Dublin",
@@ -1526,8 +1526,8 @@ export const MARKET = {
     }
   },
   "emcor": {
-    "cap": 27.8,
-    "capDate": "2026-11-27",
+    "cap": 27.95,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/EME:NYSE",
     "place": {
       "city": "Norwalk",
@@ -1538,8 +1538,8 @@ export const MARKET = {
     }
   },
   "entergy": {
-    "cap": 51.58,
-    "capDate": "2026-11-27",
+    "cap": 47.99,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ETR:NYSE",
     "place": {
       "city": "New Orleans",
@@ -1550,8 +1550,8 @@ export const MARKET = {
     }
   },
   "eoptolink": {
-    "cap": 47.54,
-    "capDate": "2026-11-27",
+    "cap": 38.26,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/300502:SHE",
     "place": {
       "city": "Chengdu",
@@ -1562,8 +1562,8 @@ export const MARKET = {
     }
   },
   "equinix": {
-    "cap": 97.49,
-    "capDate": "2026-11-27",
+    "cap": 96.85,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/EQIX:NASDAQ",
     "place": {
       "city": "Redwood City",
@@ -1604,8 +1604,8 @@ export const MARKET = {
     }
   },
   "foxconn": {
-    "cap": 93.34,
-    "capDate": "2026-11-27",
+    "cap": 88.92,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/2317:TPE",
     "place": {
       "city": "New Taipei",
@@ -1625,8 +1625,8 @@ export const MARKET = {
     }
   },
   "galaxy": {
-    "cap": 4.51,
-    "capDate": "2026-11-27",
+    "cap": 3.44,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/GLXY:NASDAQ",
     "place": {
       "city": "New York",
@@ -1637,8 +1637,8 @@ export const MARKET = {
     }
   },
   "gevernova": {
-    "cap": 193.59,
-    "capDate": "2026-11-27",
+    "cap": 185.24,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/GEV:NYSE",
     "place": {
       "city": "Cambridge",
@@ -1649,8 +1649,8 @@ export const MARKET = {
     }
   },
   "goldman": {
-    "cap": 243.88,
-    "capDate": "2026-11-27",
+    "cap": 224.49,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/GS:NYSE",
     "place": {
       "city": "New York",
@@ -1661,8 +1661,8 @@ export const MARKET = {
     }
   },
   "hitachi": {
-    "cap": 143.89,
-    "capDate": "2026-11-27",
+    "cap": 148.41,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/6501:TYO",
     "place": {
       "city": "Tokyo",
@@ -1682,8 +1682,8 @@ export const MARKET = {
     }
   },
   "hpe": {
-    "cap": 56.27,
-    "capDate": "2026-11-27",
+    "cap": 54.55,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/HPE:NYSE",
     "place": {
       "city": "Spring",
@@ -1703,8 +1703,8 @@ export const MARKET = {
     }
   },
   "hyosung": {
-    "cap": 12.04,
-    "capDate": "2026-11-27",
+    "cap": 14.44,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/298040:KRX",
     "place": {
       "city": "Changwon",
@@ -1715,8 +1715,8 @@ export const MARKET = {
     }
   },
   "hyundaielectric": {
-    "cap": 11.3,
-    "capDate": "2026-11-27",
+    "cap": 13.88,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/267260:KRX",
     "place": {
       "city": "Ulsan",
@@ -1727,8 +1727,8 @@ export const MARKET = {
     }
   },
   "innio": {
-    "cap": 9.77,
-    "capDate": "2026-11-27",
+    "cap": 10.08,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/INIO:NASDAQ",
     "place": {
       "city": "Jenbach",
@@ -1739,8 +1739,8 @@ export const MARKET = {
     }
   },
   "innolight": {
-    "cap": 91.29,
-    "capDate": "2026-11-27",
+    "cap": 73.64,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/300308:SHE",
     "place": {
       "city": "Suzhou",
@@ -1751,8 +1751,8 @@ export const MARKET = {
     }
   },
   "iren": {
-    "cap": 5.78,
-    "capDate": "2026-11-27",
+    "cap": 4.9,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/IREN:NASDAQ",
     "place": {
       "city": "Sydney",
@@ -1763,8 +1763,8 @@ export const MARKET = {
     }
   },
   "jacobs": {
-    "cap": 17.02,
-    "capDate": "2026-11-27",
+    "cap": 17.16,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/J:NYSE",
     "place": {
       "city": "Dallas",
@@ -1775,8 +1775,8 @@ export const MARKET = {
     }
   },
   "johnsoncontrols": {
-    "cap": 82.32,
-    "capDate": "2026-11-27",
+    "cap": 80.35,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/JCI:NYSE",
     "place": {
       "city": "Cork",
@@ -1787,8 +1787,8 @@ export const MARKET = {
     }
   },
   "jpmorgan": {
-    "cap": 857.66,
-    "capDate": "2026-11-27",
+    "cap": 780.99,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/JPM:NYSE",
     "place": {
       "city": "New York",
@@ -1799,8 +1799,8 @@ export const MARKET = {
     }
   },
   "kkr": {
-    "cap": 85.45,
-    "capDate": "2026-11-27",
+    "cap": 77.79,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/KKR:NYSE",
     "place": {
       "city": "New York",
@@ -1835,8 +1835,8 @@ export const MARKET = {
     }
   },
   "lselectric": {
-    "cap": 13.58,
-    "capDate": "2026-11-27",
+    "cap": 16.16,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/010120:KRX",
     "place": {
       "city": "Anyang",
@@ -1847,8 +1847,8 @@ export const MARKET = {
     }
   },
   "lumentum": {
-    "cap": 46.67,
-    "capDate": "2026-11-27",
+    "cap": 52.15,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/LITE:NASDAQ",
     "place": {
       "city": "San Jose",
@@ -1859,8 +1859,8 @@ export const MARKET = {
     }
   },
   "macquarie": {
-    "cap": 56.73,
-    "capDate": "2026-11-27",
+    "cap": 54.78,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/MQG:ASX",
     "place": {
       "city": "Sydney",
@@ -1880,8 +1880,8 @@ export const MARKET = {
     }
   },
   "meta": {
-    "cap": 1607.77,
-    "capDate": "2026-11-27",
+    "cap": 1684.92,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/META:NASDAQ",
     "place": {
       "city": "Menlo Park",
@@ -1901,8 +1901,8 @@ export const MARKET = {
     }
   },
   "microsoft": {
-    "cap": 3660.0,
-    "capDate": "2026-11-27",
+    "cap": 3179.82,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/MSFT:NASDAQ",
     "place": {
       "city": "Redmond",
@@ -1913,8 +1913,8 @@ export const MARKET = {
     }
   },
   "mitsubishiheavy": {
-    "cap": 57.78,
-    "capDate": "2026-11-27",
+    "cap": 62.45,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/7011:TYO",
     "place": {
       "city": "Takasago",
@@ -1925,8 +1925,8 @@ export const MARKET = {
     }
   },
   "morganstanley": {
-    "cap": 267.09,
-    "capDate": "2026-11-27",
+    "cap": 250.76,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/MS:NYSE",
     "place": {
       "city": "New York",
@@ -1946,8 +1946,8 @@ export const MARKET = {
     }
   },
   "mufg": {
-    "cap": 225.24,
-    "capDate": "2026-11-27",
+    "cap": 210.66,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/8306:TYO",
     "place": {
       "city": "Tokyo",
@@ -1958,8 +1958,8 @@ export const MARKET = {
     }
   },
   "nebius": {
-    "cap": 26.2,
-    "capDate": "2026-11-27",
+    "cap": 24.72,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/NBIS:NASDAQ",
     "place": {
       "city": "Amsterdam",
@@ -1985,8 +1985,8 @@ export const MARKET = {
     }
   },
   "nvent": {
-    "cap": 17.37,
-    "capDate": "2026-11-27",
+    "cap": 17.67,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/NVT:NYSE",
     "place": {
       "city": "London",
@@ -1997,8 +1997,8 @@ export const MARKET = {
     }
   },
   "nvidia": {
-    "cap": 3633.88,
-    "capDate": "2026-11-27",
+    "cap": 2974.67,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/NVDA:NASDAQ",
     "place": {
       "city": "Santa Clara",
@@ -2024,8 +2024,8 @@ export const MARKET = {
     }
   },
   "oracle": {
-    "cap": 334.0,
-    "capDate": "2026-11-27",
+    "cap": 307.41,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ORCL:NYSE",
     "place": {
       "city": "Austin",
@@ -2076,8 +2076,8 @@ export const MARKET = {
     }
   },
   "quanta": {
-    "cap": 34.55,
-    "capDate": "2026-11-27",
+    "cap": 32.84,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/2382:TPE",
     "place": {
       "city": "Taoyuan",
@@ -2088,8 +2088,8 @@ export const MARKET = {
     }
   },
   "quantaservices": {
-    "cap": 87.48,
-    "capDate": "2026-11-27",
+    "cap": 88.77,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/PWR:NYSE",
     "place": {
       "city": "Houston",
@@ -2109,8 +2109,8 @@ export const MARKET = {
     }
   },
   "rollsroyce": {
-    "cap": 141.42,
-    "capDate": "2026-11-27",
+    "cap": 149.89,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/RR:LON",
     "place": {
       "city": "London",
@@ -2130,8 +2130,8 @@ export const MARKET = {
     }
   },
   "schneider": {
-    "cap": 141.6,
-    "capDate": "2026-11-27",
+    "cap": 143.66,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/SU:EPA",
     "place": {
       "city": "Rueil-Malmaison",
@@ -2142,8 +2142,8 @@ export const MARKET = {
     }
   },
   "sempra": {
-    "cap": 51.71,
-    "capDate": "2026-11-27",
+    "cap": 51.03,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/SRE:NYSE",
     "place": {
       "city": "San Diego",
@@ -2154,8 +2154,8 @@ export const MARKET = {
     }
   },
   "siemens": {
-    "cap": 210.96,
-    "capDate": "2026-11-27",
+    "cap": 214.34,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/SIE:ETR",
     "place": {
       "city": "Munich",
@@ -2166,8 +2166,8 @@ export const MARKET = {
     }
   },
   "siemensenergy": {
-    "cap": 111.47,
-    "capDate": "2026-11-27",
+    "cap": 112.77,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ENR:ETR",
     "place": {
       "city": "Munich",
@@ -2178,8 +2178,8 @@ export const MARKET = {
     }
   },
   "smbc": {
-    "cap": 144.9,
-    "capDate": "2026-11-27",
+    "cap": 135.76,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/8316:TYO",
     "place": {
       "city": "Tokyo",
@@ -2190,8 +2190,8 @@ export const MARKET = {
     }
   },
   "softbank": {
-    "cap": 106.6,
-    "capDate": "2026-11-27",
+    "cap": 123.74,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/9984:TYO",
     "place": {
       "city": "Tokyo",
@@ -2202,8 +2202,8 @@ export const MARKET = {
     }
   },
   "spacex": {
-    "cap": 1814.29,
-    "capDate": "2026-11-27",
+    "cap": 1995.74,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/SPCX:NASDAQ",
     "place": {
       "city": "Starbase",
@@ -2223,8 +2223,8 @@ export const MARKET = {
     }
   },
   "supermicro": {
-    "cap": 15.66,
-    "capDate": "2026-11-27",
+    "cap": 13.98,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/SMCI:NASDAQ",
     "place": {
       "city": "San Jose",
@@ -2250,8 +2250,8 @@ export const MARKET = {
     }
   },
   "terawulf": {
-    "cap": 5.4,
-    "capDate": "2026-11-27",
+    "cap": 4.37,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/WULF:NASDAQ",
     "place": {
       "city": "Easton",
@@ -2271,8 +2271,8 @@ export const MARKET = {
     }
   },
   "trane": {
-    "cap": 88.9,
-    "capDate": "2026-11-27",
+    "cap": 86.74,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/TT:NYSE",
     "place": {
       "city": "Swords",
@@ -2307,8 +2307,8 @@ export const MARKET = {
     }
   },
   "vertiv": {
-    "cap": 68.81,
-    "capDate": "2026-11-27",
+    "cap": 65.68,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/VRT:NYSE",
     "place": {
       "city": "Westerville",
@@ -2334,8 +2334,8 @@ export const MARKET = {
     }
   },
   "wartsila": {
-    "cap": 15.58,
-    "capDate": "2026-11-27",
+    "cap": 16.33,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/WRT1V:HEL",
     "place": {
       "city": "Vaasa",
@@ -2346,8 +2346,8 @@ export const MARKET = {
     }
   },
   "williams": {
-    "cap": 83.93,
-    "capDate": "2026-11-27",
+    "cap": 87.01,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/WMB:NYSE",
     "place": {
       "city": "Tulsa",
@@ -2358,8 +2358,8 @@ export const MARKET = {
     }
   },
   "wiwynn": {
-    "cap": 29.57,
-    "capDate": "2026-11-27",
+    "cap": 24.64,
+    "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/6669:TPE",
     "place": {
       "city": "New Taipei",

@@ -1,155 +1,155 @@
 {
   "microsoft": {
     "name": "Microsoft", "cc": "US", "status": "public", "listing": "Nasdaq: MSFT",
-    "cap": 3660.00, "capDate": "2026-11-27",
+    "cap": 3179.82, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/MSFT:NASDAQ",
     "url": "https://www.microsoft.com", "city": "Redmond", "lat": 47.68, "lon": -122.12
   },
   "alphabet": {
     "name": "Alphabet", "cc": "US", "status": "public", "listing": "Nasdaq: GOOGL",
-    "cap": 3380.36, "capDate": "2026-11-27",
+    "cap": 3277.46, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/GOOGL:NASDAQ",
     "url": "https://abc.xyz", "city": "Mountain View", "lat": 37.39, "lon": -122.08
   },
   "amazon": {
     "name": "Amazon", "cc": "US", "status": "public", "listing": "Nasdaq: AMZN",
-    "cap": 2747.83, "capDate": "2026-11-27",
+    "cap": 2738.75, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/AMZN:NASDAQ",
     "url": "https://www.amazon.com", "city": "Seattle", "lat": 47.60, "lon": -122.33
   },
   "meta": {
     "name": "Meta", "cc": "US", "status": "public", "listing": "Nasdaq: META",
-    "cap": 1607.77, "capDate": "2026-11-27",
+    "cap": 1684.92, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/META:NASDAQ",
     "url": "https://www.meta.com", "city": "Menlo Park", "lat": 37.45, "lon": -122.18
   },
   "oracle": {
     "name": "Oracle", "cc": "US", "status": "public", "listing": "NYSE: ORCL",
-    "cap": 334.00, "capDate": "2026-11-27",
+    "cap": 307.41, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ORCL:NYSE",
     "url": "https://www.oracle.com", "city": "Austin", "lat": 30.27, "lon": -97.74
   },
   "nvidia": {
     "name": "Nvidia", "cc": "US", "status": "public", "listing": "Nasdaq: NVDA",
-    "cap": 3633.88, "capDate": "2026-11-27",
+    "cap": 2974.67, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/NVDA:NASDAQ",
     "url": "https://www.nvidia.com", "city": "Santa Clara", "lat": 37.35, "lon": -121.97
   },
   "amd": {
     "name": "AMD", "cc": "US", "status": "public", "listing": "Nasdaq: AMD",
-    "cap": 703.17, "capDate": "2026-11-27",
+    "cap": 676.61, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/AMD:NASDAQ",
     "url": "https://www.amd.com", "city": "Santa Clara", "lat": 37.35, "lon": -121.97
   },
   "broadcom": {
     "name": "Broadcom", "cc": "US", "status": "public", "listing": "Nasdaq: AVGO",
-    "cap": 1491.00, "capDate": "2026-11-27",
+    "cap": 1661.8, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/AVGO:NASDAQ",
     "url": "https://www.broadcom.com", "city": "Palo Alto", "lat": 37.44, "lon": -122.16
   },
   "coreweave": {
     "name": "CoreWeave", "cc": "US", "status": "public", "listing": "Nasdaq: CRWV",
-    "cap": 24.55, "capDate": "2026-11-27",
+    "cap": 21.99, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CRWV:NASDAQ",
     "url": "https://www.coreweave.com", "city": "Livingston", "lat": 40.79, "lon": -74.33,
     "note": "Listed on Nasdaq in March 2025 at $40 a share."
   },
   "nebius": {
     "name": "Nebius", "cc": "NL", "status": "public", "listing": "Nasdaq: NBIS",
-    "cap": 26.20, "capDate": "2026-11-27",
+    "cap": 24.72, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/NBIS:NASDAQ",
     "url": "https://nebius.com", "city": "Amsterdam", "lat": 52.37, "lon": 4.89
   },
   "iren": {
     "name": "IREN", "cc": "AU", "status": "public", "listing": "Nasdaq: IREN",
-    "cap": 5.78, "capDate": "2026-11-27",
+    "cap": 4.9, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/IREN:NASDAQ",
     "url": "https://iren.com", "city": "Sydney", "lat": -33.87, "lon": 151.21
   },
   "applieddigital": {
     "name": "Applied Digital", "cc": "US", "status": "public", "listing": "Nasdaq: APLD",
-    "cap": 3.93, "capDate": "2026-11-27",
+    "cap": 3.13, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/APLD:NASDAQ",
     "url": "https://applieddigital.com", "city": "Dallas", "lat": 32.78, "lon": -96.81
   },
   "corescientific": {
     "name": "Core Scientific", "cc": "US", "status": "public", "listing": "Nasdaq: CORZ",
-    "cap": 3.66, "capDate": "2026-11-27",
+    "cap": 3.31, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CORZ:NASDAQ",
     "url": "https://corescientific.com", "city": "Dover", "lat": 39.16, "lon": -75.52,
     "note": "Shareholders voted down CoreWeave's all-stock takeover in October 2025, so it stayed independent."
   },
   "terawulf": {
     "name": "TeraWulf", "cc": "US", "status": "public", "listing": "Nasdaq: WULF",
-    "cap": 5.40, "capDate": "2026-11-27",
+    "cap": 4.37, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/WULF:NASDAQ",
     "url": "https://www.terawulf.com", "city": "Easton", "lat": 38.77, "lon": -76.07
   },
   "cipher": {
     "name": "Cipher Digital", "cc": "US", "status": "public", "listing": "Nasdaq: CIFR",
-    "cap": 2.59, "capDate": "2026-11-27",
+    "cap": 2.93, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CIFR:NASDAQ",
     "url": "https://www.cipherdigital.com", "city": "New York", "lat": 40.71, "lon": -74.01,
     "note": "Renamed from Cipher Mining to Cipher Digital in February 2026; the ticker did not change."
   },
   "galaxy": {
     "name": "Galaxy Digital", "cc": "US", "status": "public", "listing": "Nasdaq: GLXY",
-    "cap": 4.51, "capDate": "2026-11-27",
+    "cap": 3.44, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/GLXY:NASDAQ",
     "url": "https://www.galaxy.com", "city": "New York", "lat": 40.71, "lon": -74.01,
     "note": "Began trading on Nasdaq in May 2025 after moving its domicile to the United States."
   },
   "digitalrealty": {
     "name": "Digital Realty", "cc": "US", "status": "public", "listing": "NYSE: DLR",
-    "cap": 64.35, "capDate": "2026-11-27",
+    "cap": 61.47, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/DLR:NYSE",
     "url": "https://www.digitalrealty.com", "city": "Austin", "lat": 30.27, "lon": -97.74
   },
   "equinix": {
     "name": "Equinix", "cc": "US", "status": "public", "listing": "Nasdaq: EQIX",
-    "cap": 97.49, "capDate": "2026-11-27",
+    "cap": 96.85, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/EQIX:NASDAQ",
     "url": "https://www.equinix.com", "city": "Redwood City", "lat": 37.48, "lon": -122.24
   },
   "blackstone": {
     "name": "Blackstone", "cc": "US", "status": "public", "listing": "NYSE: BX",
-    "cap": 151.65, "capDate": "2026-11-27",
+    "cap": 137.74, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/BX:NYSE",
     "url": "https://www.blackstone.com", "city": "New York", "lat": 40.71, "lon": -74.01
   },
   "kkr": {
     "name": "KKR", "cc": "US", "status": "public", "listing": "NYSE: KKR",
-    "cap": 85.45, "capDate": "2026-11-27",
+    "cap": 77.79, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/KKR:NYSE",
     "url": "https://www.kkr.com", "city": "New York", "lat": 40.71, "lon": -74.01
   },
   "brookfield": {
     "name": "Brookfield Asset Management", "cc": "US", "status": "public", "listing": "NYSE: BAM",
-    "cap": 85.95, "capDate": "2026-11-27",
+    "cap": 79.13, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/BAM:NYSE",
     "url": "https://www.bam.brookfield.com", "city": "New York", "lat": 40.71, "lon": -74.01
   },
   "blackrock": {
     "name": "BlackRock", "cc": "US", "status": "public", "listing": "NYSE: BLK",
-    "cap": 189.08, "capDate": "2026-11-27",
+    "cap": 165.58, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/BLK:NYSE",
     "url": "https://www.blackrock.com", "city": "New York", "lat": 40.71, "lon": -74.01
   },
   "blueowl": {
     "name": "Blue Owl", "cc": "US", "status": "public", "listing": "NYSE: OWL",
-    "cap": 14.68, "capDate": "2026-11-27",
+    "cap": 13.5, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/OWL:NYSE",
     "url": "https://www.blueowl.com", "city": "New York", "lat": 40.71, "lon": -74.01
   },
   "apollo": {
     "name": "Apollo", "cc": "US", "status": "public", "listing": "NYSE: APO",
-    "cap": 72.61, "capDate": "2026-11-27",
+    "cap": 62.88, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/APO:NYSE",
     "url": "https://www.apollo.com", "city": "New York", "lat": 40.71, "lon": -74.01
   },
   "ares": {
     "name": "Ares", "cc": "US", "status": "public", "listing": "NYSE: ARES",
-    "cap": 45.08, "capDate": "2026-11-27",
+    "cap": 41.17, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ARES:NYSE",
     "url": "https://www.ares.com", "city": "Los Angeles", "lat": 34.05, "lon": -118.25
   },
@@ -168,194 +168,194 @@
   },
   "jpmorgan": {
     "name": "JPMorgan", "cc": "US", "status": "public", "listing": "NYSE: JPM",
-    "cap": 857.66, "capDate": "2026-11-27",
+    "cap": 780.99, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/JPM:NYSE",
     "url": "https://www.jpmorganchase.com", "city": "New York", "lat": 40.71, "lon": -74.01
   },
   "morganstanley": {
     "name": "Morgan Stanley", "cc": "US", "status": "public", "listing": "NYSE: MS",
-    "cap": 267.09, "capDate": "2026-11-27",
+    "cap": 250.76, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/MS:NYSE",
     "url": "https://www.morganstanley.com", "city": "New York", "lat": 40.71, "lon": -74.01
   },
   "goldman": {
     "name": "Goldman Sachs", "cc": "US", "status": "public", "listing": "NYSE: GS",
-    "cap": 243.88, "capDate": "2026-11-27",
+    "cap": 224.49, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/GS:NYSE",
     "url": "https://www.goldmansachs.com", "city": "New York", "lat": 40.71, "lon": -74.01
   },
   "gevernova": {
     "name": "GE Vernova", "cc": "US", "status": "public", "listing": "NYSE: GEV",
-    "cap": 193.59, "capDate": "2026-11-27",
+    "cap": 185.24, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/GEV:NYSE",
     "url": "https://www.gevernova.com", "city": "Cambridge", "lat": 42.37, "lon": -71.11
   },
   "caterpillar": {
     "name": "Caterpillar", "cc": "US", "status": "public", "listing": "NYSE: CAT",
-    "cap": 256.82, "capDate": "2026-11-27",
+    "cap": 243.32, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CAT:NYSE",
     "url": "https://www.caterpillar.com", "city": "Irving", "lat": 32.81, "lon": -96.95
   },
   "bloom": {
     "name": "Bloom Energy", "cc": "US", "status": "public", "listing": "NYSE: BE",
-    "cap": 48.20, "capDate": "2026-11-27",
+    "cap": 52.23, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/BE:NYSE",
     "url": "https://www.bloomenergy.com", "city": "San Jose", "lat": 37.34, "lon": -121.89
   },
   "bakerhughes": {
     "name": "Baker Hughes", "cc": "US", "status": "public", "listing": "Nasdaq: BKR",
-    "cap": 47.14, "capDate": "2026-11-27",
+    "cap": 44.31, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/BKR:NASDAQ",
     "url": "https://www.bakerhughes.com", "city": "Houston", "lat": 29.76, "lon": -95.37
   },
   "williams": {
     "name": "Williams", "cc": "US", "status": "public", "listing": "NYSE: WMB",
-    "cap": 83.93, "capDate": "2026-11-27",
+    "cap": 87.01, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/WMB:NYSE",
     "url": "https://www.williams.com", "city": "Tulsa", "lat": 36.13, "lon": -95.94
   },
   "eaton": {
     "name": "Eaton", "cc": "IE", "status": "public", "listing": "NYSE: ETN",
-    "cap": 126.62, "capDate": "2026-11-27",
+    "cap": 123.33, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ETN:NYSE",
     "url": "https://www.eaton.com", "city": "Dublin", "lat": 53.35, "lon": -6.26
   },
   "vertiv": {
     "name": "Vertiv", "cc": "US", "status": "public", "listing": "NYSE: VRT",
-    "cap": 68.81, "capDate": "2026-11-27",
+    "cap": 65.68, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/VRT:NYSE",
     "url": "https://www.vertiv.com", "city": "Westerville", "lat": 40.13, "lon": -82.92
   },
   "trane": {
     "name": "Trane Technologies", "cc": "IE", "status": "public", "listing": "NYSE: TT",
-    "cap": 88.90, "capDate": "2026-11-27",
+    "cap": 86.74, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/TT:NYSE",
     "url": "https://www.tranetechnologies.com", "city": "Swords", "lat": 53.46, "lon": -6.22
   },
   "carrier": {
     "name": "Carrier", "cc": "US", "status": "public", "listing": "NYSE: CARR",
-    "cap": 44.63, "capDate": "2026-11-27",
+    "cap": 41.28, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CARR:NYSE",
     "url": "https://www.carrier.com", "city": "Palm Beach Gardens", "lat": 26.85, "lon": -80.17
   },
   "johnsoncontrols": {
     "name": "Johnson Controls", "cc": "IE", "status": "public", "listing": "NYSE: JCI",
-    "cap": 82.32, "capDate": "2026-11-27",
+    "cap": 80.35, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/JCI:NYSE",
     "url": "https://www.johnsoncontrols.com", "city": "Cork", "lat": 51.90, "lon": -8.47
   },
   "nvent": {
     "name": "nVent", "cc": "GB", "status": "public", "listing": "NYSE: NVT",
-    "cap": 17.37, "capDate": "2026-11-27",
+    "cap": 17.67, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/NVT:NYSE",
     "url": "https://www.nvent.com", "city": "London", "lat": 51.51, "lon": -0.13
   },
   "jacobs": {
     "name": "Jacobs", "cc": "US", "status": "public", "listing": "NYSE: J",
-    "cap": 17.02, "capDate": "2026-11-27",
+    "cap": 17.16, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/J:NYSE",
     "url": "https://www.jacobs.com", "city": "Dallas", "lat": 32.78, "lon": -96.81
   },
   "quantaservices": {
     "name": "Quanta Services", "cc": "US", "status": "public", "listing": "NYSE: PWR",
-    "cap": 87.48, "capDate": "2026-11-27",
+    "cap": 88.77, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/PWR:NYSE",
     "url": "https://www.quantaservices.com", "city": "Houston", "lat": 29.76, "lon": -95.37
   },
   "emcor": {
     "name": "EMCOR", "cc": "US", "status": "public", "listing": "NYSE: EME",
-    "cap": 27.80, "capDate": "2026-11-27",
+    "cap": 27.95, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/EME:NYSE",
     "url": "https://emcorgroup.com", "city": "Norwalk", "lat": 41.09, "lon": -73.42
   },
   "supermicro": {
     "name": "Supermicro", "cc": "US", "status": "public", "listing": "Nasdaq: SMCI",
-    "cap": 15.66, "capDate": "2026-11-27",
+    "cap": 13.98, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/SMCI:NASDAQ",
     "url": "https://www.supermicro.com", "city": "San Jose", "lat": 37.34, "lon": -121.89
   },
   "dell": {
     "name": "Dell", "cc": "US", "status": "public", "listing": "NYSE: DELL",
-    "cap": 201.53, "capDate": "2026-11-27",
+    "cap": 186.19, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/DELL:NYSE",
     "url": "https://www.dell.com", "city": "Round Rock", "lat": 30.51, "lon": -97.68
   },
   "hpe": {
     "name": "HPE", "cc": "US", "status": "public", "listing": "NYSE: HPE",
-    "cap": 56.27, "capDate": "2026-11-27",
+    "cap": 54.55, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/HPE:NYSE",
     "url": "https://www.hpe.com", "city": "Spring", "lat": 30.05, "lon": -95.39,
     "note": "Completed its purchase of Juniper Networks in July 2025."
   },
   "arista": {
     "name": "Arista", "cc": "US", "status": "public", "listing": "NYSE: ANET",
-    "cap": 220.75, "capDate": "2026-11-27",
+    "cap": 239.07, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ANET:NYSE",
     "url": "https://www.arista.com", "city": "Santa Clara", "lat": 37.35, "lon": -121.97
   },
   "cisco": {
     "name": "Cisco", "cc": "US", "status": "public", "listing": "Nasdaq: CSCO",
-    "cap": 382.58, "capDate": "2026-11-27",
+    "cap": 469.19, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CSCO:NASDAQ",
     "url": "https://www.cisco.com", "city": "San Jose", "lat": 37.34, "lon": -121.89
   },
   "celestica": {
     "name": "Celestica", "cc": "CA", "status": "public", "listing": "NYSE: CLS",
-    "cap": 25.69, "capDate": "2026-11-27",
+    "cap": 25.38, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CLS:NYSE",
     "url": "https://www.celestica.com", "city": "Toronto", "lat": 43.65, "lon": -79.38
   },
   "coherent": {
     "name": "Coherent", "cc": "US", "status": "public", "listing": "NYSE: COHR",
-    "cap": 44.08, "capDate": "2026-11-27",
+    "cap": 49.66, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/COHR:NYSE",
     "url": "https://www.coherent.com", "city": "Saxonburg", "lat": 40.75, "lon": -79.82
   },
   "lumentum": {
     "name": "Lumentum", "cc": "US", "status": "public", "listing": "Nasdaq: LITE",
-    "cap": 46.67, "capDate": "2026-11-27",
+    "cap": 52.15, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/LITE:NASDAQ",
     "url": "https://www.lumentum.com", "city": "San Jose", "lat": 37.34, "lon": -121.89
   },
   "corning": {
     "name": "Corning", "cc": "US", "status": "public", "listing": "NYSE: GLW",
-    "cap": 90.52, "capDate": "2026-11-27",
+    "cap": 86.36, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/GLW:NYSE",
     "url": "https://www.corning.com", "city": "Corning", "lat": 42.15, "lon": -77.06
   },
   "amphenol": {
     "name": "Amphenol", "cc": "US", "status": "public", "listing": "NYSE: APH",
-    "cap": 185.54, "capDate": "2026-11-27",
+    "cap": 179.64, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/APH:NYSE",
     "url": "https://www.amphenol.com", "city": "Wallingford", "lat": 41.46, "lon": -72.80
   },
   "credo": {
     "name": "Credo", "cc": "US", "status": "public", "listing": "Nasdaq: CRDO",
-    "cap": 21.72, "capDate": "2026-11-27",
+    "cap": 15.83, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CRDO:NASDAQ",
     "url": "https://credosemi.com", "city": "San Jose", "lat": 37.34, "lon": -121.89
   },
   "dominion": {
     "name": "Dominion Energy", "cc": "US", "status": "public", "listing": "NYSE: D",
-    "cap": 59.76, "capDate": "2026-11-27",
+    "cap": 55.98, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/D:NYSE",
     "url": "https://www.dominionenergy.com", "city": "Richmond", "lat": 37.54, "lon": -77.44
   },
   "aep": {
     "name": "AEP", "cc": "US", "status": "public", "listing": "Nasdaq: AEP",
-    "cap": 69.52, "capDate": "2026-11-27",
+    "cap": 66.87, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/AEP:NASDAQ",
     "url": "https://www.aep.com", "city": "Columbus", "lat": 39.96, "lon": -83.00
   },
   "entergy": {
     "name": "Entergy", "cc": "US", "status": "public", "listing": "NYSE: ETR",
-    "cap": 51.58, "capDate": "2026-11-27",
+    "cap": 47.99, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ETR:NYSE",
     "url": "https://www.entergy.com", "city": "New Orleans", "lat": 29.98, "lon": -90.08
   },
   "sempra": {
     "name": "Sempra", "cc": "US", "status": "public", "listing": "NYSE: SRE",
-    "cap": 51.71, "capDate": "2026-11-27",
+    "cap": 51.03, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/SRE:NYSE",
     "url": "https://www.sempra.com", "city": "San Diego", "lat": 32.72, "lon": -117.16
   },
@@ -425,7 +425,7 @@
   },
   "anthropic": {
     "name": "Anthropic", "cc": "US", "status": "public", "listing": "Nasdaq: ANT",
-    "cap": 1256.91, "capDate": "2026-11-27",
+    "cap": 1646.9, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ANT:NASDAQ",
     "url": "https://www.anthropic.com", "city": "San Francisco", "lat": 37.78, "lon": -122.42,
     "note": "Listed on Nasdaq on 19 November 2026 in the largest IPO on record, priced at $83 a share."
@@ -445,14 +445,14 @@
   },
   "spacex": {
     "name": "SpaceX", "cc": "US", "status": "public", "listing": "Nasdaq: SPCX",
-    "cap": 1814.29, "capDate": "2026-11-27",
+    "cap": 1995.74, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/SPCX:NASDAQ",
     "url": "https://www.spacex.com", "city": "Starbase", "lat": 25.99, "lon": -97.18,
     "note": "Acquired xAI in February 2026 and listed on Nasdaq on 12 June 2026 at $135 a share."
   },
   "cerebras": {
     "name": "Cerebras", "cc": "US", "status": "public", "listing": "Nasdaq: CBRS",
-    "cap": 22.90, "capDate": "2026-11-27",
+    "cap": 24.79, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CBRS:NASDAQ",
     "url": "https://www.cerebras.ai", "city": "Sunnyvale", "lat": 37.37, "lon": -122.04,
     "note": "Listed on Nasdaq on 14 May 2026 at $185 a share."

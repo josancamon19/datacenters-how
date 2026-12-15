@@ -1,7 +1,7 @@
 {
   "siemensenergy": {
     "name": "Siemens Energy (now Omterra)", "cc": "DE", "status": "public", "listing": "Xetra: ENR",
-    "cap": 111.47, "capDate": "2026-11-27",
+    "cap": 112.77, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ENR:ETR",
     "url": "https://www.omterra.com", "city": "Munich", "lat": 48.09, "lon": 11.65, "kind": "head office",
     "owner": null,
@@ -9,7 +9,7 @@
   },
   "mitsubishiheavy": {
     "name": "Mitsubishi Heavy Industries", "cc": "JP", "status": "public", "listing": "TSE: 7011",
-    "cap": 57.78, "capDate": "2026-11-27",
+    "cap": 62.45, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/7011:TYO",
     "url": "https://www.mhi.com", "city": "Takasago", "lat": 34.75, "lon": 134.77, "kind": "plant",
     "owner": null,
@@ -17,7 +17,7 @@
   },
   "wartsila": {
     "name": "Wärtsilä", "cc": "FI", "status": "public", "listing": "Nasdaq Helsinki: WRT1V",
-    "cap": 15.58, "capDate": "2026-11-27",
+    "cap": 16.33, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/WRT1V:HEL",
     "url": "https://www.wartsila.com", "city": "Vaasa", "lat": 63.09, "lon": 21.57, "kind": "plant",
     "owner": null,
@@ -25,7 +25,7 @@
   },
   "innio": {
     "name": "INNIO (Jenbacher)", "cc": "DE", "status": "public", "listing": "Nasdaq: INIO",
-    "cap": 9.77, "capDate": "2026-11-27",
+    "cap": 10.08, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/INIO:NASDAQ",
     "url": "https://www.innio.com", "city": "Jenbach", "lat": 47.39, "lon": 11.77, "kind": "plant",
     "owner": null,
@@ -46,7 +46,7 @@
   },
   "rollsroyce": {
     "name": "Rolls-Royce", "cc": "GB", "status": "public", "listing": "LSE: RR",
-    "cap": 141.42, "capDate": "2026-11-27",
+    "cap": 149.89, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/RR:LON",
     "url": "https://www.rolls-royce.com", "city": "London", "lat": 51.53, "lon": -0.12, "kind": "head office",
     "owner": null,
@@ -54,7 +54,7 @@
   },
   "cummins": {
     "name": "Cummins", "cc": "US", "status": "public", "listing": "NYSE: CMI",
-    "cap": 59.10, "capDate": "2026-11-27",
+    "cap": 58.08, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/CMI:NYSE",
     "url": "https://www.cummins.com", "city": "Columbus, Indiana", "lat": 39.20, "lon": -85.92, "kind": "head office",
     "owner": null,
@@ -62,7 +62,7 @@
   },
   "doosan": {
     "name": "Doosan Enerbility", "cc": "KR", "status": "public", "listing": "KRX: 034020",
-    "cap": 21.05, "capDate": "2026-11-27",
+    "cap": 23.45, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/034020:KRX",
     "url": "https://www.doosanenerbility.com", "city": "Changwon", "lat": 35.18, "lon": 128.59, "kind": "head office",
     "owner": null,
@@ -96,7 +96,7 @@
   },
   "schneider": {
     "name": "Schneider Electric", "cc": "FR", "status": "public", "listing": "Euronext Paris: SU",
-    "cap": 141.60, "capDate": "2026-11-27",
+    "cap": 143.66, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/SU:EPA",
     "url": "https://www.se.com", "city": "Rueil-Malmaison", "lat": 48.89, "lon": 2.17, "kind": "head office",
     "owner": null,
@@ -104,7 +104,7 @@
   },
   "abb": {
     "name": "ABB", "cc": "CH", "status": "public", "listing": "SIX: ABBN",
-    "cap": 141.92, "capDate": "2026-11-27",
+    "cap": 143.16, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ABBN:SWX",
     "url": "https://www.abb.com", "city": "Zurich", "lat": 47.41, "lon": 8.54, "kind": "head office",
     "owner": null,
@@ -112,7 +112,7 @@
   },
   "siemens": {
     "name": "Siemens", "cc": "DE", "status": "public", "listing": "Xetra: SIE",
-    "cap": 210.96, "capDate": "2026-11-27",
+    "cap": 214.34, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/SIE:ETR",
     "url": "https://www.siemens.com", "city": "Munich", "lat": 48.14, "lon": 11.58, "kind": "head office",
     "owner": null,
@@ -120,7 +120,7 @@
   },
   "hitachi": {
     "name": "Hitachi", "cc": "JP", "status": "public", "listing": "TSE: 6501",
-    "cap": 143.89, "capDate": "2026-11-27",
+    "cap": 148.41, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/6501:TYO",
     "url": "https://www.hitachi.com", "city": "Tokyo", "lat": 35.68, "lon": 139.77, "kind": "head office",
     "owner": null,
@@ -128,7 +128,7 @@
   },
   "hyundaielectric": {
     "name": "HD Hyundai Electric", "cc": "KR", "status": "public", "listing": "KRX: 267260",
-    "cap": 11.30, "capDate": "2026-11-27",
+    "cap": 13.88, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/267260:KRX",
     "url": "https://www.hd-hyundaielectric.com", "city": "Ulsan", "lat": 35.51, "lon": 129.43, "kind": "plant",
     "owner": null,
@@ -136,7 +136,7 @@
   },
   "hyosung": {
     "name": "Hyosung Heavy Industries", "cc": "KR", "status": "public", "listing": "KRX: 298040",
-    "cap": 12.04, "capDate": "2026-11-27",
+    "cap": 14.44, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/298040:KRX",
     "url": "https://www.hyosungheavyindustries.com", "city": "Changwon", "lat": 35.21, "lon": 128.64, "kind": "plant",
     "owner": null,
@@ -144,7 +144,7 @@
   },
   "lselectric": {
     "name": "LS Electric", "cc": "KR", "status": "public", "listing": "KRX: 010120",
-    "cap": 13.58, "capDate": "2026-11-27",
+    "cap": 16.16, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/010120:KRX",
     "url": "https://www.ls-electric.com", "city": "Anyang", "lat": 37.37, "lon": 126.96, "kind": "head office",
     "owner": null,
@@ -152,7 +152,7 @@
   },
   "delta": {
     "name": "Delta Electronics", "cc": "TW", "status": "public", "listing": "TWSE: 2308",
-    "cap": 88.49, "capDate": "2026-11-27",
+    "cap": 73.81, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/2308:TPE",
     "url": "https://www.deltaww.com", "city": "Taipei", "lat": 25.08, "lon": 121.57, "kind": "head office",
     "owner": null,
@@ -160,7 +160,7 @@
   },
   "foxconn": {
     "name": "Foxconn", "cc": "TW", "status": "public", "listing": "TWSE: 2317",
-    "cap": 93.34, "capDate": "2026-11-27",
+    "cap": 88.92, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/2317:TPE",
     "url": "https://www.foxconn.com", "city": "New Taipei", "lat": 24.97, "lon": 121.44, "kind": "head office",
     "owner": null,
@@ -168,7 +168,7 @@
   },
   "quanta": {
     "name": "Quanta Computer", "cc": "TW", "status": "public", "listing": "TWSE: 2382",
-    "cap": 34.55, "capDate": "2026-11-27",
+    "cap": 32.84, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/2382:TPE",
     "url": "https://www.quantatw.com", "city": "Taoyuan", "lat": 25.05, "lon": 121.37, "kind": "head office",
     "owner": null,
@@ -176,7 +176,7 @@
   },
   "wiwynn": {
     "name": "Wiwynn", "cc": "TW", "status": "public", "listing": "TWSE: 6669",
-    "cap": 29.57, "capDate": "2026-11-27",
+    "cap": 24.64, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/6669:TPE",
     "url": "https://www.wiwynn.com", "city": "New Taipei", "lat": 25.06, "lon": 121.65, "kind": "head office",
     "owner": null,
@@ -184,7 +184,7 @@
   },
   "innolight": {
     "name": "InnoLight", "cc": "CN", "status": "public", "listing": "SZSE: 300308",
-    "cap": 91.29, "capDate": "2026-11-27",
+    "cap": 73.64, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/300308:SHE",
     "url": "https://www.innolight.com", "city": "Suzhou", "lat": 31.31, "lon": 120.75, "kind": "plant",
     "owner": null,
@@ -192,7 +192,7 @@
   },
   "eoptolink": {
     "name": "Eoptolink", "cc": "CN", "status": "public", "listing": "SZSE: 300502",
-    "cap": 47.54, "capDate": "2026-11-27",
+    "cap": 38.26, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/300502:SHE",
     "url": "https://www.eoptolink.com", "city": "Chengdu", "lat": 30.53, "lon": 103.99, "kind": "head office",
     "owner": null,
@@ -200,7 +200,7 @@
   },
   "avc": {
     "name": "Asia Vital Components (AVC)", "cc": "TW", "status": "public", "listing": "TWSE: 3017",
-    "cap": 33.34, "capDate": "2026-11-27",
+    "cap": 27.72, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/3017:TPE",
     "url": "https://www.avc.co", "city": "Kaohsiung", "lat": 22.59, "lon": 120.32, "kind": "head office",
     "owner": null,
@@ -208,7 +208,7 @@
   },
   "auras": {
     "name": "Auras", "cc": "TW", "status": "public", "listing": "TPEx: 3324",
-    "cap": 2.26, "capDate": "2026-11-27",
+    "cap": 2.27, "capDate": "2026-12-14",
     "quote": null,
     "url": "https://www.auras.com.tw", "city": "New Taipei", "lat": 25.06, "lon": 121.45, "kind": "head office",
     "owner": null,
@@ -216,7 +216,7 @@
   },
   "coolit": {
     "name": "CoolIT Systems", "cc": "CA", "status": "public", "listing": "NYSE: ECL",
-    "cap": 87.41, "capDate": "2026-11-27",
+    "cap": 84.44, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ECL:NYSE",
     "url": "https://www.coolitsystems.com", "city": "Calgary", "lat": 51.05, "lon": -114.07, "kind": "head office",
     "owner": "Ecolab",
@@ -230,7 +230,7 @@
   },
   "boyd": {
     "name": "Boyd Thermal", "cc": "US", "status": "public", "listing": "NYSE: ETN",
-    "cap": 126.62, "capDate": "2026-11-27",
+    "cap": 123.33, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ETN:NYSE",
     "url": "https://www.eaton.com/boydthermal", "city": "Pleasanton", "lat": 37.66, "lon": -121.87, "kind": "head office",
     "owner": "Eaton",
@@ -244,7 +244,7 @@
   },
   "mufg": {
     "name": "MUFG", "cc": "JP", "status": "public", "listing": "TSE: 8306",
-    "cap": 225.24, "capDate": "2026-11-27",
+    "cap": 210.66, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/8306:TYO",
     "url": "https://www.mufg.jp/english/", "city": "Tokyo", "lat": 35.68, "lon": 139.76, "kind": "head office",
     "owner": null,
@@ -252,7 +252,7 @@
   },
   "smbc": {
     "name": "SMBC", "cc": "JP", "status": "public", "listing": "TSE: 8316",
-    "cap": 144.90, "capDate": "2026-11-27",
+    "cap": 135.76, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/8316:TYO",
     "url": "https://www.smfg.co.jp/english/", "city": "Tokyo", "lat": 35.69, "lon": 139.76, "kind": "head office",
     "owner": null,
@@ -260,7 +260,7 @@
   },
   "pimco": {
     "name": "PIMCO", "cc": "US", "status": "public", "listing": "Xetra: ALV",
-    "cap": 189.51, "capDate": "2026-11-27",
+    "cap": 182.31, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/ALV:ETR",
     "url": "https://www.pimco.com", "city": "Newport Beach", "lat": 33.62, "lon": -117.87, "kind": "head office",
     "owner": "Allianz",
@@ -275,7 +275,7 @@
   },
   "macquarie": {
     "name": "Macquarie", "cc": "AU", "status": "public", "listing": "ASX: MQG",
-    "cap": 56.73, "capDate": "2026-11-27",
+    "cap": 54.78, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/MQG:ASX",
     "url": "https://www.macquarie.com", "city": "Sydney", "lat": -33.87, "lon": 151.21, "kind": "head office",
     "owner": null,
@@ -283,7 +283,7 @@
   },
   "softbank": {
     "name": "SoftBank", "cc": "JP", "status": "public", "listing": "TSE: 9984",
-    "cap": 106.60, "capDate": "2026-11-27",
+    "cap": 123.74, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/9984:TYO",
     "url": "https://group.softbank/en", "city": "Tokyo", "lat": 35.65, "lon": 139.76, "kind": "head office",
     "owner": null,
@@ -424,7 +424,7 @@
   },
   "turner": {
     "name": "Turner Construction", "cc": "US", "status": "public", "listing": "Xetra: HOT",
-    "cap": 28.09, "capDate": "2026-11-27",
+    "cap": 28.5, "capDate": "2026-12-14",
     "quote": "https://www.google.com/finance/quote/HOT:ETR",
     "url": "https://www.turnerconstruction.com", "city": "New York", "lat": 40.76, "lon": -74.00, "kind": "head office",
     "owner": "Hochtief, itself majority-owned by ACS of Spain",
