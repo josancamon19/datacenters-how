@@ -52,7 +52,7 @@ export const STEPS = [
     },
     facts: [['Sites pitched to one investor as ready for a data center that got one', 'under 5%', 'An investor’s count, over 18 months']],
     note: 'The count is one developer’s, from late 2026. The territory is drawn to show the idea, not a real one.',
-    src: 'Developer and investor interviews, December 2026; Berkeley Lab; Enverus; Oak Ridge National Laboratory',
+    src: 'Developer and investor interviews, December 2026; Berkeley Lab; Enverus; Dominion Energy; Site Selection',
     len: 360,
     view: 'object',
     actor: 'usmap',
