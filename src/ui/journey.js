@@ -579,6 +579,14 @@ export function createJourney({ stage, actors, explorer, places, arcs }) {
       }
     }
 
+    // a list on a map step has no scene to pace it: it is gone down evenly
+    if (seg.view === 'globe' && seg.step?.checklist) {
+      const n = seg.step.checklist.items.length;
+      const at = clamp((u - 0.1) / 0.78) * n;
+      const done = u >= 0.88 ? n : Math.floor(at);
+      setChecks(seg.step.id, done, done === n || u < 0.1 ? -1 : done);
+    }
+
     // ----- the object scenes -----
     if (seg.view === 'object' && !seg.hero) {
       stage.show(seg.actor);

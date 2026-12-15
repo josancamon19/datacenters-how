@@ -7,7 +7,7 @@ const rows = (items) => (items.some(([, value]) => value.length > 30) ? pairs(it
 // Notes in the margin. A phrase or a figure in a step's card carries a dotted line;
 // pointing at it (or tapping it) opens a small card beside the text with the detail
 // behind it: the range, the named deals, the fine print. Nothing here is needed to
-// follow the story. All of it was gathered on 28 November 2026.
+// follow the story. Gathered on 28 November 2026, and added to on 15 December.
 // ---------------------------------------------------------------------------------
 
 const S = {
@@ -31,6 +31,9 @@ const S = {
   hut8: ['Hut 8', 'https://finviz.com/news/349710/hut-8-closes-325-billion-of-investment-grade-senior-secured-notes-in-landmark-financing-for-river-bend-data-center-project'],
   microsoft: ['Microsoft', 'https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/'],
   rmi: ['RMI', 'https://rmi.org/app/uploads/dlm_uploads/2026/11/data_centers_and_ll_naruc_2026.pdf'],
+  queues: ['Berkeley Lab', 'https://emp.lbl.gov/queues'],
+  buildOption: ['Build', 'https://build.inc/insights/data-center-land-option-agreement-power-validation'],
+  foley: ['Foley', 'https://www.foley.com/insights/publications/2026/05/data-center-development-series-series-introduction-transaction-structuring/'],
 };
 
 /** step id, the words (or the label of a figure) the note hangs on, and what it says. */
@@ -47,6 +50,43 @@ const NOTES = [
       cap('Lenders now lend almost only against buildings that are leased before they are built.'),
     ],
     src: [S.cbre],
+  })],
+  // ---------- the hunt ----------
+  ['search', 'new power plants get connected quickly', () => ({
+    title: 'What makes a market worth the hunt',
+    body: [
+      rows([
+        ['A new power plant, from request to running, if finished in 2025', '61 months'],
+        ['The same, ten years earlier', '36 months'],
+      ]),
+      p('That is the national middle, and regions differ by years. Where plants connect fast, a utility can promise energy sooner. Better still is a grid that already sends power out: the plants exist, and want a buyer nearby.'),
+      cap('Grid operators publish their queues, and how much power each state sends out or brings in. Developers weigh power first, then price, land, fiber, water, taxes and the odds of approval.'),
+    ],
+    src: [S.queues, ['Berkeley Lab', 'https://eta-publications.lbl.gov/sites/default/files/2026-10/eif_webinar_siting_v2.pdf']],
+  })],
+  ['search', 'Software estimates', () => ({
+    title: 'Tools for the first pass',
+    body: [
+      list([
+        ['Screening software', 'paid', 'Enverus, for one, tracks how much power each of 43,000 substations could give up, and the land around it.'],
+        ['The utility’s own team', 'free', 'Dominion’s will look at a site and sketch a preliminary plan to power it, then put what it can serve in a letter.'],
+        ['Certified sites', 'free', 'Utilities keep lists of land they have already vetted. Entergy certifies sites across Mississippi, Arkansas and Louisiana.'],
+      ]),
+      cap('None of it is a promise. Only a study the utility is paid for, and the agreement after it, count.'),
+    ],
+    src: [['Enverus', 'https://www.enverus.com/segments/data-center/'], ['Dominion Energy', 'https://www.dominionenergy.com/Virginia/Large-Business-Services/Data-Center-Requests'], ['Site Selection', 'https://siteselection.com/2026-top-utilities-feeling-the-surge/']],
+  })],
+  ['search', 'Sites pitched to one investor', () => ({
+    title: 'Who brings the sites',
+    body: [
+      rows([
+        ['Farmers and families', 'Land near a line, and a hope'],
+        ['Solar and wind developers', 'Land, and a place in a grid queue already'],
+        ['Bitcoin miners', 'A working connection, and a business that pays less than this one'],
+        ['Land companies', 'Sites bought early and worked up, to sell with power'],
+      ]),
+      cap('One investor in data centers hears of 10 to 15 such sites a week. Of 150 to 175 looked at over 18 months, fewer than one in twenty reached construction. The usual reasons: no power in writing, or zoning that never came.'),
+    ],
   })],
   // ---------- 02 find ----------
   ['find', 'old industrial site', () => ({
@@ -132,7 +172,53 @@ const NOTES = [
     src: [S.semi('from-tokens-to-burgers-a-water-footprint')],
   })],
   // ---------- 04 the option ----------
-  ['option', 'pay the owner a fee', () => ({
+  ['option', 'Many utilities will not study a site', () => ({
+    title: 'What the words mean',
+    body: [
+      rows([
+        ['Site control', 'An option, a lease or a deed: proof the land is yours to build on. Utilities ask for it before they study a load'],
+        ['Entitled', 'Zoned for a data center, with its permits in hand'],
+        ['Powered land', 'Land with a signed utility agreement: megawatts, on a date'],
+        ['Shovel-ready', 'All three. Building can start'],
+      ]),
+      cap('Texas tested exactly this in 2026. Its audit of 362 projects waiting for the grid struck out 18 of them, 11 GW in all, for gaps in site control, equipment orders, customer contracts or financial security.'),
+    ],
+    src: [['Latitude Media', 'https://latitudemedia.com/news/four-questions-coming-out-of-texas-batch-zero-audit'], ['Texas Scorecard', 'https://texasscorecard.com/state/ercot-clears-344-large-load-projects-disqualifies-18-in-data-center-audit/']],
+  })],
+  ['option', '$250,000 for 18 months', () => ({
+    title: 'What a good option says',
+    body: [
+      rows([
+        ['How long', 'As long as the slowest check takes. That is the utility’s, not the title search'],
+        ['Extensions', 'At the buyer’s choice, each for a set fee'],
+        ['Assignment', 'The right to hand the option on to whoever ends up building'],
+        ['If it lapses', 'The owner keeps the fee, and the developer has lost what the checks cost too'],
+      ]),
+      cap('The $250,000 is one investor’s example, for about 100 acres. The checks themselves, with consultants, a zoning case and the utility’s study, run to a few million more, paid in cash: nobody lends against this stage.'),
+    ],
+    src: [S.buildOption],
+  })],
+  ['option', 'sell the site on with power', () => ({
+    title: 'Powered land, as a business',
+    body: [
+      rows([
+        ['Farmland in Northern Virginia, bought for', '$1 million'],
+        ['Spent in all, on zoning, power and water', '$5 million'],
+        ['Sold to a data center company for', '$60 million'],
+      ]),
+      p('One investor’s example. Most such bets fail, so the money is spread over many sites in the hope that two or three pay like this.'),
+      cap('Buyers accept the price because land is about 1% of what gets built on it, and the years of waiting are already spent.'),
+    ],
+  })],
+  ['option', 'Rent the land for decades', () => ({
+    title: 'A ground lease, and its catch',
+    body: [
+      p('In September 2026 Zone Frontier leased 4,077 acres round a substation in Potter County, Texas, for 30 years with two ten-year extensions. Rent on each part starts only when building does, and the lease carries an option to buy.'),
+      p('The catch: a hyperscaler will often require its landlord to own the ground outright, so that trouble with the ground lease cannot reach the building.'),
+    ],
+    src: [['W.Media', 'https://w.media/zone-frontier-leases-land-for-up-to-500-mw-texas-data-center-campus/'], S.foley],
+  })],
+  ['option', 'Pay the owner a fee', () => ({
     title: 'Who the owner usually is',
     body: [
       rows([
@@ -158,17 +244,50 @@ const NOTES = [
     ],
     src: [['POWER', 'https://www.powermag.com/texas-audit-could-delay-49-8-gw-of-data-center-load-cost-projects-up-to-15-billion/'], S.semi('stop-saying-half-of-2026-us-datacenter'), S.semi('how-ai-labs-are-solving-the-power')],
   })],
+  ['paper', 'Only the third buys the energy', () => ({
+    title: 'A pipe is not water',
+    body: [
+      p('The construction agreement pays for the pipe: a substation and lines that could carry 100 MW to the site. It does not buy what flows through them.'),
+      p('The energy is a second promise. Where the grid already makes more than it uses, that promise comes cheap. Where the utility must build new plants, at $3 million to $4 million a megawatt, it wants the customer to stand behind them.'),
+      cap('Many projects die in this gap: the wires paid for, and no way to post the collateral without a tenant. So developers try to sign the tenant between the second paper and the third.'),
+    ],
+  })],
+  ['paper', 'about $20 million', () => ({
+    title: 'What the wires cost',
+    body: [
+      rows([
+        ['A substation and its connection, a megawatt', '$100,000 to $200,000'],
+        ['At 100 MW', 'about $20 million'],
+        ['At 300 MW', 'up to $60 million'],
+        ['Collateral, if new power plants are needed', 'about ten times that'],
+      ]),
+      cap('One developer’s rules of thumb. The cost rises with the voltage of the line, and most of it is due at signing. A site studied for 300 MW can sign for 100. The utility builds its side itself, and rarely lets a customer hurry it.'),
+    ],
+  })],
+  ['paper', 'a promise to pay for most of the power', () => ({
+    title: 'What a utility now asks',
+    body: [
+      rows([
+        ['Who', 'New data centers above 25 MW'],
+        ['Must pay for', 'At least 85% of the capacity they asked for, used or not'],
+        ['For how long', 'Up to 12 years, with up to four to ramp up'],
+        ['If they leave early', 'An exit fee'],
+      ]),
+      cap('AEP Ohio’s terms, approved by the state in July 2025, so that other customers are not left paying for plants built for a data center that never came.'),
+    ],
+    src: [['POWER', 'https://www.powermag.com/regulator-approves-aep-ohios-landmark-data-center-tariff/']],
+  })],
   ['paper', 'Texas asks at least $100,000 for the study', () => ({
     title: 'The rules changed three times in 2026',
     body: [
       list([
-        ['Texas', 'paused', 'In August the governor ordered an audit of every data center in the grid queue. New large connections wait on it, and the grid operator reports on 10 December.'],
+        ['Texas', 'paused', 'In August the governor ordered an audit of every data center in the grid queue. It reported in December: 344 projects passed and 18 were struck out. New large connections are still on hold.'],
         ['The mid-Atlantic', 'said no', 'On 9 October federal regulators rejected most of the PJM grid’s plan, including a way to connect sooner in exchange for accepting cuts.'],
         ['The central states', 'said yes', 'The Southwest Power Pool now offers large customers up to seven years of power that can be interrupted, while they wait for a firm connection.'],
       ]),
       cap('The Texas rule proposed for loads of 75 MW and up also asks a fee of $50,000 a megawatt that is not refunded.'),
     ],
-    src: [['Data Center Dynamics', 'https://datacenterdynamics.com/en/news/ercot-to-complete-texas-data-center-audit-by-december'], ['Utility Dive', 'https://www.utilitydive.com/news/ferc-pjm-large-load-interconnection-iras-byonc/832716/'], ['Greenberg Traurig', 'https://www.gtlaw.com/es/insights/2026/3/texas-senate-bill-6-update-what-data-centers-large-load-customers-should-know-about-proposed-interconnection-standards']],
+    src: [['Latitude Media', 'https://latitudemedia.com/news/four-questions-coming-out-of-texas-batch-zero-audit'], ['Utility Dive', 'https://www.utilitydive.com/news/ferc-pjm-large-load-interconnection-iras-byonc/832716/'], ['Greenberg Traurig', 'https://www.gtlaw.com/es/insights/2026/3/texas-senate-bill-6-update-what-data-centers-large-load-customers-should-know-about-proposed-interconnection-standards']],
   })],
   ['paper', 'over four years on average', () => ({
     title: 'How long the grid takes',
@@ -274,8 +393,9 @@ const NOTES = [
         ['At 100 MW', '$55 million to $110 million'],
         ['One 25 MW phase', '$14 million to $28 million'],
         ['The option and the utility’s study', 'a few million'],
+        ['Collateral, where the utility must build power plants', 'up to $200 million more'],
       ]),
-      cap('Arithmetic on SemiAnalysis’s 5% to 10%, taking project capital to mean the building. Only the first two steps are priced in millions. Everything after needs an infrastructure fund.'),
+      cap('The first two lines are arithmetic on SemiAnalysis’s 5% to 10%, taking project capital to mean the building. The last is one developer’s estimate. Only the option and the study are priced in millions. Everything after needs an infrastructure fund.'),
     ],
     src: [S.semi('datacenters-2027-the-year-of-acceleration')],
   })],

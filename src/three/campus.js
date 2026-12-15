@@ -881,6 +881,8 @@ export function createCampus() {
   const PERMITS = [0.14, 0.3, 0.46, 0.62, 0.78];
   const BUILD = { work: 0.14, shell: 0.36, power: 0.58, cool: 0.74, fit: 0.92 };
   const PHASE = [0.06, 0.36, 0.66, 0.95];
+  // when each way of holding the land is named, and when the last is done with
+  const HOLD = [0.07, 0.27, 0.46, 0.64, 0.82];
 
   const MODES = {
     // found: the list of what a site needs, gone down one at a time. The land itself, then
@@ -918,11 +920,23 @@ export function createCampus() {
       readout.done = done;
       readout.now = done === 8 ? -1 : now;
     },
-    // held: the line is staked and the option signed
+    // held: the line is staked, and the four ways of holding it are gone through in turn.
+    // The land lights up as each is named. Then the plan is drawn on it.
     option(u, st) {
       st.boundary = 1;
-      st.plan = smoothstep(0.55, 0.8, u);
-      readout.phase = u < 0.5 ? 'option' : 'plan';
+      st.plan = smoothstep(HOLD[4] + 0.02, 0.98, u);
+      let now = -1;
+      let done = 0;
+      let lit = 0;
+      for (let i = 0; i < 4; i++) {
+        if (u >= HOLD[i]) now = i;
+        if (u >= HOLD[i + 1]) done = i + 1;
+        lit = Math.max(lit, bump(u, HOLD[i], HOLD[i] + 0.09, 0.03));
+      }
+      st.hl = { land: lit * 0.7 };
+      readout.done = done;
+      readout.now = done === 4 ? -1 : now;
+      readout.phase = u < HOLD[4] ? 'option' : 'plan';
     },
     // two ways to get the power, tried on the plan before either is built
     power(u, st) {
@@ -1161,7 +1175,13 @@ export function createCampus() {
       T('a5', 'Soil borings where the halls will stand', [HALL_X[1], 1.4, HALL_Z], 'n', CHECKS[5][0], CHECKS[6][0]),
       T('a6', 'Crews within a drive', [30, 0.8, ROAD_Z], 'n', CHECKS[6][0], CHECKS[7][0]),
     ],
-    option: [T('opt', 'Held by an option, not bought', [PARCEL.x1, 1.6, PARCEL.z1], 'e', 0.06, 0.6), T('plan', 'The site plan', [HALL_X[1], 0.3, HALL_Z], 'n', 0.7, 1.01)],
+    option: [
+      { ...T('o0', 'held for a fee, not bought', [-1, 0.4, -6], 'n', HOLD[0], HOLD[1]), big: 'Option' },
+      { ...T('o1', 'bought, all 130 acres', [-1, 0.4, -6], 'n', HOLD[1], HOLD[2]), big: 'Purchase' },
+      { ...T('o2', 'rented: the owner keeps the title', [-1, 0.4, -6], 'n', HOLD[2], HOLD[3]), big: 'Ground lease' },
+      { ...T('o3', 'the owner takes a share', [-1, 0.4, -6], 'n', HOLD[3], HOLD[4]), big: 'Partnership' },
+      T('plan', 'The site plan', [HALL_X[1], 0.3, HALL_Z], 'n', HOLD[4] + 0.08, 1.01),
+    ],
     power: [
       T('a', 'Route A: a substation on the grid', [SUB.x, 3.4, SUB.z - 4], 'n', 0.14, 0.47),
       T('b', 'Route B: a gas plant on the site', [PLANT.x + 4.2, 3.5, PLANT.z - 13], 'n', 0.52, 0.86),
